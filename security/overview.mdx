@@ -1,0 +1,43 @@
+---
+title: "Server safety"
+description: "How cure's protections fit together, and which ones to turn on first."
+icon: "shield-halved"
+---
+
+Servers get hurt in a few predictable ways. cure has a protection for each, and they work together:
+
+| The threat | What it looks like | The protection |
+| --- | --- | --- |
+| **Bot raids** | Dozens of new accounts join in a minute and spam | [Verification](/security/verification) keeps them out; [antiraid](/security/antiraid) spots the wave |
+| **Spam** | One account (or a few) flooding messages, mentions or links | [Anti-spam](/security/anti-spam) cools them off automatically |
+| **Nukes** | A hacked or rogue staff account deleting channels, banning members | [Antinuke](/security/antinuke) stops them after a few actions and undoes damage |
+| **Something big, right now** | Any of the above, out of control | [Lockdown](/security/lockdown) locks everything with one switch |
+| **Unsafe images** | NSFW posted where it shouldn't be | [Image filter](/security/image-filter) (beta) |
+
+## A good starting setup
+
+<Steps>
+  <Step title="Anti-spam on, Normal preset">
+    Catches floods without bothering normal chat.
+  </Step>
+  <Step title="Antinuke for bans, kicks, channels and roles">
+    The four ways most nukes do damage.
+  </Step>
+  <Step title="Antiraid mass-join protection">
+    With jail or kick as the action.
+  </Step>
+  <Step title="Verification, if raids are a problem">
+    A button for most servers; a captcha if bots keep getting through.
+  </Step>
+  <Step title="Know where lockdown is">
+    Run `,lockdown on` or use **Security → Lockdown** when something goes wrong.
+  </Step>
+</Steps>
+
+## Before you rely on them
+
+- **cure's role must be high.** It can't stop or punish anyone above its own role. Run `/server audit` to check.
+- **Set up jail** if you want reversible responses: `/mod jailsetup`. See [jail](/moderation/jail-honeypots).
+- **Give it a log channel** so you see what it did: **Dashboard → Moderation → Punishments → Moderation channel**.
+
+<Note>Most protections are set up in the dashboard under **Security**. Their chat commands use the prefix (like `,antinuke`) and have no slash version yet; the dashboard covers everything they do.</Note>

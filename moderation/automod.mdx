@@ -1,0 +1,81 @@
+---
+title: "Automod and its log"
+description: "Filters that catch bad messages on their own, and one channel that shows everything caught automatically."
+icon: "shield-check"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention, Quote } from "/snippets/discord.jsx";
+
+Automod reads every message and removes the ones that break your rules: blocked words, links, invites, scam links, mass pings, walls of emoji or capitals, and more. It works next to Discord's own AutoMod rules, and both report to the same place.
+
+{/* screenshot: automod-filters, Dashboard → Security → Automod, the cure filters tab */}
+
+## Set it up
+
+**Dashboard → Security → Automod → cure filters**. Turn on what you need, then choose what happens to a caught message:
+
+| Action | What happens |
+| --- | --- |
+| **Delete** | The message is removed. |
+| **Warn** | Removed, and the sender gets a short note in the channel that disappears after a few seconds. |
+| **Timeout** | Removed, and the sender is timed out. |
+| **Log only** | Nothing is removed; it's only logged. Good for trying a rule first. |
+
+**Strikes** make repeat offences escalate: for example a timeout at 3 strikes and a kick at 8.
+
+## The automod log
+
+Set **Automod log channel** under **Automod log and exceptions**. Everything cure catches *on its own* goes there, wherever it came from:
+
+- the word and link filters on this page
+- Discord AutoMod rules
+- [heat anti-spam](/security/anti-spam)
+- the [image filter](/security/image-filter)
+- [honeypot channels](/moderation/jail-honeypots)
+
+Manual actions by your staff still go to the moderation channel, so the two never mix. Without an automod log channel, catches go to the moderation channel.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line bold>Blocked word</Line>
+      <Small>cure filters in #general</Small>
+      <Quote>free nitro at <b><u>discord-gift.ru</u></b> hurry</Quote>
+      <Facts per={1} items={[["Who", <Mention>@spammer123</Mention>]]} />
+      <Small>Account made 2 days ago, joined 10 minutes ago, 3rd catch this week</Small>
+      <Facts per={1} items={[["Done", "Deleted, timed out for 1 hour"]]} />
+      <Rule />
+      <Small>2 minutes ago, user ID 1095…</Small>
+    </Box>
+    <Buttons items={["Remove timeout", "Ban", "False alarm"]} />
+  </Cure>
+</Discord>
+
+{/* screenshot: automod-log-card, an automod log card for a blocked word, after typing a blocked word with a test account */}
+
+Each card shows:
+
+- **Where it came from** and the channel, with the rule as the heading.
+- **The message**, with the part that tripped the rule in **bold and underlined**.
+- **Who**: the member, how old their account is, when they joined, and how many times automod caught them this week.
+- **Done**: what cure did about it.
+
+And three buttons:
+
+| Button | What it does | Who can use it |
+| --- | --- | --- |
+| **Undo** (Remove timeout, Unjail, Unban, Unmute) | Reverses what automod did. | Timeout Members or Manage Messages |
+| **Ban** | Bans the member, after you confirm. | Ban Members |
+| **False alarm** | Undoes it, takes back the strike, and leaves it out of their count and the digest. For the image filter, it also stops that picture being flagged here again. | Timeout Members or Manage Messages |
+
+## Daily digest
+
+With **Daily digest** on, the automod log gets one summary a day: how much was caught, which systems caught it, the rules tripped most and the members caught most. False alarms are counted separately.
+
+{/* screenshot: automod-digest, the daily digest card in the automod log channel (needs a day of catches) */}
+
+## Good to know
+
+- cure keeps only who was caught, by which rule and when, for a week, to count repeat hits and write the digest. The message text is shown on the card but never stored.
+- Staff with **Manage Messages** are never filtered.
+- Use **Ignore these roles** and **Ignore these channels** for bots' channels or trusted roles.

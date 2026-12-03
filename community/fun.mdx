@@ -1,0 +1,133 @@
+---
+title: "Economy, family and roleplay"
+description: "Balances and the casino, your server's own currency and shop, marriages and family trees, and roleplay with leaderboards."
+icon: "dice"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Mention } from "/snippets/discord.jsx";
+
+## Making memes
+
+Use `,meme` to browse the 15 templates, ten per page, or make one directly:
+
+```text
+,pooh coding | software engineering
+,pooh "coding" "software engineering"
+,poo coding | software engineering
+,drake fixing the bug | calling it a feature
+,twobuttons go to sleep | one more episode | me at 3am
+,gru start a project | add one feature | rewrite everything
+```
+
+`,poo` is an alias of `,pooh`. The other commands are `,distracted`, `,brain`, `,changemymind`, `,disastergirl`, `,doge`, `,stonks`, `,successkid`, `,thisisfine`, `,alwayshasbeen`, `,rollsafe` and `,both`.
+
+Separate captions with `|` or put each caption in double quotes, such as `,pooh "coding" "software engineering"`. You can mix both styles. Pipes inside a quoted caption stay literal. Use `_` or `""` to leave a panel blank; write `\|` for a literal pipe in unquoted text and `\"` for a quote inside a quoted caption. Each caption can contain up to 220 characters. Gru repeats its third caption in panel four when you supply only three. A command without captions shows its blank template and an example, including the correct caption order.
+
+The slash version is `/fun meme`, with **template** and **text** options. `,meme pooh coding | software engineering` works too. These commands follow the server's command access, channel restrictions and disabled-command settings.
+
+Templates ship with cure and PNGs are rendered locally. Caption text is not sent to an external meme service. Source credits are recorded in `assets/memes/sources.json`.
+
+## Two kinds of money
+
+| | cure coins | Your server's currency |
+| --- | --- | --- |
+| **Belongs to** | The member, in every server | Your server only |
+| **Earned by** | Games and the casino | Chatting, voice, `daily`, `work`, `fish` and `crime` |
+| **Named** | coins | Whatever you call it, with your own emoji, like 💎 gems |
+| **Spent on** | Bets | Your shop, bets if you choose |
+
+### Which one the economy uses
+
+**Dashboard → Activities → Games → Currency** decides what balance, give, beg, steal, blackjack, roulette and every other casino game use here:
+
+- **cure coins**: everyone's own wallet, which follows them between servers.
+- **This server's**: your server's currency, so winnings show on your rewards leaderboard and can be spent in your shop.
+
+<Discord>
+  <You>,balance</You>
+  <Cure>
+    <Box>
+      <Line><b>in the pool</b> has 💎 <b>12,480</b> gems</Line>
+    </Box>
+  </Cure>
+  <You>,give @Ivan 300</You>
+  <Cure>
+    <Box>
+      <Line><Mention>@in the pool</Mention> gave 💎 <b>300</b> gems to <b>Ivan</b></Line>
+      <Small>Balance 💎 12,180 gems</Small>
+    </Box>
+  </Cure>
+</Discord>
+
+With cure coins, `,balance` also shows how much you've won, lost and robbed overall.
+
+## Your server's currency and shop
+
+You decide how it's earned and what it buys, in **Dashboard → Engagement → Economy**.
+
+<Steps>
+  <Step title="Name it">
+    Give it a name and an emoji, like 💎 gems or 🍪 cookies.
+  </Step>
+  <Step title="Set how it's earned">
+    Points for messages and time in voice, a daily claim, and the `work`, `fish` and `crime` commands. Set a daily cap so nobody can farm it.
+  </Step>
+  <Step title="Fill the shop">
+    Sell roles, temporary roles, cosmetics or items your staff hand out by request.
+  </Step>
+</Steps>
+
+Members use `/economy rewards shop` and `/economy rewards buy`, and trade with `gift`, `trade` and `sell`.
+
+## Family
+
+Families are the same in every server.
+
+| Run | To |
+| --- | --- |
+| `/community family marry user:` | Propose (they have 24 hours to accept) |
+| `/community family adopt user:` | Invite someone as your child |
+| `/community family relative user:` | Invite someone as a relative |
+| `/community family tree` | See your family tree, with a link to explore it on the website |
+| `/community family relationship user:` | See how you're related to someone |
+| `/community family leaderboard` | The biggest families anywhere |
+
+<Discord>
+  <You>,family</You>
+  <Cure>
+    <Box>
+      <Line bold><Mention>@in the pool</Mention>'s family</Line>
+      <Facts per={1} items={[["Spouse", <Mention>@Ivan</Mention>], ["Parents", "None"], ["Children", <Mention>@Suki</Mention>], ["Relatives", "None"]]} />
+    </Box>
+    <Buttons items={["Explore full tree ↗"]} />
+  </Cure>
+</Discord>
+
+Anyone can stop family requests, or keep their family private, on their [Me page](/you/me-page#privacy).
+
+## Roleplay
+
+`/interact action:hug user:@friend`, or just `,hug @friend`, sends a hug, pat, wave and dozens more, each with an animated GIF. cure counts how many times, and the person you picked gets a button to do it back.
+
+<Discord>
+  <You>,hug @Ivan</You>
+  <Cure>
+    <Box>
+      <Line><b>in the pool</b> hugged <b>Ivan</b></Line>
+      <Small>[animated GIF]</Small>
+      <Small>3rd time</Small>
+      <Buttons items={["Hug back"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+Only the person who was hugged can press **Hug back**, once, within five minutes, and it counts in their stats too.
+
+See who gives and gets the most:
+
+- `/community interactions leaderboard direction:given action:hug`: the top huggers here (leave `action` empty for every action).
+- `/community interactions stats user:@them`: what someone gives and gets most.
+
+People can turn roleplay off for themselves, or keep their stats private, on their [Me page](/you/me-page#privacy).
+
+<Note>Adult roleplay actions only work if your server turns them on, and only in age-restricted channels. The do-it-back button checks the same rules.</Note>

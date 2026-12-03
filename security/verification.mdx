@@ -1,0 +1,53 @@
+---
+title: "Verification"
+description: "New members press a button, or type a code from a picture, before they can see the server."
+icon: "user-check"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Verification is a door. New members land in one channel with a **Verify** button; everything else stays hidden until they use it. Most raid bots never press it.
+
+## Set it up
+
+**Dashboard → Members → Verification → Set up verification**. cure:
+
+1. Makes an **Unverified** role (or uses one you pick).
+2. Makes a `#verify` channel (or uses one you pick).
+3. Hides every other channel from the Unverified role.
+4. Posts the Verify panel.
+
+From then on, new members get the Unverified role when they join and lose it when they verify.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line bold>Welcome to My Ailment</Line>
+      <Line>Press Verify to see the rest of the server.</Line>
+    </Box>
+    <Buttons items={["Verify"]} />
+  </Cure>
+</Discord>
+
+{/* screenshot: verification-panel — the Verify panel in the #verify channel of a test server */}
+
+## Button or captcha
+
+- **Button**: one press and they're in. Stops most bots, never bothers people.
+- **Captcha**: they see a short code in a picture and type it in. Stops smarter bots. You choose how many tries they get before being kicked (they can rejoin and try again).
+
+{/* screenshot: verification-captcha — press Verify with captcha mode on and capture the code picture */}
+
+## Other settings
+
+| Setting | What it does |
+| --- | --- |
+| **Given when verified** | A role to add on success, for servers that unlock channels with a member role |
+| **Kick if not verified** | Remove people who never verify, after a time you choose |
+| **Message on the panel** | What the panel says |
+
+## Removing verification
+
+Press **Remove verification** at the bottom of the module. cure turns it off and deletes the panel, and you choose whether to delete the Unverified role (anyone still waiting gets in) and the verify channel. It tells you which of those it made itself.
+
+<Note>New channels you create later are hidden from the Unverified role automatically.</Note>

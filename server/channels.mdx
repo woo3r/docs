@@ -1,0 +1,59 @@
+---
+title: "Channels and counters"
+description: "Make, move and tidy channels, slow chat down, and show live numbers in channel names."
+icon: "hashtag"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+## Channel tools
+
+| Run | To |
+| --- | --- |
+| `/manage channel create name: type:` | Make a text, voice, forum, announcement or stage channel, or a category |
+| `/manage channel clone` / `rename` / `move` | Copy, rename or move a channel |
+| `/manage channel sync category:` | Make every channel in a category follow its permissions |
+| `/manage channel archive` / `restore` | Put a channel away without deleting it, and bring it back |
+| `/manage channel permissions channel:` | Explain every permission override on a channel |
+| `/manage category lock` / `hide` | Lock or hide a whole category at once |
+
+## Slowing things down
+
+`/manage slowmode duration:10s` sets slowmode in a channel. `/manage autoslowmode` turns it on by itself when messages come in a burst, and off again when things calm down.
+
+## Counters
+
+A counter is a channel whose name shows a live number: *Members: 1,240*, *Bots: 12*, *Boosts: 14*. People see them at a glance in the channel list.
+
+`/server counter add option:members type:voice name:Members: {count}`
+
+{/* screenshot: counters — the channel list of a test server with two or three counter channels */}
+
+Counters update every few minutes (Discord limits how often names can change). Rename one with `/server counter rename`, and remove it with `/server counter remove`.
+
+## Member count
+
+`/server membercount` (or `,mc`) shows who's in the server and how it's changed lately:
+
+<Discord>
+  <You>,membercount</You>
+  <Cure>
+    <Box thumb="/images/cure-avatar.jpg">
+      <Line big>191 members</Line>
+      <Small>Your server</Small>
+      <Rule />
+      <Facts per={3} items={[["Humans", "184"], ["Bots", "7"], ["Online", "26"]]} />
+      <Rule />
+      <Line><b>Last 24 hours</b> <b>+9</b>  10 joined, 1 left</Line>
+      <Small>Up from +5 the day before</Small>
+      <Line><b>Last 7 days</b> <b>+94</b>  121 joined, 27 left</Line>
+      <Small>Up from +30 the week before</Small>
+    </Box>
+  </Cure>
+</Discord>
+
+Online is Discord's estimate. The comparisons appear once cure has been in the server long enough to know the period before.
+
+## Cleaning up
+
+`/manage cleanup preview` lists clutter (empty categories, unused channels, old invites) without changing anything, so you can decide what to remove.

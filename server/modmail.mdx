@@ -1,0 +1,34 @@
+---
+title: "Modmail"
+description: "A support bot with your server's own name and picture: members DM it, your staff answer in the server."
+icon: "envelope"
+---
+
+Modmail turns DMs into a team inbox. Members message a bot, cure opens a thread in your server for each conversation, and staff reply there. The member only ever sees the bot, never which moderator answered.
+
+Unlike [tickets](/server/tickets), modmail uses **your own bot account**, with your server's name and picture, so it feels like part of your community. cure runs it for you.
+
+## Set it up
+
+<Steps>
+  <Step title="Make a bot account">
+    In the [Discord Developer Portal](https://discord.com/developers/applications), create an application and add a bot. Give it the name and picture members will see.
+  </Step>
+  <Step title="Connect it">
+    Open **Dashboard → Support → Modmail** and press **Connect bot**. Paste the bot token there, and only there.
+  </Step>
+  <Step title="Invite it and choose where threads go">
+    Use the invite link cure gives you, then pick the inbox category, log channel and staff roles.
+  </Step>
+  <Step title="Make it yours">
+    Set its status, the reply members get when they first write, topics they can pick from, and saved replies for common answers.
+  </Step>
+</Steps>
+
+{/* screenshot: modmail-dashboard — Dashboard → Support → Modmail after a bot is connected */}
+
+<Warning>A bot token is a password. Never paste it in a channel, a DM or a support ticket. If it's ever exposed, reset it in the Developer Portal and connect the new one.</Warning>
+
+## Saved replies
+
+Write answers you give often ("How do I verify?") once, as text or a design, and send them from the thread with one command.

@@ -1,0 +1,47 @@
+---
+title: "Dashboard access"
+description: "Let staff roles use parts of the dashboard without giving them Manage Server."
+icon: "user-lock"
+---
+
+By default, only people with **Manage Server** or **Administrator**, and the server owner, can open the dashboard for your server. Dashboard access lets you give a role just the pages it needs: your support team gets Tickets and Modmail, your moderators get Member lookup and cases, and nobody gets more than that.
+
+## Set it up
+
+**Dashboard → Bot → Dashboard access**.
+
+<Steps>
+  <Step title="Add a role">
+    Pick the role you want to give access to.
+  </Step>
+  <Step title="Choose its groups">
+    For each group, choose **View** or **Edit**. View shows the pages but locks every control. Edit lets the role change settings there.
+  </Step>
+</Steps>
+
+A member with several roles gets the most each role allows.
+
+## The groups
+
+| Group | Pages |
+| --- | --- |
+| **Analytics** | Analytics and invites |
+| **Support** | Tickets, Modmail and Appeals |
+| **Moderation** | Member lookup, Punishments and cases, Jail |
+| **Security** | Automod, Anti-spam, Image filter, Verification and Lockdown |
+| **Community** | Greetings, Roles, Voice rooms, Levels, Economy, Music, Giveaways, Calendar, Starboard, Confessions, Quotes, Calls and Games |
+| **Feeds** | Twitch alerts |
+| **Automation** | Timers, Designs, Forms, Autoresponders, Autoreactions, Channels and auto slowmode, Workflows, Custom commands, Webhooks and Server tools |
+
+## What stays with managers
+
+Some things can't be handed to a role, because they control the server as a whole:
+
+- **Manage Server** is needed for bot settings, the bot's profile, History, Lookups, Antinuke and presets. Managers can look at Dashboard access, but only the server owner can change who gets it.
+- **Administrator** is needed to change command access, undo from History, load a settings file or restore a backup, because those can change everything at once.
+
+Staff without Manage Server can only pick roles below their own highest role, so access can't be used to hand out higher roles.
+
+## What people see
+
+Pages a member can't open aren't in their sidebar. On pages they can only view, every control is locked and a note says which group they'd need. cure checks every change on its side too, so a locked page can't be worked around.

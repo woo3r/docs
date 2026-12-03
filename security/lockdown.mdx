@@ -1,0 +1,30 @@
+---
+title: "Lockdown"
+description: "One switch that locks the server during an emergency, and one that puts everything back."
+icon: "lock"
+---
+
+When things are out of hand, you don't want to lock thirty channels one by one. Lockdown does it all at once and remembers how everything was, so ending it is just as quick.
+
+## What lockdown does
+
+You choose which of these happen (**Dashboard → Security → Lockdown**):
+
+- **Lock channels**: nobody without staff permissions can talk.
+- **Pause invites**: nobody new can join through an invite.
+- **Raise verification**: Discord's verification level goes to the highest setting.
+- **Handle new joins**: warn, jail, kick or ban anyone who joins anyway.
+
+When it ends, every channel's permissions and the server settings go back exactly as they were.
+
+{/* screenshot: lockdown-active — Dashboard → Security → Lockdown while a lockdown is running */}
+
+## Starting and ending
+
+- **Dashboard**: the big button at the top of the Lockdown module.
+- **Chat**: `,lockdown on reason` and `,lockdown off` (no slash version yet).
+- **Automatically**: when antinuke catches a nuke, antiraid sees a raid, or anti-spam sees a spam wave. You pick which.
+
+Set **End automatically after** if you'd like it to lift itself.
+
+<Tip>Write a reason when you start one. It shows in the channels it locks, so members know what's happening.</Tip>

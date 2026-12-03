@@ -1,0 +1,58 @@
+---
+title: "Welcome and goodbye"
+description: "Greet new members, say goodbye, thank boosters, and send a DM on join."
+icon: "hand-wave"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+First impressions matter. A good welcome tells someone where to start and makes them feel noticed.
+
+## What you can send
+
+| Message | When | Where |
+| --- | --- | --- |
+| **Welcome** | Someone joins | A channel you choose |
+| **Goodbye** | Someone leaves | A channel you choose |
+| **Boost** | Someone boosts the server | A channel you choose |
+| **Join DM** | Someone joins | Their DMs |
+
+You can have several of each (say, a welcome in `#welcome` and a ping in `#general` that deletes itself after a minute).
+
+## Set it up
+
+**Dashboard → Members → Welcome & goodbye**. Pick a channel, write the message, and preview it. Variables fill in the details:
+
+| Variable | Becomes |
+| --- | --- |
+| `{user.mention}` | The new member, pinged |
+| `{user.display_name}` | Their name |
+| `{server.name}` | Your server |
+| `{server.member_count}` | How many members you have now |
+
+From Discord: `/automation welcome add channel:#welcome message:Welcome {user.mention}!`, then `/automation welcome test` to see it. `/automation leave`, `/automation boostmessage` and `/automation dmjoin` work the same way.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line>Welcome <Mention>@Suki</Mention>! You're member <b>#192</b>.</Line>
+      <Small>Grab your roles in #roles and say hi in #general</Small>
+    </Box>
+  </Cure>
+</Discord>
+
+{/* screenshot: welcome-message — the welcome message a test account triggers when it joins */}
+
+## Welcome cards
+
+Add an image card to a welcome: the member's avatar and name on a background, in your colours and one of twelve fonts. Design it in the same module with a live preview.
+
+The card arrives in the same message as your welcome: inside an embed as its image, or at the top of a container.
+
+{/* screenshot: welcome-card — the welcome card designer in Members → Welcome & goodbye with a custom background */}
+
+## Make it a design
+
+For buttons ("Read the rules"), an embed or a container, write the message as a design: start it with `{embed}` or `{components}`, or pick one you saved in **Designs**. See [Message Studio](/studio/messages).
+
+<Tip>During a raid, cure pauses welcomes automatically so the channel isn't flooded with bots.</Tip>

@@ -1,0 +1,82 @@
+---
+title: "Starboard, quotes and more"
+description: "Small features that make a server feel alive: starboard, quotes, counting and confessions."
+icon: "star"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+## Starboard
+
+When a message gets enough ⭐ reactions, cure reposts it to a starboard channel, a hall of fame for your server's best moments.
+
+Set it up in **Dashboard → Engagement → Starboard**: the channel, the emoji, and how many reactions it takes. You can ignore channels, roles or members, and choose whether people can star their own messages.
+
+{/* screenshot: starboard — a message reposted to the starboard channel */}
+
+## Quotes
+
+Turn a message into a quote card, an image of their words, their name and avatar.
+
+- **Right-click (or long-press) a message → Apps → Quote**
+- or reply to a message with `,quote`
+
+When replying, the card always uses the original message's text and author. Extra text after `,quote` is ignored. To quote your own text, use the command without replying.
+
+You can change the card's colours, font and layout with the buttons under it. In **Dashboard → Engagement → Quotes**, you can send every quote card to one channel (cure links to it from where the quote was made), or switch quotes off.
+
+{/* screenshot: quote-card — a quote card made with Apps → Quote, with its style buttons */}
+
+## Counting
+
+A channel where members count up together, one number each. Get it wrong (or count twice in a row) and it starts over. Set it up in **Dashboard → Content → Channel tools → Counting**, or with `,counting #channel`. `,counting stats` shows records.
+
+## Confessions
+
+`/confess` posts an anonymous message to your confession channel, with an optional picture and content warning. Members can reply anonymously too. In **Engagement → Confessions** your server decides whether administrators can see who wrote each one, or nobody can, and whether confessions go out instantly or after a review.
+
+Replies go in a thread under each confession. Every reply has its own **Reply** button, so people can answer a reply as well as the confession, and each answer links back to the one it's replying to.
+
+When someone replies to your confession, cure sends you a DM with the reply and a link to it. You choose what you hear about on the cure website, under **Me → Privacy → Confession replies**:
+
+| Setting | You get a DM for |
+| --- | --- |
+| **Confessions and replies** (default) | Replies to your confessions, and replies to your replies |
+| **Only my confessions** | Replies to your own confessions |
+| **Off** | Nothing |
+
+You never get a DM about your own replies. To reach you, cure keeps your account sealed (encrypted) on what you post, and only while DMs are on. Staff and the dashboard never see it, so confessions stay anonymous.
+
+## Server Wrapped
+
+Every December, cure wraps up your server's year: the most active members, the busiest month and hour, the top channels and the songs on repeat in voice.
+
+- `/wrapped` shows the server's year in Discord, and `/wrapped me:True` shows yours.
+- Turn on the public page in **Dashboard → Bot settings → Public page & Wrapped** and members get a link to the full story on the website, with the song covers and a share button.
+
+Wrapped is open through December. Each year's totals are deleted on 1 January, so the next one starts fresh. Admins can preview it before then.
+
+<Discord>
+  <Cure used="/wrapped">
+    <Box>
+      <Line big>cure's 2026</Line>
+      <Line><b>184,203</b> messages</Line>
+      <Line><b>1,204</b> people talking</Line>
+      <Line><b>412</b> new members</Line>
+      <Rule />
+      <Line><b>Most talkative</b></Line>
+      <Line>Ivan, 14,220 messages</Line>
+      <Line><b>Busiest month</b></Line>
+      <Line>March, usually Fridays around 10 pm (UTC)</Line>
+      <Rule />
+      <Line><b>Most played</b></Line>
+      <Line>Never Gonna Give You Up</Line>
+      <Small>Rick Astley, 212 plays</Small>
+    </Box>
+    <Buttons items={["See the whole year ↗"]} />
+  </Cure>
+</Discord>
+
+## AFK
+
+`/community afk reason:` tells people who ping you that you're away. Send any message to come back, and cure shows how many times you were pinged. See [your AFK settings](/you/me-page#afk).

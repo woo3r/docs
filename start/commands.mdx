@@ -1,0 +1,92 @@
+---
+title: "How commands work"
+description: "Slash commands, the prefix, getting help with a command, and who can use what."
+icon: "terminal"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons } from "/snippets/discord.jsx";
+
+Every cure command works two ways: as a **slash command** you pick from Discord's menu, or typed with the **prefix** `,` like `,ban @someone spam`. Both do the same thing.
+
+## Slash commands
+
+Type `/` in Discord and pick one of cure's groups, then the command inside it. Discord asks for each option in turn and checks them before cure sees anything, so you can't get the format wrong.
+
+So "ban someone" is `/mod ban`, and "play a song" is `/music play`.
+
+<AccordionGroup>
+  <Accordion title="Every command group" icon="layer-group">
+| Group | What's inside |
+| --- | --- |
+| [`/mod`](/reference/moderation) | Bans, kicks, timeouts, mutes, warnings, cases and jail |
+| [`/security`](/reference/security) | Channel locks, honeypots and incident mode |
+| [`/server`](/reference/server) | Server info, member counts, analytics, invites, counters and backups |
+| [`/roles`](/reference/roles) | Roles, reaction roles, permission checks and fake permissions |
+| [`/members`](/reference/members) | Look up members: profiles, avatars, join dates, who has a role |
+| [`/manage`](/reference/manage) | Channels, categories, slowmode, clean-up and voice rooms |
+| [`/support`](/reference/support) | Ticket management |
+| [`/customize`](/reference/customize) | Saved embeds and containers, variables, aliases and cure's look |
+| [`/automation`](/reference/automation) | Workflows, forms, auto-replies, welcome and leave messages |
+| [`/music`](/reference/music) | Playing music, plus Spotify and Last.fm |
+| [`/giveaway`](/reference/giveaways) | Starting and running giveaways |
+| [`/economy`](/reference/economy) | Balances, the rewards shop, trading and the casino |
+| [`/community`](/reference/community) | Families, interactions, AFK and leaderboards |
+| [`/play`](/reference/play) | Casino, duels, word and guessing games |
+| [`/discover`](/reference/discover) | Look things up: weather, games, music, social accounts, Twitch |
+| [`/utility`](/reference/utility) | Emojis, stickers and media editing |
+| [`/general`](/reference/general) | Help and information about cure |
+| [`/confess`, `/call`, `/wrapped`, `/calendar`](/reference/more) | Their own topics |
+  </Accordion>
+</AccordionGroup>
+
+## The prefix
+
+Messages starting with `,` are commands too: `,ban @someone spam`, `,rank`, `,membercount`. It's quicker if you moderate a lot, and a few features only exist this way so far. Where something has no slash command yet, these docs say so.
+
+Change the prefix under **Dashboard → Bot settings**. [Donators](/start/perks) can also set one just for themselves.
+
+<Tip>British and American spellings both work in prefix commands: `,rank colour` and `,rank color`, `,profile customise` and `,profile customize`. Slash commands show British names if your Discord is set to English (UK).</Tip>
+
+## Getting help with a command
+
+`,help` on its own tells you how many commands cure has, with links to the full list. `,help` with a command's name shows how to use it:
+
+<Discord>
+  <You>,help ban</You>
+  <Cure>
+    <Box>
+      <Line big>,ban</Line>
+      <Line>Ban a user from the server</Line>
+      <Rule />
+      <Facts per={1} items={[["Prefix", <code>,ban user [-delete days] [reason]</code>], ["Slash", <code>/mod ban user [reason] [delete_days]</code>], ["Example", <code>,ban @Crystal -delete 3 repeated scams</code>]]} />
+      <Rule />
+      <Facts items={[["Permission", "Ban Members"]]} />
+      <Small>Also works as <code>b</code></Small>
+    </Box>
+    <Buttons items={["Docs ↗", "Website ↗"]} />
+  </Cure>
+</Discord>
+
+**Docs** opens the command's page here; **Website** opens it on [cure.cv/commands](https://cure.cv/commands), with every argument explained. Commands with subcommands get arrows to page through them, and `,help rank customise` jumps straight to one.
+
+## Who can use what
+
+cure follows Discord's permissions: `/mod ban` needs **Ban Members**, `/mod timeout` needs **Timeout Members**, and so on. On top of that you can:
+
+<CardGroup cols={3}>
+  <Card title="Mark your staff" icon="user-shield" href="/moderation/punishment-messages">
+    Tell cure which roles are moderators and admins.
+  </Card>
+  <Card title="Fake permissions" icon="key" href="/security/permissions">
+    Let a role use a command without the real Discord permission.
+  </Card>
+  <Card title="Command access" icon="sliders" href="/security/permissions#command-access">
+    Turn commands off, or keep them to some channels or roles.
+  </Card>
+</CardGroup>
+
+`,help`, `,settings` and `,command` always work, so nobody can lock themselves out.
+
+## Keeping channels tidy
+
+Most replies to staff actions don't ping anyone. Under **Dashboard → Bot settings** you can also have cure delete the message that ran a command, or delete its own replies after a few seconds.

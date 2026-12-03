@@ -1,0 +1,44 @@
+---
+title: "Auto-replies and custom commands"
+description: "Answer common questions automatically, react to keywords, and make commands of your own."
+icon: "comments"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+## Autoresponders
+
+When a message matches a phrase, cure replies. Perfect for questions people ask every day.
+
+| Trigger | Reply |
+| --- | --- |
+| `how do i verify` | Read #verify and press the button. |
+| `ip` | The server IP is play.example.net |
+
+Set them up in **Dashboard → Content → Autoresponders**, or with `/automation autorespond add trigger:how do i verify response:Read #verify…`. Choose how the phrase must match: *contains* (anywhere), *starts with*, *ends with*, or *exact*. The reply can be text or a saved design.
+
+<Discord>
+  <You>how do i verify??</You>
+  <Cure>
+    <Box>
+      <Line>Read <Mention>#verify</Mention> and press the button.</Line>
+    </Box>
+  </Cure>
+</Discord>
+
+{/* screenshot: autoresponder — a member's message and cure's automatic reply in a test channel */}
+
+## Autoreactions
+
+When a message contains a word, cure reacts with an emoji: 👋 on "good morning", ⭐ on "suggestion". Or react to *every* message in a channel (good for a suggestions or art channel):
+
+- `/automation autoreaction add emoji:👋 trigger:good morning`
+- `/automation autoreaction messages channel:#suggestions emoji_1:👍 emoji_2:👎`
+
+## Custom commands
+
+Make commands of your own in **Dashboard → Automation → Custom commands**: a name, and what it replies (text or a design). Members run them with the prefix, like `,rules`.
+
+## Aliases
+
+Give built-in commands extra names. `/customize alias add name:b command:ban` makes `,b` work like `,ban`. `/customize alias list` shows them all.

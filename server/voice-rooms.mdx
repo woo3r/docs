@@ -1,0 +1,47 @@
+---
+title: "Voice rooms"
+description: "Members join one channel and get their own voice room, which they control and which disappears when empty."
+icon: "headphones"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Fixed voice channels are either empty or too crowded. With voice rooms, there's one **Join to create** channel: join it, and cure makes you your own room and moves you in. When everyone leaves, the room is deleted.
+
+## Set it up
+
+**Dashboard → Members → Voice rooms**, or `/manage voice action:setup`. cure creates a category, the Join to create channel and a panel channel. You can point it at ones you already have instead.
+
+Then choose the defaults for new rooms: name (like `{user.display_name}'s room`), member limit, bitrate, region, and a role members get while they're in a room.
+
+{/* screenshot: voice-panel — the voice room control panel posted in the interface channel */}
+
+## Controlling your room
+
+The panel's buttons work on the room you're in, if you own it:
+
+| Button | Does |
+| --- | --- |
+| Lock / unlock | Stop others joining, or let them back |
+| Ghost / reveal | Hide the room from the channel list (donator perk) |
+| Permit | Let a specific member or role in |
+| Remove | Disconnect someone and keep them out |
+| Edit | Rename the room or set a member limit |
+| Info | Who owns it, who's allowed, limits |
+| Claim | Take over a room whose owner left |
+| Delete | Delete the room |
+
+**Info** shows your room at a glance:
+
+<Discord>
+  <Cure only>
+    <Box>
+      <Line bold>Ivan's room</Line>
+      <Facts items={[["Owner", <Mention>@Ivan</Mention>], ["Members", "3 of 5"], ["Access", "Locked"], ["Visibility", "Visible"]]} />
+    </Box>
+  </Cure>
+</Discord>
+
+`/manage voice` does the same from a command.
+
+<Note>Rooms can be renamed once every ten minutes, because Discord limits how often channels can change name.</Note>

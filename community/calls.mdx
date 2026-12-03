@@ -1,0 +1,72 @@
+---
+title: "Calls"
+description: "Chat live with a random other server from a channel of your own."
+icon: "phone"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Calls connect one channel in your server to a channel in another server, picked at random. Everything said on one side shows up on the other, with the person's name and picture, until someone hangs up. It's a fun way to meet other communities without leaving your own.
+
+<Discord>
+  <You>,call</You>
+  <Cure>
+    <Box>
+      <Line bold>Connected to My Ailment</Line>
+      <Small>Say hi. Everything here goes to the other server until someone hangs up.</Small>
+    </Box>
+    <Buttons items={["Hang up", "Next server", "Report"]} />
+  </Cure>
+  <You name="Caller 1">hiii where are you all from</You>
+</Discord>
+
+## Set it up
+
+**Dashboard → Engagement → Calls**:
+
+1. Turn **Calls** on.
+2. Pick a **call channel**. A channel of its own works best, since everything said there goes to the other server.
+3. If your server is for adults, turn on **This is an 18+ server**. 18+ servers only ever meet other 18+ servers.
+
+## Making a call
+
+In the call channel, run `/call start` (or `,call`). cure looks for a server with calls on that isn't busy. Servers already waiting for a call get through first. You never get the same server twice in a row.
+
+| Command | What it does |
+| --- | --- |
+| `/call start` | Call a random server |
+| `/call end` | Hang up (or `,hangup`) |
+| `/call next` | Hang up and call someone else |
+| `/call report` | Report the call to cure's team |
+| `/call block` | Never be matched with this server again (staff) |
+| `/call status` | Whether you're on a call, and how many servers have calls on |
+
+The card at the start of a call has **Hang up**, **Next server** and **Report** buttons too.
+
+If no server is free, cure keeps looking for two minutes, and anyone who calls in that time is put straight through.
+
+## Settings
+
+Every setting is about your side: what you let in, and how your members appear to the other server.
+
+| Setting | What it does |
+| --- | --- |
+| **Who can start calls** | Everyone in the channel, or only some roles |
+| **Names** | Show people's names, or keep everyone anonymous as Caller 1, Caller 2… |
+| **Show the server's name** | Tells the other side which server they're talking to |
+| **Images, GIFs, stickers, links, custom emojis** | What can come in from the other server |
+| **Blocked words** | Words never sent either way, plus your Automod words if you like |
+| **Longest message** and **Slowmode** | Keep the chat readable |
+| **Pick up straight away** | Off makes incoming calls ring, with Answer and Decline |
+| **Longest call** and **Hang up when quiet** | Calls end by themselves |
+| **Pass on edits and deletes** | Edited and deleted messages change on the other side too |
+
+When a message breaks a rule on either side, it isn't sent and gets a 🚫. A ⏳ means slow down. Pings never ping the other server: mentions show as plain names.
+
+## Staying safe
+
+- **Anyone** can hang up or move on to another server at any time.
+- **Staff** with Manage Server can run `/call block` to never be matched with that server again. Unblock them all from the dashboard.
+- **Reports** go to cure's team with the last messages of the call. They can end the call and ban people or whole servers from calls everywhere.
+
+<Note>cure needs **Manage Webhooks** in the call channel to show people's names and pictures. Without it, messages still arrive, posted by cure with the name in front.</Note>

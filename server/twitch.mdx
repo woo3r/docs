@@ -1,0 +1,51 @@
+---
+title: "Twitch alerts"
+description: "Announce when your streamers go live, with a card that updates while they stream."
+icon: "twitch"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Add the Twitch channels your community follows, and cure posts in your server the moment they go live. The alert updates while the stream runs (title, game, viewers) and changes when it ends.
+
+## Set it up
+
+**Dashboard → Content → Twitch → Add streamer**. Search for the channel, then choose:
+
+| Setting | What it does |
+| --- | --- |
+| **Channel** | Where alerts go |
+| **Ping these roles** | Off by default, so nobody's pinged by surprise |
+| **Style** | A card, a compact line, or your own design |
+| **Line above** | A message above the card, like "We're live!" with `{twitch.stream.category}` |
+| **When the stream ends** | Update the alert to say it ended, leave it, or delete it |
+| **Member** | Who streams on this channel, for workflows and roles |
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line bold>sweetily is live</Line>
+      <Line>ranked grind until diamond, !discord</Line>
+      <Facts items={[["Playing", "VALORANT"], ["Watching", "312"]]} />
+      <Small>Started 14 minutes ago</Small>
+    </Box>
+    <Buttons items={["Watch stream ↗"]} />
+  </Cure>
+</Discord>
+
+{/* screenshot: twitch-alert — a live alert posted in a test server (Dashboard → Content → Twitch → open a streamer → Send test) */}
+
+## Filters and extras
+
+- **Only live streams** skips reruns and premieres; **Skip mature streams** skips streams Twitch marks as mature.
+- **Quiet period** stops a stream that drops and restarts from being announced twice.
+- **Post new clips** shares popular clips from the last day.
+- **Publish to following servers** shares alerts from an announcement channel.
+
+## Look things up
+
+`/discover twitch streamer name:` shows a channel and whether it's live. There's also `clips`, `videos`, `schedule`, `game`, `team` and `live`.
+
+## Do more when someone goes live
+
+Workflows have **A Twitch stream goes live** and **A Twitch stream ends** triggers. Give a "Live now" role, post in another channel, or anything else: see [workflows](/studio/workflows).

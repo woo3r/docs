@@ -1,0 +1,50 @@
+---
+title: "Cases and history"
+description: "Every moderation action becomes a numbered case. Here's how to find them and what's in them."
+icon: "folder-open"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+When someone is warned, timed out, kicked, banned or jailed, cure opens a **case**: a numbered record with who did it, to whom, why, and when. Cases are your server's memory, so a new moderator can see someone's history in seconds.
+
+## Find a case
+
+| You want | Run |
+| --- | --- |
+| One person's whole history | `/mod punishments user:@them` |
+| Just their warnings | `/mod warns user:@them` |
+| Search every case | `/mod cases query:spam` (a name, an ID or a word from the reason) |
+| Everything cure has done, not just punishments | `/mod auditlog` |
+
+<Discord>
+  <Cure used="/mod punishments">
+    <Box>
+      <Line bold>Punishments for Suki</Line>
+      <Line><b>#18</b> Timeout, active</Line>
+      <Line>Spamming invites after a warning</Line>
+      <Small>By <Mention>@Ivan</Mention> 2 hours ago, DM delivered</Small>
+      <Line><b>#12</b> Warn, active</Line>
+      <Line>Posting invites in #general</Line>
+      <Small>By <Mention>@Ivan</Mention> 3 days ago, DM delivered</Small>
+      <Small>2 total, 2 active, page 1/1</Small>
+    </Box>
+  </Cure>
+</Discord>
+
+{/* screenshot: server-punishments — /mod punishments on a test account that has a warning and a timeout */}
+
+## What a case holds
+
+- **The action and reason**, and whether the member got the DM.
+- **When it ends**, for timeouts and softbans.
+- **Evidence**: the message a warning replied to, when there was one.
+- **Its status**: active, expired, or *pardoned* if an [appeal](/moderation/appeals) was accepted.
+
+## Actions taken outside cure
+
+Bans and kicks done through Discord's own menus become cases too: cure reads them from the audit log, so nothing slips through the record.
+
+## Automatic cases
+
+Automod, honeypots and anti-spam open cases under cure's name, with the rule that fired as the reason. They count towards [automatic warning timeouts](/moderation/members#automatic-warning-timeouts) like any other.

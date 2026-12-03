@@ -1,0 +1,57 @@
+---
+title: "Set up in five minutes"
+description: "Add cure to your server, give it the right place, and switch on the essentials."
+icon: "rocket"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+This page takes a new server from nothing to protected and welcoming. You need **Manage Server** in the server you're setting up.
+
+<Steps>
+  <Step title="Add cure">
+    Go to [cure.cv](https://cure.cv) and press **Add to Discord**. Choose your server and keep the permissions Discord suggests: cure only uses what a feature you turn on needs.
+
+    Right after, cure sends whoever added it a short thank-you with links to the dashboard and the support server. If your DMs are closed, it posts that in the server instead.
+  </Step>
+  <Step title="Move cure's role up">
+    Open **Server Settings → Roles** and drag the **cure** role above every role it should manage: member roles, level rewards, the roles it gives on verification. Discord never lets a bot manage a role above its own.
+
+    {/* screenshot: role-order — Server Settings → Roles in Discord, with the cure role dragged high in the list */}
+
+    <Tip>Run `/server audit` afterwards. It checks cure's position and permissions and tells you what to fix.</Tip>
+  </Step>
+  <Step title="Open the dashboard">
+    Go to [cure.cv/dashboard](https://cure.cv/dashboard) and sign in with Discord. The first time, three quick steps set up your own look, comfort and privacy.
+
+    Then pick your server. Setup first checks what cure is allowed to do there, then walks through **your team** (prefix and staff roles), **protection** (a moderation channel and starter AutoMod) and **welcome**, and lets you pick other features to set up later from a checklist. Skip anything; it all stays in the sidebar.
+  </Step>
+  <Step title="Turn on protection">
+    In **Security**, switch on [anti-spam](/security/anti-spam) with the *Normal* preset, and [antinuke](/security/antinuke) for bans, kicks and role changes. If your server gets bot raids, add [verification](/security/verification).
+  </Step>
+  <Step title="Say hello to new members">
+    In **Members → Welcome & goodbye**, pick a channel and write a welcome. Add an image card if you like. Use `/automation welcome test` to see it.
+  </Step>
+  <Step title="Try a command">
+    Type `,help` (or `/general help`) in any channel. It links the full command list, and `,help ban` explains one command:
+
+    <Discord>
+      <You>,help</You>
+      <Cure>
+        <Box>
+          <Line>cure has <b>779</b> commands available.</Line>
+          <Small>Use <code>,help command</code> for one command.</Small>
+        </Box>
+        <Buttons items={["Commands ↗", "Docs ↗", "Support ↗"]} />
+      </Cure>
+    </Discord>
+  </Step>
+</Steps>
+
+## What next
+
+- Give your staff the right access with [permissions and fake permissions](/security/permissions).
+- Set up [tickets](/server/tickets) so members can ask for help privately.
+- Turn on [levels](/community/levels) to reward people who join in.
+- Make cure's replies look like your server with [punishment messages](/moderation/punishment-messages) and [Message Studio](/studio/messages).
+

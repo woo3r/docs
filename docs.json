@@ -1,0 +1,443 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "cure",
+  "description": "Guides for cure, the all-in-one Discord bot: set-up, moderation, security, tickets, music, levels, automation and every command.",
+  "colors": {
+    "primary": "#3B4F9A",
+    "light": "#F2CF7A",
+    "dark": "#3B4F9A"
+  },
+  "background": {
+    "color": {
+      "light": "#F5EFE3",
+      "dark": "#0F1426"
+    }
+  },
+  "fonts": {
+    "family": "Inter"
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs"
+  },
+  "favicon": "/images/favicon.ico",
+  "logo": {
+    "light": "/images/hakase.png",
+    "dark": "/images/hakase.png"
+  },
+  "appearance": {
+    "default": "system",
+    "strict": false
+  },
+  "icons": {
+    "library": "fontawesome"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "icon": "book-open",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "index",
+              "start/quickstart",
+              "start/commands",
+              "start/dashboard",
+              "start/ask-cure",
+              "start/dashboard-access",
+              "start/presets-templates",
+              "start/perks"
+            ]
+          },
+          {
+            "group": "Keep your server safe",
+            "pages": [
+              "security/overview",
+              "security/verification",
+              "security/anti-spam",
+              "security/antinuke",
+              "security/antiraid",
+              "security/lockdown",
+              "security/image-filter",
+              "security/backups"
+            ]
+          },
+          {
+            "group": "Moderation",
+            "pages": [
+              "moderation/members",
+              "moderation/member-lookup",
+              "moderation/cases",
+              "moderation/automod",
+              "moderation/jail-honeypots",
+              "moderation/punishment-messages",
+              "moderation/appeals",
+              "security/permissions"
+            ]
+          },
+          {
+            "group": "Run your server",
+            "pages": [
+              "server/greetings",
+              "server/roles",
+              "server/tickets",
+              "server/modmail",
+              "server/channels",
+              "server/voice-rooms",
+              "server/emoji-sorta",
+              "server/twitch"
+            ]
+          },
+          {
+            "group": "Messages and automation",
+            "pages": [
+              "studio/messages",
+              "studio/buttons-forms",
+              "studio/auto-replies",
+              "studio/webhooks",
+              "studio/workflows",
+              "studio/custom-commands",
+              "studio/scripts"
+            ]
+          },
+          {
+            "group": "Community",
+            "pages": [
+              "community/levels",
+              "community/giveaways",
+              "community/highlights",
+              "community/fun",
+              "community/games",
+              "community/chess",
+              "community/calls",
+              "community/reminders",
+              "community/vanity-rewards"
+            ]
+          },
+          {
+            "group": "Music",
+            "pages": [
+              "music/playing",
+              "music/spotify-lastfm"
+            ]
+          },
+          {
+            "group": "You",
+            "pages": [
+              "you/me-page"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "help/troubleshooting",
+              "help/server-access"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Commands",
+        "icon": "terminal",
+        "groups": [
+          {
+            "group": "For staff",
+            "pages": [
+              "reference/moderation",
+              "reference/security",
+              "reference/server",
+              "reference/roles",
+              "reference/members",
+              "reference/manage",
+              "reference/support"
+            ]
+          },
+          {
+            "group": "Set-up",
+            "pages": [
+              "reference/customize",
+              "reference/automation"
+            ]
+          },
+          {
+            "group": "For everyone",
+            "pages": [
+              "reference/general",
+              "reference/music",
+              "reference/giveaways",
+              "reference/economy",
+              "reference/community",
+              "reference/play",
+              "reference/fun",
+              "reference/discover",
+              "reference/utility",
+              "reference/more",
+              "reference/personal"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Commands",
+        "href": "https://cure.cv/commands"
+      },
+      {
+        "label": "Support",
+        "href": "https://discord.gg/ail"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Dashboard",
+      "href": "https://cure.cv/dashboard"
+    }
+  },
+  "footer": {
+    "socials": {
+      "discord": "https://discord.gg/ail"
+    }
+  },
+  "seo": {
+    "metatags": {
+      "theme-color": "#111216",
+      "og:site_name": "cure documentation",
+      "description": "Guides for cure, the all-in-one Discord bot: set-up, moderation, security, tickets, music, levels, automation and every command."
+    },
+    "indexing": "navigable"
+  },
+  "search": {
+    "prompt": "Search documentation..."
+  },
+  "redirects": [
+    {
+      "source": "/dashboard",
+      "destination": "https://cure.cv/dashboard"
+    },
+    {
+      "source": "/discord",
+      "destination": "https://discord.gg/ail"
+    },
+    {
+      "source": "/quickstart",
+      "destination": "/start/quickstart"
+    },
+    {
+      "source": "/overview/command-syntax",
+      "destination": "/start/commands"
+    },
+    {
+      "source": "/overview/permissions",
+      "destination": "/security/permissions"
+    },
+    {
+      "source": "/overview/donator-perks",
+      "destination": "/start/perks"
+    },
+    {
+      "source": "/security/moderation",
+      "destination": "/moderation/members"
+    },
+    {
+      "source": "/security/cases",
+      "destination": "/moderation/cases"
+    },
+    {
+      "source": "/security/jail-honeypot",
+      "destination": "/moderation/jail-honeypots"
+    },
+    {
+      "source": "/security/fake-permissions",
+      "destination": "/security/permissions"
+    },
+    {
+      "source": "/security/audit-backups",
+      "destination": "/security/backups"
+    },
+    {
+      "source": "/configuration/settings",
+      "destination": "/start/dashboard"
+    },
+    {
+      "source": "/configuration/settings-reference",
+      "destination": "/start/dashboard"
+    },
+    {
+      "source": "/configuration/history",
+      "destination": "/start/dashboard"
+    },
+    {
+      "source": "/configuration/channels",
+      "destination": "/server/channels"
+    },
+    {
+      "source": "/configuration/roles/overview",
+      "destination": "/server/roles"
+    },
+    {
+      "source": "/configuration/roles/autoroles",
+      "destination": "/server/roles"
+    },
+    {
+      "source": "/configuration/roles/booster",
+      "destination": "/server/roles"
+    },
+    {
+      "source": "/configuration/roles/reaction-button",
+      "destination": "/server/roles"
+    },
+    {
+      "source": "/configuration/logging-analytics",
+      "destination": "/moderation/cases"
+    },
+    {
+      "source": "/configuration/greetings",
+      "destination": "/server/greetings"
+    },
+    {
+      "source": "/configuration/autorespond",
+      "destination": "/studio/auto-replies"
+    },
+    {
+      "source": "/configuration/autoreactions",
+      "destination": "/studio/auto-replies"
+    },
+    {
+      "source": "/configuration/timers-counters",
+      "destination": "/server/channels"
+    },
+    {
+      "source": "/configuration/automation",
+      "destination": "/studio/workflows"
+    },
+    {
+      "source": "/configuration/voicemaster",
+      "destination": "/server/voice-rooms"
+    },
+    {
+      "source": "/configuration/starboard",
+      "destination": "/community/highlights"
+    },
+    {
+      "source": "/configuration/levels-counting",
+      "destination": "/community/levels"
+    },
+    {
+      "source": "/configuration/modmail",
+      "destination": "/server/modmail"
+    },
+    {
+      "source": "/utilities/giveaways",
+      "destination": "/community/giveaways"
+    },
+    {
+      "source": "/studio/overview",
+      "destination": "/studio/messages"
+    },
+    {
+      "source": "/studio/syntax",
+      "destination": "/studio/scripts"
+    },
+    {
+      "source": "/studio/embeds",
+      "destination": "/studio/scripts"
+    },
+    {
+      "source": "/studio/containers",
+      "destination": "/studio/scripts"
+    },
+    {
+      "source": "/studio/variables",
+      "destination": "/studio/scripts"
+    },
+    {
+      "source": "/music/player",
+      "destination": "/music/playing"
+    },
+    {
+      "source": "/music/playlists-sources",
+      "destination": "/music/playing"
+    },
+    {
+      "source": "/music/lyrics",
+      "destination": "/music/playing"
+    },
+    {
+      "source": "/utilities/aliases",
+      "destination": "/studio/auto-replies"
+    },
+    {
+      "source": "/utilities/media",
+      "destination": "/reference/utility"
+    },
+    {
+      "source": "/utilities/expressions",
+      "destination": "/reference/utility"
+    },
+    {
+      "source": "/utilities/reposting",
+      "destination": "/reference/utility"
+    },
+    {
+      "source": "/integrations/discovery",
+      "destination": "/reference/discover"
+    },
+    {
+      "source": "/commands/general",
+      "destination": "/reference/general"
+    },
+    {
+      "source": "/commands/moderation",
+      "destination": "/reference/moderation"
+    },
+    {
+      "source": "/commands/server",
+      "destination": "/reference/server"
+    },
+    {
+      "source": "/commands/community",
+      "destination": "/reference/economy"
+    },
+    {
+      "source": "/commands/music",
+      "destination": "/reference/music"
+    },
+    {
+      "source": "/commands/customization",
+      "destination": "/reference/customize"
+    },
+    {
+      "source": "/commands/utility",
+      "destination": "/reference/utility"
+    },
+    {
+      "source": "/help/permissions",
+      "destination": "/security/permissions"
+    },
+    {
+      "source": "/help/music",
+      "destination": "/music/playing"
+    },
+    {
+      "source": "/commands",
+      "destination": "https://cure.cv/commands"
+    },
+    {
+      "source": "/reference/studio",
+      "destination": "/reference/automation"
+    },
+    {
+      "source": "/reference/tickets",
+      "destination": "/reference/support"
+    },
+    {
+      "source": "/reference/confessions",
+      "destination": "/reference/more"
+    }
+  ]
+}

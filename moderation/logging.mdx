@@ -1,0 +1,43 @@
+---
+title: "Logging"
+description: "Send a record of what happens in your server to channels your staff can read."
+icon: "clipboard-list"
+noindex: true
+---
+
+<Warning>Logging is turned off for now. Your saved log channels are kept and come back when it returns. The automod log and the moderation channel still work.</Warning>
+
+Logs answer "what happened here?": who deleted that message, who changed that role, when someone joined. cure posts each event to the channels you choose.
+
+## Set it up
+
+**Dashboard → Moderation → Logging → Add destination**: pick a channel, then the activity it should get. Choose whole groups (*Messages*, *Moderation*, *Members*…) or single events (*message deleted*, *role given*…).
+
+{/* screenshot: logging-setup — the Add destination dialog in Moderation → Logging with a channel and a few groups picked */}
+
+A typical layout:
+
+| Channel | Gets |
+| --- | --- |
+| `#mod-log` | Moderation: bans, kicks, timeouts, cases, AutoMod |
+| `#message-log` | Messages: edits, deletions, bulk deletions |
+| `#server-log` | Members, roles, channels, invites, server changes |
+
+From Discord: `/server logs` adds and removes the same routes.
+
+## What's recorded
+
+- Messages: edits, deletions (with attachments where Discord still has them), bulk deletions, reactions
+- Members: joins, leaves, nickname and avatar changes, roles, boosts
+- Moderation: bans, kicks, timeouts, cases, AutoMod
+- Channels, threads, roles, voice activity, emojis and stickers
+- Invites, webhooks, server settings, and commands that failed
+- Voice rooms, Twitch alerts and cure's own changes
+
+The **Event catalogue** tab shows every event and which ones you're already covering.
+
+## Good to know
+
+- cure posts through a webhook it manages in each channel, so logs arrive fast and in order. It needs **Manage Webhooks** there.
+- Log channels should be staff-only: they can contain deleted messages.
+- For trends rather than single events (joins over time, busy channels), see **Server → Analytics**.

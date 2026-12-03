@@ -1,0 +1,78 @@
+---
+title: "Chess"
+description: "Play chess against members or cure, in Discord or on the dashboard, and look up Chess.com players."
+icon: "chess-pawn"
+---
+
+Games are played in cure, and Discord and the dashboard show the same game. Make a move in one and the other updates.
+
+## Start a game
+
+| You want to | In Discord | On the dashboard |
+| --- | --- | --- |
+| Challenge someone | `/chess play member:@name` | **Chess → Play → A friend**, with their user ID |
+| Post a challenge anyone can take | `/chess play` with no member | **A friend**, leave the ID empty, and share the invite link |
+| Play cure | `/chess computer level:3` | **Play → cure** |
+| Play whoever is around | `/chess queue time:5 min` | **Play → Anyone** |
+
+The Chess page is under **Servers** in the dashboard's sidebar. It needs no server.
+
+Challenges last 15 minutes. A private one can only be taken by the person it's for, and they get a DM when it's sent from the dashboard. Matchmaking pairs you with the next person who picks the same time, whether they're in Discord or on the dashboard.
+
+## Play
+
+- **Discord:** press **Move** on the game card and type a move, or use `/chess move`, which suggests your legal moves as you type. Both take `e4`, `Nf3`, `O-O`, `exd5` or `e7e8q`.
+- **Dashboard:** drag a piece, or click it and then a square. Dots show where it can go. With a keyboard, the arrow keys move between squares, and Enter or Space picks a piece up and puts it down.
+
+The card in the channel redraws itself after every move, with the board, whose move it is and the clocks.
+
+## Time
+
+Bullet, blitz, rapid, classical, or no clock. The clocks start once both players have moved. If a player doesn't make their first move within a minute, the game is called off and nobody wins.
+
+Running out of time loses, unless the other player can't possibly mate (a lone king, say). Then it's a draw.
+
+## How games end
+
+Checkmate, resigning or running out of time. These draws happen on their own, like on Chess.com:
+
+- Stalemate.
+- The same position three times.
+- Fifty moves each with no capture and no pawn move.
+- Neither side has enough to mate.
+
+You can also offer a draw. Against cure, it takes one when it's clearly losing.
+
+## Watch, replay and download
+
+Anyone can watch a game from **Chess → Watch** or its link. Finished games are in **History**: step through the moves, download them as PGN for any chess app, or ask for a review. The review shows each player's accuracy and the biggest mistakes, and it only opens once a game is over.
+
+<Note>Servers can turn chess off, or keep it to certain channels, on the dashboard's **Games** page, like any other game.</Note>
+
+## Chess.com
+
+`/chesscom` reads Chess.com's public data: profiles, ratings, recent games, daily games waiting for a move, puzzles, leaderboards, clubs and tournaments. Chess.com doesn't let other apps start or play games, so games between people here are played in cure.
+
+### Link your account
+
+`/chesscom link username:yourname` saves your username, so the other commands work without typing it. Anyone could save any name, so a saved name is only used for lookups.
+
+To prove the account is yours:
+
+<Steps>
+  <Step title="Get a code">
+    Run `/chesscom verify`. cure gives you a short code.
+  </Step>
+  <Step title="Put it in your profile">
+    Paste the code into **Location** in your [Chess.com profile settings](https://www.chess.com/settings/profile) and save.
+  </Step>
+  <Step title="Check it">
+    Run `/chesscom verify` again within 30 minutes. Once it says verified, you can take the code out.
+  </Step>
+</Steps>
+
+A verified account can get rating roles and move DMs (`/chesscom notify on:True`): a DM when a daily game is waiting for your move, once per move.
+
+### Rating roles
+
+With Manage Roles, `/chesscom roles` gives roles for Chess.com ratings. Add one per bracket, like **Blitz 1500 and up**. Each member gets the highest role they reach in each category, and loses the others. Only verified accounts count. Roles are checked every six hours, when someone verifies, and when you choose **Sync now**.

@@ -1,0 +1,39 @@
+---
+title: "Presets and settings files"
+description: "Start from a preset made for your kind of server, or save your settings as a file to keep or copy to another server."
+icon: "copy"
+---
+
+Find both in **Dashboard → Server → Presets and templates**.
+
+## Presets
+
+A preset is a starting point for a kind of server: **Community**, **Streamer** or **Support**. Each lists exactly what it sets.
+
+- Untick anything you don't want.
+- Steps that already match your server show as **Already set** and are skipped.
+- Applying it is one entry in **History**, so one undo puts everything back.
+
+Presets only change settings. They never create or delete channels or roles, and anything you set up yourself stays.
+
+## Save your settings
+
+**Download settings file** saves every dashboard setting as a JSON file. Open tickets, running giveaways and webhook links aren't included.
+
+## Load a settings file
+
+You can load a file from this server or another one. This needs **Administrator**, because it replaces every setting.
+
+<Steps>
+  <Step title="Choose the file">
+    cure reads it and shows every change it would make. Nothing changes yet.
+  </Step>
+  <Step title="Check the changes">
+    If the file came from another server, channels and roles this server doesn't have are left out, and the notes say how many.
+  </Step>
+  <Step title="Confirm">
+    cure takes a backup first, then loads the file. The backup is in **Server tools → Backups** if you want to go back.
+  </Step>
+</Steps>
+
+Some things are never copied: open tickets, running giveaways, webhooks and lockdown state stay as they are in this server. Fake permissions, Antinuke and Dashboard access are only loaded when the server owner loads the file.

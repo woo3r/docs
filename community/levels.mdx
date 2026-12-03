@@ -1,0 +1,88 @@
+---
+title: "Levels"
+description: "Members earn XP for chatting and time in voice, collect rewards and badges, and can prestige at the top."
+icon: "chart-line"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Levels reward people for taking part. Every minute someone chats, they earn a little XP; enough XP is a new level. Levels can hand out roles, unlock badges and, at the top, reset into a prestige.
+
+## Turn it on
+
+**Dashboard → Engagement → Levels**:
+
+- **XP rate**: how fast people level, from 0.5× to 5×.
+- **No XP in these channels / for these roles**: like a spam or bot channel.
+- **Level-up message**: where it goes (where they chatted, their DMs, a channel, or nowhere) and what it says. `{level.new_rank}` is the new level.
+- **Members' own level-up cards**: members can design a level-up card on their **Me** page, with a line of their own, and it shows under your level-up message. On by default; turn it off in the **Level-ups** tab.
+
+The page has five tabs: **XP**, **Level-ups**, **Rewards** (role rewards and milestones), **Prestige** and **Top members**.
+
+The server switch permits personal cards. Each member also needs to open **Me → Level-up → Text**, turn on **Show my level-up card**, and save the design. Their custom line appears inside that card. Opted-in cards can appear from level 1, including at a manual prestige cap; an empty server message or **Nowhere** still keeps level-ups quiet.
+
+Message XP is given at most once a minute per person, so spamming doesn't help.
+
+## Voice XP
+
+Voice time also earns rank XP when levels are enabled. By default, each full eligible minute earns **10 XP**, with at least **two eligible people** in the same channel. The server XP rate and prestige boost apply. Message and voice XP are earned independently.
+
+In **Dashboard → Engagement → Levels → Voice XP**, turn it on or off, set XP per minute and the minimum member count, and choose whether muted or deafened members qualify. The ignored channels and roles in **Earning XP** also apply to voice; ignored categories exclude their voice channels.
+
+Bots, the server's AFK channel and suppressed stage listeners never qualify. Joining gives no instant XP, and time while the bot is offline does not count. Voice XP uses the same rank cards, role rewards, milestones and prestige rules as message XP. With the announcement destination set to **Where they chatted**, voice level-ups appear in the voice channel's text chat.
+
+| Command | What it does |
+| --- | --- |
+| `,levels voice` | Show the current settings |
+| `,levels voice enable` / `disable` | Turn voice XP on or off |
+| `,levels voice rate 10` | Set base XP per minute, from 1 to 1,000 |
+| `,levels voice minmembers 2` | Require 1 to 25 eligible people |
+| `,levels voice ignoremuted on` | Exclude muted members; use `off` to include them |
+| `,levels voice ignoredeafened on` | Exclude deafened members; use `off` to include them |
+
+Changing these settings needs **Manage Server** or its fake permission. The Levels master switch must also be on.
+
+<Discord>
+  <You>ok that boss fight was unreal</You>
+  <Cure>
+    <Box>
+      <Line><Mention>@in the pool</Mention> reached <b>level 13</b></Line>
+    </Box>
+  </Cure>
+</Discord>
+
+## Rank cards
+
+Members see their level with `,rank` (prefix only for now): a picture card with their avatar, level, server rank and progress to the next level. `,rank customise` shows every way they can style it.
+
+{/* screenshot: rank-card — the result of ,rank for an account with a few levels and a milestone badge */}
+
+Everyone can pick an accent colour; [donators](/start/perks) can design the whole card: background, every colour, twelve fonts, overlays and animated effects. Try it on the **Perks** page of the dashboard.
+
+## Role rewards
+
+Add a role for a level, like *@Regular at level 10*. With **Keep earlier rewards** on, members collect them all; off, they only keep the highest.
+
+## Milestones and badges
+
+A milestone is a level that does more than a normal level-up: its own message, a role, some points, and a **badge** on the rank card.
+
+Each milestone can have a badge picture: pick one of cure's drawn badges (a sprout, a flame, a crown…) or upload your own. Uploads are cropped to a circle, up to 24 pictures per server.
+
+{/* screenshot: milestone-badges — Engagement → Levels → Milestones with the badge picture picker open */}
+
+## Prestige
+
+What happens at the top? Pick a style:
+
+| Style | At the cap |
+| --- | --- |
+| **Reset with a command** | XP stops until they run `,prestige`, then they're back to level 0, one prestige higher |
+| **Reset on its own** | They go back to level 0, one prestige higher, straight away |
+| **Tiers** | No reset: every few levels is a named tier (Bronze, Silver, Gold…) |
+
+Each prestige can give a small XP boost and a role. **Prestige badges** show on the rank card beside their prestige: bronze, silver, gold, platinum and diamond by default, or your own picture for each.
+
+## Other boards
+
+`/community leaderboard messages` and `/community leaderboard voice` rank members by messages sent and time in voice. `/community leaderboard post` keeps a live, updating board in a channel. Members who hide from leaderboards on their [Me page](/you/me-page) aren't shown.

@@ -1,0 +1,51 @@
+---
+title: "Punishment messages"
+description: "Rewrite what cure says in the channel and in the member's DMs when a moderator acts."
+icon: "message-pen"
+---
+
+When a moderator bans someone, cure says something twice: a short reply in the channel, and a DM to the member explaining what happened. Both have sensible defaults, and you can rewrite either for each kind of punishment.
+
+## Where
+
+**Dashboard → Moderation → Punishment messages**.
+
+{/* screenshot: punishment-messages — the Punishment messages module with Ban selected, a custom reply typed, and the preview below */}
+
+<Steps>
+  <Step title="Pick a punishment">
+    The dropdown groups them: **Removals** (ban, kick, softban, hardban), **Restrictions** (timeout, jail and the mutes) and **Warnings**. *Every punishment* is a shared DM used by any punishment without its own.
+  </Step>
+  <Step title="Choose where">
+    **In the channel** is the reply moderators see. **In their DMs** is what the member gets.
+  </Step>
+  <Step title="Write it">
+    Use **Insert a variable** to add details like the member, the reason or the case number. The preview underneath is drawn by cure itself, so what you see is what Discord gets.
+  </Step>
+  <Step title="Save">
+    Nothing changes until you press Save. **Use the default** puts cure's own message back.
+  </Step>
+</Steps>
+
+## Variables you'll use most
+
+| Variable | Becomes |
+| --- | --- |
+| `{target.mention}` | The punished member |
+| `{punishment.action}` | What happened, like *banned* |
+| `{punishment.reason}` | The reason given |
+| `{punishment.duration}` | How long, for timeouts and softbans |
+| `{punishment.case_number}` | The case number |
+| `{moderator.mention}` | The moderator |
+| `{server.name}` | Your server's name |
+
+## Make it a design
+
+Start a message with `{embed}` or `{components}` to send a full embed or container instead of text. The syntax is the same as everywhere else in cure: see [Message Studio](/studio/messages).
+
+## Good to know
+
+- Turn off **DM members when they're punished** to send no DMs at all.
+- DMs always carry a button back to your server, and an **Appeal** button when [appeals](/moderation/appeals) are on.
+- The default channel reply is just 👍, so it doesn't clutter busy channels.
+- From Discord, `/mod invoke` sets the same messages.

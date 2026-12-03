@@ -1,0 +1,44 @@
+---
+title: "Buttons and forms"
+description: "Add buttons that link, give roles or reply, and pop-up forms that collect answers."
+icon: "hand-pointer"
+---
+
+## Buttons
+
+Any design can have buttons. Each button does one thing:
+
+| A button that… | Example |
+| --- | --- |
+| Opens a link | *Read the rules* → your rules page |
+| Gives or takes a role | *Ping me for events* → toggles @Events |
+| Replies with a message | *How do I verify?* → a saved answer, only the presser sees it |
+| Opens a form | *Apply for staff* → a pop-up with questions |
+
+Add them in the design builder (**Content → Designs**), or in a script, like `{button:label: Rules && url: https://… && style: primary}`. The [script reference](/studio/scripts#button-options) lists every option.
+
+{/* screenshot: buttons-design — a posted container with two or three different buttons */}
+
+## Dropdowns
+
+A dropdown is a menu of up to 25 options, under an embed or inside a container. Each option runs a saved script, opens a form or gives a role. In the builder, add a **Dropdown**, type the placeholder and each option right on it, then click an option's line to choose what it does. Under an embed, buttons and dropdowns share Discord's five rows. In a script: `{select:Pick a role|Red=role:123…|Rules=script:rules}`.
+
+## Forms
+
+A form is a Discord pop-up with questions: short answers, paragraphs, dropdowns, checkboxes. Forms are great for applications and reports.
+
+<Steps>
+  <Step title="Build the form">
+    Ticket forms are built right in the [ticket panel](/server/tickets). Any other form is saved with `/automation form save name:apply script:{modal}$v…`: the [script reference](/studio/scripts#form-fields) shows the fields.
+  </Step>
+  <Step title="Choose what happens on submit">
+    Post the answers to a channel, give or remove roles, and reply to the person.
+  </Step>
+  <Step title="Open it from a button">
+    In the design builder, set a button's action to **Open a form** and pick it, or write `modal: apply` in a script.
+  </Step>
+</Steps>
+
+{/* screenshot: form-modal — a form pop-up opened from a button */}
+
+<Tip>A form that removes an @Unverified role on submit makes a simple "agree to the rules" gate.</Tip>

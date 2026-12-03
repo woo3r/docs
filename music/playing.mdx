@@ -1,0 +1,60 @@
+---
+title: "Playing music"
+description: "Play songs and playlists in voice, manage the queue, add filters and sing along with lyrics."
+icon: "music"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Join a voice channel, then:
+
+`/music play query:never gonna give you up`
+
+Type a song name, or paste a link from YouTube, SoundCloud, Spotify, Apple Music and more. Playlists and albums queue in full.
+
+<Discord>
+  <You>,play never gonna give you up</You>
+  <Cure>
+    <Box thumb="/images/cure-avatar.jpg">
+      <Line bold>Never Gonna Give You Up</Line>
+      <Line>Rick Astley</Line>
+      <Small>3:33, 2 queued</Small>
+      <Small>Loop off, autoplay off</Small>
+    </Box>
+    <Buttons items={["⏮", "⏸", "⏹", "⏭"]} />
+  </Cure>
+</Discord>
+
+{/* screenshot: music-player — the player panel cure posts after /music play */}
+
+## The player
+
+cure posts a player with buttons for pause, skip, previous, loop, shuffle and volume. `/music player` brings it back if it's scrolled away.
+
+| Run | To |
+| --- | --- |
+| `/music pause` / `resume` | Pause and carry on |
+| `/music skip` | Skip. `to:3` jumps to the 3rd song in the queue; `to:1:30` jumps to 1:30 in this one |
+| `/music queue` | See what's coming up, or search it |
+| `/music loop mode:track` | Repeat this song (`queue` repeats everything, `off` stops) |
+| `/music autoplay` | Keep playing similar songs when the queue runs out |
+| `/music filters preset:nightcore` | Bass boost, nightcore, vaporwave, karaoke and more |
+| `/music stop` | Stop and clear the queue |
+
+## Lyrics
+
+`/music lyrics` shows the words to what's playing, synced: the current line lights up as the song goes.
+
+{/* screenshot: music-lyrics — /music lyrics while a well-known song is playing */}
+
+## Your own music
+
+Link Spotify and you can queue your Liked Songs and playlists, or play what you're listening to right now. See [Spotify and Last.fm](/music/spotify-lastfm).
+
+## When nothing plays
+
+- cure needs **Connect** and **Speak** in the voice channel.
+- If it joins but stays silent, the song's source may have refused it. Try another link, or the song name instead of a link.
+- Server staff can limit which sources and playlist sizes are allowed in **Dashboard → Activities → Music**. They can also keep music commands to some channels there; outside them, cure says where music works.
+
+More fixes are in [troubleshooting](/help/troubleshooting).

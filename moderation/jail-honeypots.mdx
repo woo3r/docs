@@ -1,0 +1,93 @@
+---
+title: "Jail and honeypots"
+description: "Set someone aside without kicking them, and catch spam bots with a bait channel."
+icon: "lock-keyhole"
+---
+
+## Jail
+
+Jail is a quiet room. A jailed member loses access to every channel except one, where your staff can talk to them. Their roles are saved and handed back when they're released, so nothing is lost.
+
+It's the gentlest firm action: right for "let's talk about this" moments, and a safe automatic response for anti-spam and antiraid.
+
+<Steps>
+  <Step title="Set it up once">
+    Run `/mod jailsetup`, or use **Moderation → Jail & honeypots** in the dashboard. cure creates (or repairs) a jail role, a jail category and channel, and hides everything else from that role.
+
+    {/* screenshot: jailsetup — the reply after running /mod jailsetup in a test server */}
+  </Step>
+  <Step title="Jail someone">
+    `/mod jail user:@them`. Run it again to release them.
+  </Step>
+</Steps>
+
+You can edit the message jailed members see in the dashboard. cure's role needs to be above the roles it takes away; ones above it (and managed bot roles) stay put.
+
+## Honeypots
+
+Honeypots are bait channels that catch spam and compromised accounts. Set them up in **Moderation → Jail & honeypots → Honeypots**. Up to 25 traps can run in a server. Administrator is required to change them.
+
+```text
+/security honeypot add channel:#bait punishment:softkick
+/security honeypot configure channel:#bait dry_run:true
+/security honeypot preview channel:#bait
+/security honeypot warning channel:#bait
+```
+
+The warning is a card with a clear instruction, the configured action, an optional note, the trap's state and a catch counter. Previewing does not post in the trap; publishing updates cure's existing warning when possible.
+
+### Actions
+
+| Action | What happens |
+| --- | --- |
+| Ban | Bans the member. |
+| Temporary ban (`softban`) | Bans for the configured duration, then releases them. Existing traps keep their one-hour duration. |
+| Soft kick (`softkick`) | Bans and immediately releases the member to clear recent messages. They can rejoin. |
+| Kick | Removes the member without clearing their message history. |
+| Timeout | Prevents participation for the configured duration, up to 28 days. |
+| Jail | Uses the server's configured jail. Set up jail first. |
+
+Ban and soft-kick cleanup can cover up to seven days. Set cleanup to 0 to delete only the triggering message. Existing traps retain their one-day cleanup window.
+
+### Controls and evidence
+
+- **Pause** stops monitoring without deleting the configuration.
+- **Test mode** logs catches without deleting messages, sending DMs or applying punishment.
+- **DM notice** explains the trigger to the member. Closed DMs do not block moderation.
+- **Timeout first** optionally applies a one-hour timeout before removal.
+- **Include threads** also monitors threads under the bait channel.
+- **Keep active** says something in the trap once a day, then deletes it. It's on by default; see below.
+- **Safe roles** exempt trusted members. Server managers and members protected by moderation settings are always exempt. Bots, webhooks and system messages are ignored.
+- **Staff log channel** overrides the shared honeypot log destination for this trap.
+- **Evidence** includes message text and attachment links in staff logs. Message content is not stored in cure's event history.
+
+Catches use cure's automod cards, with undo and false-alarm controls. If a soft kick cannot release the member, the log records the remaining ban and offers **Unban**. A burst from one member produces one punishment and one moderation case.
+
+### Keep active
+
+Spam bots and raid tools post where the newest message is recent and skip channels that look abandoned. A trap nobody has posted in for weeks stops catching them.
+
+With **Keep active** on, cure posts a line of plain text in the trap once a day (something like *"just checking the honey hasn't gone off"*, picked at random) and deletes it a few seconds later. The channel's last activity stays fresh and nothing is left lying around. The warning card stays where it is, paused traps are skipped, and none of it is recorded in settings history.
+
+cure needs **View Channel** and **Send Messages** in the trap to post the note. If it can't, it tries again the next day.
+
+```text
+/security honeypot configure channel:#bait keep_active:false
+,honeypot configure #bait keepactive off
+```
+
+Prefix examples:
+
+```text
+,honeypot configure #bait test on
+,honeypot configure #bait history 15
+,honeypot configure #bait dm on
+,honeypot configure #bait keepactive on
+,honeypot warning #bait
+,honeypot pause #bait
+,honeypot resume #bait
+```
+
+Removing a trap stops monitoring and marks its published warning as paused. The channel itself stays.
+
+The feature design draws on [RiskyMH/honeypot](https://github.com/RiskyMH/honeypot), adapted to cure's settings, moderation cases and automod logs.

@@ -1,0 +1,59 @@
+---
+title: "Troubleshooting"
+description: "Fixes for the things that go wrong most often."
+icon: "wrench"
+---
+
+<Tip>Start with `/server audit`. It finds most setup problems (role order, missing permissions, broken links between settings) and explains each one.</Tip>
+
+## Commands
+
+<AccordionGroup>
+  <Accordion title="cure's slash commands don't show up">
+    Discord can take a few minutes to show new commands. Restart Discord (or refresh the browser). If they still don't appear, check **Server Settings → Integrations → cure**: someone may have hidden them from a channel or role.
+  </Accordion>
+  <Accordion title="&quot;You don't have permission&quot;">
+    The command needs a Discord permission you don't have (like **Ban Members** for `/mod ban`), or the server limited it in **Bot → Command access**. Staff can give access without the Discord permission using [fake permissions](/security/permissions).
+  </Accordion>
+  <Accordion title="Every command says it's off, or only works in one channel">
+    Someone set **Command access** to **Only chosen commands**, or limited commands to some channels. cure's reply says which. `,command` shows every rule, and `,command enable all` turns everything back on (it always works, even when everything else is off). See [command access](/security/permissions#command-access).
+  </Accordion>
+  <Accordion title="cure can't manage a role or member">
+    cure's role must be above the role or member it's acting on. Move it up in **Server Settings → Roles**. `/roles permissions moderation` explains exactly why an action is blocked.
+  </Accordion>
+  <Accordion title="A pop-up (form) stays open after pressing Submit">
+    Usually Discord timed out waiting. Press **Submit** again, or close and reopen it. If it keeps happening, tell us in the support server with what you were doing.
+  </Accordion>
+</AccordionGroup>
+
+## Music
+
+<AccordionGroup>
+  <Accordion title="cure joins voice but nothing plays">
+    Check cure has **Connect** and **Speak** in that channel. If it does, the source may have refused the song: try the song's name instead of a link, or another link.
+  </Accordion>
+  <Accordion title="Only part of a Spotify playlist was queued">
+    Spotify gives song details, not audio, so cure finds each song elsewhere; a few may not be found. Very big playlists can also be over the server's playlist limit (set in **Activities → Music**). For your Liked Songs, use `/music spotify liked`, which loads by count instead.
+  </Accordion>
+  <Accordion title="Lyrics don't match the song">
+    Lyrics are matched by title and artist. Live versions and remixes sometimes match the original.
+  </Accordion>
+</AccordionGroup>
+
+## Messages and automation
+
+<AccordionGroup>
+  <Accordion title="A design or script won't send">
+    The preview in **Content → Designs** shows the exact problem. Common ones: a link that isn't `https://`, more than five buttons in a row, or text over Discord's length limits.
+  </Accordion>
+  <Accordion title="A workflow doesn't run">
+    Check it's switched on, then press **Run test** in the builder: it shows each condition and what it found. `/automation workflow logs` lists recent runs and why they were skipped.
+  </Accordion>
+  <Accordion title="I changed something by mistake">
+    **Server → History** shows every change with its before and after.
+  </Accordion>
+</AccordionGroup>
+
+## Still stuck?
+
+Ask in the [support server](https://discord.gg/ail). Say what you ran, what you expected and what happened, and include a screenshot.

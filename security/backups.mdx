@@ -1,0 +1,39 @@
+---
+title: "Health checks and backups"
+description: "Find risky settings before someone else does, and keep a copy of your server's layout."
+icon: "life-ring"
+---
+
+## Health check
+
+`/server audit` reads your server and lists anything risky or broken. It changes nothing on its own.
+
+It looks for things like:
+
+- Roles with Administrator or other dangerous permissions that shouldn't have them
+- cure's role sitting below roles it needs to manage
+- Private categories with channels that aren't private
+- Old webhooks and invites nobody uses
+- Missing log channels, or Discord's own safety settings left off
+- Workflows and auto-replies that point at deleted channels or roles
+
+{/* screenshot: server-audit — the result of /server audit in a test server */}
+
+Each finding has a severity (*critical*, *high*, *medium*, *info*) and an explanation. Fix critical ones before handing out staff roles. Some findings offer a fix button: read what it will change first. Nothing is fixed automatically.
+
+## Backups
+
+A backup is a snapshot of your server's **structure**: roles, channels, categories and their permissions. It's what you need to rebuild after a nuke.
+
+| Run | To |
+| --- | --- |
+| `/server backup action:create` | Take a snapshot now |
+| `/server backup action:list` | See your snapshots |
+
+Scheduled backups can be turned on in **Automation → Server tools**.
+
+<Note>Backups hold the server's layout, not messages. Discord doesn't let bots restore deleted messages.</Note>
+
+## Incident mode
+
+`/security incident` puts the server in incident mode during an active attack: cure records everything and tightens its responses until you end it. For one switch that locks everything, see [lockdown](/security/lockdown).

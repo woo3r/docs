@@ -1,0 +1,99 @@
+---
+title: "Tickets"
+description: "Private help channels, opened from a panel, with forms, claiming and transcripts."
+icon: "ticket"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Tickets give members a private place to talk to your staff: reports, questions, applications. Each one is its own channel (or private thread) that only the member and your staff can see.
+
+## How it works
+
+1. You post a **panel** in a channel, like `#support`.
+2. A member presses a button on it (one per **ticket type**: *Help*, *Report*, *Apply*…).
+3. If that type has a **form**, they answer it first.
+4. cure opens their ticket and pings your staff.
+5. Staff claim it, help, and close it. cure saves a transcript.
+
+{/* screenshot: ticket-panel — a posted ticket panel with two or three ticket types */}
+
+## Set it up
+
+**Dashboard → Support → Tickets → New panel**.
+
+<Steps>
+  <Step title="Choose the panel channel">
+    Where the panel is posted, and whether tickets open as private channels (in a category you pick) or private threads.
+  </Step>
+  <Step title="Add ticket types">
+    Up to seven per panel. Each has its own button, staff roles, form and naming, like `report-{number}`.
+  </Step>
+  <Step title="Add a form (optional)">
+    Questions members answer before the ticket opens. Answers appear at the top of the ticket.
+  </Step>
+  <Step title="Save">
+    Press **Save** in the bar at the bottom. cure posts the panel, and later saves update it in place.
+  </Step>
+</Steps>
+
+## Design your panel
+
+Open a panel and you see it the way members will in Discord. Click any part of it to change it:
+
+- **Text**: type the title, description, a short line above the title and a footer right where they appear. Markdown and `{variables}` work.
+- **Pictures**: click the thumbnail or large image slot and paste a link.
+- **Ticket types**: each button, or each option in the dropdown, is one ticket type. Type its label in place, or click it to open its settings under the panel: name, text, description, emoji, colour, and **Accept new tickets**. Add one with **+ Ticket type**, up to seven.
+
+Under the panel, **Panel** sets the rest:
+
+| Setting | What it does |
+| --- | --- |
+| **Style** | **Container** (a box that can hold the ticket buttons) or **Embed** (a coloured edge, with types as fields) |
+| **Members choose with** | One button per type, or a dropdown with a description under each |
+| **Ticket buttons go** | Below the message, or inside the box (containers only) |
+| **List the ticket types** | Shows each type's name and description in the message. cure keeps it up to date when you rename a type |
+| **Accent colour** | The coloured stripe, or none |
+
+Use the arrows on a ticket type to change its order. Turn off **Accept new tickets** to pause a type without deleting its settings: its button is greyed out, or it's hidden from the dropdown. Existing tickets keep working.
+
+To remove a ticket type, open it and use the delete button. Deleting a panel's last type deletes the panel.
+
+<Note>
+Panels designed earlier in Message Studio keep working. Open one and you'll see its current message with **Start a panel design**, which switches it to the editor above. Discord keeps the old message until you save. Adding role, message, saved-script or form actions to a Studio design needs **Automation edit** access.
+</Note>
+
+## Inside a ticket
+
+| Run | To |
+| --- | --- |
+| `/support ticket claim` | Take it, so others know you're on it |
+| `/support ticket add user:@them` / `remove` | Bring someone in, or take them out |
+| `/support ticket rename name:` | Rename it |
+| `/support ticket transfer user:` | Hand it to another member |
+| `/support ticket close reason:` | Close it (the buttons on the ticket do the same) |
+| `/support ticket reopen` | Open it again |
+| `/support ticket transcript` | Download the conversation |
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line bold>Ticket #42</Line>
+      <Line>Opened by <Mention>@Suki</Mention></Line>
+      <Rule />
+      <Line bold>Who are you reporting?</Line>
+      <Line>@spammer123</Line>
+      <Line bold>What happened?</Line>
+      <Line>They're DMing everyone a fake Nitro link.</Line>
+    </Box>
+    <Buttons items={["Claim", "Close"]} />
+  </Cure>
+</Discord>
+
+{/* screenshot: ticket-open — a freshly opened ticket showing the form answers and the Claim / Close buttons */}
+
+## Transcripts
+
+Closed tickets are saved as transcripts you can read in **Support → Tickets → Transcripts**, and optionally posted to a log channel.
+
+<Tip>Want something to happen when tickets open or close, like giving points for a helpful close? Use a [workflow](/studio/workflows) with the ticket triggers.</Tip>

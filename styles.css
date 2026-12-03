@@ -1,0 +1,380 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Geist+Mono:wght@400;500&display=swap");
+
+/*
+ * cure docs: colours from the website's lo-fi bedroom (public/hero/bedroom, the home hero).
+ * Light is the lamp-lit room: cream walls with night-blue ink. Dark is the night sky outside
+ * the window, with the bedside lamp's warm gold as the one accent. The pink highlight is the
+ * website's. Discord showcases keep Discord's own colours.
+ * Only Mintlify's documented ids and classes are styled; no layout overrides.
+ */
+:root {
+  --cure-bg: #f5efe3;
+  --cure-bg-soft: #ede5d4;
+  --cure-surface: #fbf8f1;
+  --cure-ink: #22263a;
+  --cure-text: #45485a;
+  --cure-muted: #66656f;
+  --cure-line: #e2d9c6;
+  --cure-accent: #3b4f9a;
+  --cure-accent-soft: #e2e4f1;
+  --cure-press: rgba(34, 38, 58, 0.06);
+  --cure-mark: rgba(243, 165, 184, 0.6);
+  --cure-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root.dark {
+  --cure-bg: #0f1426;
+  --cure-bg-soft: #141a30;
+  --cure-surface: #182038;
+  --cure-ink: #f1ece0;
+  --cure-text: #c4c4cf;
+  --cure-muted: #9095aa;
+  --cure-line: #263050;
+  --cure-accent: #f2cf7a;
+  --cure-accent-soft: rgba(242, 207, 122, 0.14);
+  --cure-press: rgba(255, 255, 255, 0.06);
+  --cure-mark: rgba(243, 165, 184, 0.34);
+}
+
+body {
+  background-color: var(--cure-bg);
+}
+
+::selection {
+  background: var(--cure-mark);
+  color: inherit;
+}
+
+:is(a, button, [role="button"], input, summary):focus-visible {
+  outline: 2px solid var(--cure-accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ---------- Page title and reading text ---------- */
+
+#page-title {
+  color: var(--cure-ink);
+  font-family: "Bricolage Grotesque", "Inter", sans-serif;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* The description under the title is the one-line summary of the page. */
+#header > div > p,
+#header [data-page-description] {
+  color: var(--cure-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.prose {
+  --tw-prose-body: var(--cure-text);
+  --tw-prose-headings: var(--cure-ink);
+  --tw-prose-bold: var(--cure-ink);
+  --tw-prose-links: var(--cure-accent);
+  --tw-prose-bullets: var(--cure-muted);
+  --tw-prose-counters: var(--cure-muted);
+  --tw-prose-th-borders: var(--cure-line);
+  --tw-prose-td-borders: var(--cure-line);
+  color: var(--cure-text);
+  font-size: 16px;
+}
+
+.prose p,
+.prose li {
+  line-height: 1.65;
+}
+
+.prose li + li {
+  margin-top: 6px;
+}
+
+.prose strong {
+  color: var(--cure-ink);
+  font-weight: 600;
+}
+
+.prose h2 {
+  margin-top: 48px;
+  color: var(--cure-ink);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.prose h3 {
+  margin-top: 32px;
+  color: var(--cure-ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.prose a:not(.card) {
+  color: var(--cure-accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--cure-accent) 35%, transparent);
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+
+.prose a:not(.card):hover {
+  text-decoration-color: currentColor;
+}
+
+code,
+pre,
+kbd {
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-variant-ligatures: none;
+}
+
+/* Inline code: commands and option names. */
+.prose :not(pre) > code {
+  padding: 2px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--cure-press);
+  color: var(--cure-ink);
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
+.prose kbd {
+  padding: 2px 6px;
+  border: 1px solid var(--cure-line);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--cure-surface);
+  color: var(--cure-ink);
+  font-size: 0.8em;
+}
+
+/* ---------- Tables ---------- */
+
+.prose table {
+  margin-block: 16px 24px;
+  font-size: 15px;
+}
+
+.prose thead th {
+  color: var(--cure-ink);
+  font-weight: 600;
+}
+
+.prose :is(th, td) {
+  padding: 10px 12px;
+  vertical-align: top;
+}
+
+.prose tbody tr {
+  border-color: var(--cure-line);
+}
+
+/* ---------- Callouts, steps, cards and accordions ---------- */
+
+.callout {
+  border-radius: 12px;
+}
+
+.steps .step {
+  padding-bottom: 8px;
+}
+
+.card,
+.accordion-group {
+  border: 1px solid var(--cure-line);
+  border-radius: 16px;
+  background-color: var(--cure-surface);
+  box-shadow: none;
+}
+
+.card {
+  transition: border-color 180ms var(--cure-ease), background-color 180ms var(--cure-ease);
+}
+
+.card:is(a, [role="link"]):hover {
+  border-color: var(--cure-accent);
+  background-color: var(--cure-surface);
+}
+
+.card:is(a, [role="link"]):active {
+  transform: scale(0.99);
+}
+
+[data-component-part="card-title"] {
+  color: var(--cure-ink);
+}
+
+[data-component-part="card-content"] {
+  color: var(--cure-muted);
+}
+
+.accordion-group .accordion {
+  border-color: var(--cure-line);
+  background-color: var(--cure-surface);
+}
+
+/* ---------- Navigation ---------- */
+
+#navbar {
+  border-color: var(--cure-line);
+}
+
+:is(#sidebar, #mobile-nav) .sidebar-group-header {
+  color: var(--cure-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[data-search-item="trigger"] {
+  border-color: var(--cure-line);
+  background-color: var(--cure-surface);
+  color: var(--cure-muted);
+}
+
+/* ---------- Page outline (right rail); navigation.js adds the collapse ---------- */
+
+#table-of-contents h2 button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 8px;
+  color: var(--cure-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+#table-of-contents button[aria-expanded]::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-left: auto;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 180ms var(--cure-ease);
+}
+
+#table-of-contents button[aria-expanded="false"]::after {
+  transform: rotate(-45deg);
+}
+
+#table-of-contents nav[data-cure-collapsed="true"] #table-of-contents-content {
+  display: none;
+}
+
+#table-of-contents .toc-item > a {
+  color: var(--cure-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#table-of-contents .toc-item > a:hover {
+  color: var(--cure-ink);
+}
+
+#table-of-contents .toc-item[data-active-deepest="true"] > a,
+#table-of-contents .toc-item > a[aria-current="location"] {
+  color: var(--cure-accent);
+  font-weight: 600;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes cure-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #content-area {
+    animation: cure-fade 240ms var(--cure-ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  #table-of-contents button[aria-expanded]::after {
+    transition: none;
+  }
+
+  .card:is(a, [role="link"]):active {
+    transform: none;
+  }
+}
+
+/* ---------- Discord showcases (snippets/discord.jsx) ---------- */
+/* Discord's own dark theme in both docs themes, like the website's Discord recreations. */
+.cure-discord {
+  margin: 20px 0 28px;
+  overflow: hidden;
+  border: 1px solid var(--cure-line);
+  border-radius: 14px;
+  color: #dbdee1;
+  background: #313338;
+  font-family: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.375;
+}
+.cure-discord-body { display: grid; gap: 14px; padding: 14px 16px 16px; }
+.cure-msg { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
+.cure-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.cure-avatar-you { display: grid; place-items: center; color: #fff; background: #5865f2; font-weight: 700; }
+.cure-msg-main { min-width: 0; }
+/* A slash command's reply: "in the pool used /wrapped" above it, joined to the avatar by a spine. */
+.cure-msg-used { row-gap: 4px; }
+.cure-used { position: relative; grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; min-width: 0; margin-left: 20px; padding-left: 34px; color: #949ba4; font-size: 13px; line-height: 18px; white-space: nowrap; }
+.cure-spine { position: absolute; top: 9px; bottom: -4px; left: -1px; width: 28px; border-top: 2px solid #4e5058; border-left: 2px solid #4e5058; border-top-left-radius: 6px; }
+.cure-used-avatar { flex: none; width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
+.cure-used-name { color: #dbdee1; font-weight: 500; }
+.cure-used-command { overflow: hidden; color: #00a8fc; text-overflow: ellipsis; }
+.cure-msg-head { display: flex; align-items: center; gap: 6px; }
+.cure-name { color: #f2f3f5; font-weight: 600; }
+.cure-app { padding: 0 5px; border-radius: 4px; color: #fff; background: #5865f2; font-size: 10.5px; font-weight: 700; line-height: 16px; }
+.cure-time { color: #949ba4; font-size: 12px; }
+.cure-msg-text { color: #dbdee1; overflow-wrap: anywhere; }
+.cure-box { max-width: 520px; margin-top: 4px; overflow: hidden; border: 1px solid #3f4147; border-radius: 8px; background: #393a41; }
+.cure-box-image { display: block; width: 100%; max-height: 260px; object-fit: cover; }
+.cure-box-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; }
+.cure-box-main { display: grid; gap: 4px; min-width: 0; }
+.cure-box-thumb { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; }
+.cure-line { color: #dbdee1; overflow-wrap: anywhere; }
+.cure-bold { color: #f2f3f5; font-weight: 700; }
+.cure-big { color: #f2f3f5; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.cure-facts { display: grid; gap: 2px; }
+.cure-facts-row { display: flex; flex-wrap: wrap; gap: 2px 28px; }
+.cure-facts b { color: #f2f3f5; }
+.cure-small { color: #949ba4; font-size: 13px; }
+.cure-rule { margin: 6px 0; border: 0; border-top: 1px solid #4e5058; }
+.cure-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.cure-button { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 8px; color: #fff; background: #4e5058; font-size: 14px; font-weight: 500; }
+.cure-link { gap: 8px; background: #4e5058; }
+.cure-link-icon { flex: none; }
+.cure-reactions { display: flex; gap: 4px; margin-top: 6px; }
+.cure-reaction { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 7px; border-radius: 8px; color: #dbdee1; background: rgba(88, 101, 242, 0.15); box-shadow: inset 0 0 0 1px rgba(88, 101, 242, 0.55); font-size: 13px; font-weight: 600; }
+.cure-mention { padding: 0 2px; border-radius: 3px; color: #c9cdfb; background: rgba(88, 101, 242, 0.3); font-weight: 500; }
+.cure-only { margin-top: 6px; color: #949ba4; font-size: 12px; }
+.cure-discord :not(pre) > code { padding: 1px 4px; border: 0; border-radius: 4px; color: #dbdee1; background: #2b2d31; font-size: 0.85em; }
+@media (max-width: 640px) {
+  .cure-discord-body { padding: 12px; }
+  .cure-msg { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
+  .cure-avatar { width: 32px; height: 32px; }
+  .cure-facts-row { gap: 2px 18px; }
+  .cure-msg-used { row-gap: 4px; }
+  .cure-used { margin-left: 16px; padding-left: 26px; }
+  .cure-spine { width: 22px; }
+}
+.cure-quote { padding-left: 10px; border-left: 4px solid #4e5058; color: #dbdee1; }

@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="124" height="36" viewBox="0 0 124 36" role="img" aria-label="cure">
+  <rect x="1" y="1" width="34" height="34" rx="11" fill="#FFFDFA" stroke="#E4D8CE"/>
+  <path d="M18 9v18M10.2 13.5l15.6 9M10.2 22.5l15.6-9" stroke="#98603D" stroke-width="3" stroke-linecap="round"/>
+  <text x="46" y="26" fill="#302722" font-family="Inter,Arial,sans-serif" font-size="26" font-weight="600" letter-spacing="-1">cure</text>
+</svg>

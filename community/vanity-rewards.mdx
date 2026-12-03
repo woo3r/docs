@@ -1,0 +1,60 @@
+---
+title: "Vanity rewards"
+description: "Give a role to members who rep your server, with its link in their status or its tag on their profile."
+icon: "award"
+---
+
+import { Discord, Cure, Line, Mention } from "/snippets/discord.jsx";
+
+Members who rep your server get a role, and lose it when they stop. It's set up in **Dashboard → Content & tools → Server tools → Vanity rewards**.
+
+## What counts as repping
+
+| Choose | A member gets the role when |
+| --- | --- |
+| **Status** | Your vanity link, like `/nightowls`, is in their custom status |
+| **Server tag** | They wear your server's tag beside their name |
+| **Either** | They do one of the two |
+| **Both** | They do both at once |
+
+With **Status**, cure looks for `/` and your vanity code. If your server has no vanity link, or you want something else, type what statuses should contain, like `discord.gg/nightowls`. Separate several with commas.
+
+## Set it up
+
+<Steps>
+  <Step title="Choose what counts">
+    Status, Server tag, Either or Both. The page shows how many members wear your tag right now.
+  </Step>
+  <Step title="Pick the roles">
+    Up to five. cure's own role has to be above them in your role list.
+  </Step>
+  <Step title="Add a reward (optional)">
+    A one-time amount of your [server's currency](/community/fun#your-servers-currency-and-shop), paid the first time someone reps you. Taking it off and putting it back doesn't pay again.
+  </Step>
+  <Step title="Say thanks (optional)">
+    Pick a channel and a message. Try `{user.mention}`, `{vanity.reward}` and `{vanity.count}`.
+  </Step>
+  <Step title="Turn it on">
+    Switch on **Reward members who rep the server**.
+  </Step>
+</Steps>
+
+<Discord>
+  <Cure>
+    <Line>Thanks for repping us, <Mention>@in the pool</Mention>! Here's 💎 500 gems.</Line>
+  </Cure>
+</Discord>
+
+## Sync members
+
+Changed what counts, or the roles? Press **Sync members** on the same page. cure checks everyone against the current settings and gives or takes the reward roles, with a progress bar while it works. You can leave the page; it carries on.
+
+- Only the reward roles change. Members keep every other role.
+- Nobody is paid the one-time reward again, and no thank-you messages are posted.
+- One sync runs at a time per server.
+- Roles above cure can't be given. Move cure's role higher in **Server Settings → Roles** if one is skipped.
+
+## Good to know
+
+- Server tags are checked as members change their profile, and every few hours in case Discord missed telling cure.
+- Bots never get vanity roles.

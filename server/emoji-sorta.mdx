@@ -1,0 +1,56 @@
+---
+title: "Emoji Sorta"
+description: "Group, number and rename your server's emojis so they're easy to find, and undo it whenever you like."
+icon: "face-smile"
+---
+
+Emoji Sorta is in **Dashboard → Content & tools → Emoji Sorta**. It needs cure to have the **Manage Expressions** permission.
+
+## What it can and can't do
+
+Discord orders the emoji picker itself, by when each emoji was added. No bot can move emojis around in it.
+
+What cure can do is rename them. Emojis whose names start the same sit together when people search, so `hype_01_fire`, `hype_02_party` and `hype_03_wave` come up together, in that order. Renaming keeps every emoji's ID, so old messages and reactions still show it.
+
+## Arrange by hand
+
+<Steps>
+  <Step title="Make groups">
+    Give each group a name, like `hype` or `cats`. The name goes at the start of its emojis' names.
+  </Step>
+  <Step title="Add emojis">
+    Pick emojis from **Your emojis** to add them to the outlined group, or drag them into any group. Search and the **Still**, **Animated** and **Renamed** filters help in big servers.
+  </Step>
+  <Step title="Put them in order">
+    Drag them, or use the up and down arrows. Move one to another group with its menu.
+  </Step>
+  <Step title="Check the names">
+    Choose numbers (`01, 02`), letters (`a, b`) or none, and whether to keep each emoji's own name. Every emoji shows its old name and its new one. Names Discord wouldn't take are marked, and have to be fixed first.
+  </Step>
+  <Step title="Rename">
+    Press **Rename**. cure renames them one at a time, about one every second and a half, so it stays inside Discord's limits.
+  </Step>
+</Steps>
+
+## Sort for me
+
+**Sort for me** puts every emoji cure can rename in order and fills in the groups. Check the names in **Arrange** before renaming.
+
+| Order | What happens |
+| --- | --- |
+| **By colour** | Round the colour wheel, red to pink, with greys at the end. Optionally a group for each colour, like `red_01_heart`. |
+| **Animated first** | Animated emojis, then still ones, each in the order Discord has them. |
+| **Still first** | Still emojis, then animated ones. |
+
+With **By colour**, cure reads each emoji's main colour in your browser. Emojis whose colour can't be read go at the end.
+
+## While it runs
+
+The page shows progress and keeps going if you close it. You can **Cancel** (it stops after the emoji it's on) and **Carry on** later. If cure restarts or loses its permission partway, the job stops where it was, and **Carry on** picks it up.
+
+Emojis that were deleted, belong to an app or integration, or already have the right name are skipped, and the summary says why. Only one rename runs per server at a time.
+
+## Undo and restore
+
+- **Undo** puts back the names from before the last rename.
+- **Restore original names** renames every emoji cure has touched back to the name it had before cure first renamed it, however many times you've sorted since.

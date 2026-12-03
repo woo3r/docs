@@ -1,0 +1,33 @@
+---
+title: "Anti-spam"
+description: "Messages build up heat. Spam boils over and gets handled; normal chat never comes close."
+icon: "fire"
+---
+
+Rules like "5 messages in 5 seconds" are easy to dodge and annoying for fast typists. cure uses **heat** instead: every message adds a little, based on what's in it, and heat cools down over time.
+
+- A normal message adds a little.
+- Repeated text, lots of mentions, links, invites, walls of emoji or capitals add more.
+- When someone's heat boils over, cure acts.
+
+So a person chatting quickly never gets close, while a bot pasting the same invite five times boils over at once.
+
+{/* screenshot: anti-spam — Dashboard → Security → Anti-spam with the Normal preset selected */}
+
+## Set it up
+
+**Dashboard → Security → Anti-spam**:
+
+| Setting | What it does |
+| --- | --- |
+| **Preset** | *Relaxed*, *Normal* or *Strict*: how quickly heat boils over. Start with Normal. |
+| **Action** | Timeout (with a length), kick, ban, jail, or strip roles |
+| **Clean up** | Also delete the messages that caused it |
+| **Exempt** | Roles and channels anti-spam ignores, like staff or a bot-commands channel |
+| **Spam waves** | If several people boil over within a minute, start a [lockdown](/security/lockdown) |
+
+## Check someone's heat
+
+`,heat @member` shows how close someone is (prefix only for now). Staff can reset it from there.
+
+<Tip>Seeing false alarms in a busy channel? Exempt that channel rather than switching to Relaxed for the whole server.</Tip>

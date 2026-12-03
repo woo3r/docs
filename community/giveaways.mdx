@@ -1,0 +1,60 @@
+---
+title: "Giveaways"
+description: "Run giveaways with entry rules, bonus entries, claim deadlines and your own look."
+icon: "gift"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+## The quick way
+
+`/giveaway start duration:1d prize:Discord Nitro winners:1`
+
+cure posts the giveaway with an **Enter** button, counts entries, and picks winners at the end, pinging them and DMing them.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line big>Discord Nitro</Line>
+      <Line>Ends in 23 hours</Line>
+      <Line>Hosted by <Mention>@in the pool</Mention></Line>
+      <Small>48 entries, 1 winner</Small>
+    </Box>
+    <Buttons items={["🎉 Enter"]} />
+  </Cure>
+</Discord>
+
+## The full way: the dashboard
+
+**Dashboard → Engagement → Giveaways → New giveaway** adds everything the command can't:
+
+| Option | What it's for |
+| --- | --- |
+| **Schedule** | Post it later, at a time you choose |
+| **Required roles** | Only members with a role can enter |
+| **Entry rules** | A minimum level, account age or time in the server; roles that can't enter |
+| **Bonus entries** | Extra chances for roles, like +2 for boosters |
+| **Winner role** | A role every winner gets |
+| **Claim deadline** | Winners press *Claim prize* within a time, or it passes to someone else |
+| **Pictures** | A thumbnail and a large image |
+
+The preview on the right updates as you go.
+
+## Make it look like your server
+
+The **Design** tab sets the look of new giveaways:
+
+- **Classic**: an embed with the prize as the title.
+- **Card**: everything in one block with a coloured stripe.
+- **Compact**: one line and the button, for busy channels.
+- **Saved design**: one of your own [designs](/studio/messages), filled in with the giveaway.
+
+You can also pick an accent colour, show or hide the host and entry count, and write the winner announcement with `{winners}`, `{giveaway.prize}` and `{giveaway.host}`. Running giveaways keep the look they started with.
+
+{/* screenshot: giveaway-design — Engagement → Giveaways → Design tab with the Card look selected */}
+
+## While it runs and after
+
+`/giveaway edit` changes the prize, time, winners, description, pictures or required roles. `/giveaway end` finishes it now, `/giveaway reroll` picks new winners, `/giveaway cancel` calls it off, and `/giveaway list` shows them all.
+
+<Tip>A [workflow](/studio/workflows) with the **A member wins a giveaway** trigger can do more for winners, like posting a congratulations or giving points.</Tip>

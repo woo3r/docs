@@ -1,0 +1,35 @@
+---
+title: "Image filter (beta)"
+description: "Catch NSFW images in messages, profiles, emojis and stickers, and choose what happens."
+icon: "image"
+---
+
+The image filter looks at pictures posted in your server and sorts each one into **Safe, Drawn NSFW, Real NSFW, Suggestive** or **Gore**. It runs on cure's own trained model, on cure's servers: pictures are never sent to another company to check. It's a **beta**: it learns from examples and gets better over time, so it will sometimes be wrong. Use it as a helper, not a replacement for moderators.
+
+## What it checks
+
+Turn on any of these in **Dashboard → Security → Image filter**:
+
+- **Messages**: images people post.
+- **Profiles**: avatars when people join or change them.
+- **Emojis and stickers**: new ones added to the server.
+
+**Skip age-restricted channels** leaves channels Discord marks as NSFW alone.
+
+{/* screenshot: image-filter — Dashboard → Security → Image filter with messages and profiles on */}
+
+## Sensitivity and action
+
+**Sensitivity** sets how sure cure must be before acting: *low* only acts when very sure; *high* acts sooner and gets more false alarms. Start on *medium*.
+
+The **action** can be delete, delete and warn, delete and time out, jail, or only log.
+
+Catches go to the [automod log](/moderation/automod) (or the image filter's own log channel, if you set one). The picture is shown blurred behind a spoiler, with what the filter thought, for example *Real NSFW 91%, suggestive 6%*. **False alarm** undoes the action and stops that picture being flagged in your server again.
+
+Suggestive pictures count for a bit over half: on *medium*, a picture that's only suggestive isn't removed, but one that's explicit is.
+
+## Helping it learn
+
+**Share examples to improve the filter** is off by default. When you turn it on, uncertain images from your server may be sent, blurred, to cure's team to label, and your false alarms help too.
+
+<Warning>Never rely on the filter alone for anything illegal. Report it to Discord straight away.</Warning>

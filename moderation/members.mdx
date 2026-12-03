@@ -1,0 +1,69 @@
+---
+title: "Moderating members"
+description: "Warn, time out, kick, ban, mute and jail, and how cure keeps a record of each."
+icon: "gavel"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Every action here does two things: it acts on the member, and it opens a **case** so your team can see what happened later ([cases and history](/moderation/cases)). Most also DM the member first, so they know why.
+
+## Choose a moderation action
+
+| You want to… | Use | They can… |
+| --- | --- | --- |
+| Give a formal warning | `/mod warn` | Keep chatting. Warnings add up (see below). |
+| Stop someone talking for a while | `/mod timeout` | Read, but not talk or react, until it ends. |
+| Stop someone talking in one channel | `/mod mute` | Talk everywhere else. `/mod reactionmute` and `/mod imagemute` do the same for reactions and pictures. |
+| Remove someone, but let them come back | `/mod kick` | Rejoin with an invite. |
+| Remove someone for a set time | `/mod softban` | Rejoin when it ends; cure tells them. |
+| Remove someone | `/mod ban` | Appeal, if you've set up [appeals](/moderation/appeals). |
+| Remove someone and make it stick | `/mod hardban` | Only be unbanned by the moderator who did it, or someone above them. |
+| Hold someone aside to talk to them | `/mod jail` | See only the jail channel. See [jail](/moderation/jail-honeypots). |
+
+{/* screenshot: mod-ban — run /mod ban on a test account with a reason, and capture cure's reply */}
+
+## Reasons and member notifications
+
+Hardban requires **Administrator** (including cure's configured or fake administrator roles) or membership in the server's **antinuke administrators** list. Ban Members and moderator roles alone do not grant hardban access. Role hierarchy and protected-member checks still apply.
+
+Give a reason with every action: it goes in the case, in the member's DM and in your moderation channel. If you leave it out, cure uses the default reason from the dashboard.
+
+The DM includes a button back to your server and, if appeals are on, an **Appeal** button. You can rewrite what cure says in the channel and in the DM under **Moderation → Punishment messages**: see [punishment messages](/moderation/punishment-messages).
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line bold>Moderation notice</Line>
+      <Line>You were banned from <b>My Ailment</b>.</Line>
+      <Facts per={1} items={[["Reason", "Repeated scam links"], ["Case", "#21"]]} />
+    </Box>
+    <Buttons items={["Sent from: My Ailment", "Appeal ↗"]} />
+  </Cure>
+</Discord>
+
+{/* screenshot: mod-dm — the DM a test account receives after /mod ban, showing the Appeal button */}
+
+## Reverse a punishment
+
+`/mod unban`, `/mod untimeout` and `/mod unmute` reverse their actions and note it in the case. Running `/mod jail` again on a jailed member releases them with their roles back.
+
+## Automatic warning timeouts
+
+Under **Moderation → Punishment messages → Staff and limits → Warnings**, choose how many warnings trigger an automatic timeout, and for how long. `/mod warns` shows someone's warnings; `/mod punishments` shows everything.
+
+## Channel controls and message cleanup
+
+`/security lock` (or `,lock [channel]`) blocks messages in text and announcement channels, and new posts and replies in forums and media channels. Voice and stage channels also block new connections; people already connected stay connected. Categories pass the lock to synced children. These channel locks apply to @everyone, so explicit role or member allows can still grant access.
+
+Targeting a thread or forum post locks only that conversation. The bot needs **Manage Threads**, and thread moderators can still participate. Archived targets are reopened so moderators can keep using them. `/security unlock` or `,unlock [channel]` unlocks the thread, or resets a channel's lock permissions to inherited values. Both commands require **Manage Roles** or its fake permission.
+
+`/security hide` and `/security unhide` control channel visibility. `/mod nuke` deletes a channel and recreates it empty, with the same settings: useful after a spam attack. To clear messages, the prefix command `,purge 50` deletes the last 50 (there's no slash version yet).
+
+`,nuke confirm`, `/mod nuke`, and `,nukeschedule` require **Manage Channels** or its fake permission. Cure also needs Manage Channels in the channel it recreates.
+
+Use `,nukeremap on` to keep saved channel destinations and filters after a nuke, including welcome, leave and boost messages. This applies server-wide to manual and scheduled nukes. It starts off; `,nukeremap off` disables it again. Changing this setting needs **Manage Channels** or its fake permission. Deleted messages and message-based panels are not restored.
+
+## Role hierarchy and protected members
+
+cure won't let anyone act on someone with a higher role than theirs, or on the server owner, and members with **protected** roles can't be punished with cure at all. Not sure why an action was refused? `/roles permissions moderation` shows whether one member can moderate another, and why.

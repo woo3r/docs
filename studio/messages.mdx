@@ -1,0 +1,60 @@
+---
+title: "Message Studio"
+description: "Design messages once (embeds, containers, buttons) and use them anywhere cure talks."
+icon: "pen-ruler"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+Plain text is fine for most replies. For a rules panel, a welcome with buttons, or a giveaway that looks like your server, you'll want a **design**. Make it once, save it with a name, and use it in welcomes, auto-replies, workflows, tickets, giveaways and more.
+
+## Two kinds of design
+
+| | Embed | Container |
+| --- | --- | --- |
+| Looks like | The classic box with a coloured edge, title, fields and footer | A modern card: text, pictures, dividers and buttons laid out freely |
+| Best for | Announcements, info cards | Panels, menus, anything with buttons |
+
+{/* screenshot: designs-builder — Dashboard → Content → Designs with a container being built and its preview */}
+
+## Build one in the dashboard
+
+**Dashboard → Content → Designs → New design**. Add blocks (text, picture, button, divider), fill them in, and watch the preview: it's drawn by cure, so it's exactly what Discord will show. Save it with a name like `rules-panel`.
+
+There's also a free builder anyone signed in can use at [cure.cv/dashboard/design](https://cure.cv/dashboard/design), and a gallery of shared designs at [cure.cv/gallery](https://cure.cv/gallery).
+
+## Send it from Discord
+
+| Run | To |
+| --- | --- |
+| `/customize container send script:rules-panel` | Post a saved design here |
+| `/customize container list` | See your saved designs |
+| `/customize container export name:rules-panel` | Download its script |
+| `/customize container delete name:rules-panel` | Delete it |
+
+`/customize embed …` does the same for embeds.
+
+## Scripts: designs as text
+
+Every design is also a short text **script**, which is what `export` gives you and what you can paste anywhere cure takes a message. Blocks go in curly brackets, separated by `$v`:
+
+```text
+{components}$v{container:#5865f2}$v{text:## Welcome to {server.name}}$v{text:Read the rules, then grab your roles.}$v{/container}
+```
+
+Paste that into a welcome message, an auto-reply or a punishment message, and it becomes a container:
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line big>Welcome to My Ailment</Line>
+      <Line>Read the rules, then grab your roles.</Line>
+    </Box>
+  </Cure>
+</Discord>
+
+The [script reference](/studio/scripts) lists every block.
+
+## Variables
+
+Variables like `{user.mention}` and `{server.name}` fill in when the message is sent. `/customize variables list` shows every one, and `/customize variables test text:Hi {user.name}` previews them. You can make your own with `/customize variables set`, like a `{rules}` that holds your rules channel link.

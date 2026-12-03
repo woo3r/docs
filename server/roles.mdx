@@ -1,0 +1,66 @@
+---
+title: "Roles"
+description: "Self-assign menus, roles that follow rules, temporary roles, and giving roles back."
+icon: "user-tag"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+## Let members pick their roles
+
+**Dashboard → Members → Role menus** builds a message with buttons or a dropdown: pronouns, colours, pings for events. Members press to add or remove a role.
+
+{/* screenshot: role-menu — a posted role menu with buttons in a test server */}
+
+Prefer reactions? `/roles reactions add message:<link> emoji:🎮 role:@Gamer` gives the role to anyone who reacts with that emoji.
+
+## Roles that follow rules
+
+**Dashboard → Members → Role rules** (or `/roles role has` and `/roles role lacks`) keeps roles in step automatically. For example: *anyone with @Muted loses @Member*, or *anyone with @Level 10 gets @Regular*.
+
+## Everyday role commands
+
+With **Manage Roles** or its fake permission, `,role @yourself @role` adds or removes your own role. The role must be below your highest role and cure's highest role.
+
+| Run | To |
+| --- | --- |
+| `/roles role add` / `remove` / `toggle` | Give or take a role |
+| `/roles role temporary user role duration:7d` | Give a role that removes itself |
+| `/roles role create`, `rename`, `color`, `icon`, `move` | Make and style roles. Colours can be gradients. |
+| `/roles role members role:@Staff` | See who has a role |
+| `/roles role mass-grant` / `mass-remove` | Change many members at once, safely |
+| `/roles role cleanup` | Find empty, duplicate and risky roles |
+
+## Giving roles back
+
+Someone left and rejoined, or lost roles by mistake? `/roles role restore user:@them` gives back the roles cure saw them with before. If a role itself was deleted, `/roles role restore role:<name>` recreates it with its old settings.
+
+## Booster roles
+
+Boosters can make a personal role with their own name, colour and icon. Set it up in **Members → Role menus → Booster roles**: choose the role they go under, and what boosters may change.
+
+Boosters use these:
+
+| Command | What it does |
+| --- | --- |
+| `,boosterrole create #ff7ac6 moonlight` | Makes your role |
+| `,br delete` | Deletes your personal role and clears its shares |
+| `,boosterrole colour #ff7ac6` | Changes the colour; add a second, like `#ff7ac6 #8b5cf6`, for a gradient (`color` works too) |
+| `,boosterrole holographic` | Discord's holographic style |
+| `,boosterrole icon 🌙` | An icon from an emoji, a custom emoji, an attached image or a link |
+| `,boosterrole share @friend` | Invites a friend to wear your role too |
+| `,boosterrole unshare @friend` | Takes it back |
+| `,boosterrole leave @owner` | Stop wearing one owner's shared role |
+| `,boosterrole leave all` | Leave every shared booster role |
+| `,boosterrole info` | Your role's colours, icon, and who wears it |
+| `,boosterrole list` | Every booster role here, most worn first |
+
+Gradients and holographic roles need the server's enhanced role colours, and icons need boost level 2.
+
+**Sharing:** the friend gets an invite with **Accept** and **Decline**, and only gets the role if they accept. Invites last 10 minutes, and the booster can withdraw one with Decline. Each booster can share with up to 3 people by default. Change the number, or set it to 0 to turn sharing off, under **Sharing** in the dashboard. People a role is shared with lose it when the booster stops boosting, and get it back when they boost again.
+
+{/* screenshot: boosterrole-info, ,boosterrole info after sharing a role with one friend */}
+
+<Note>cure can only give roles below its own. If a role won't stick, move cure's role higher in **Server Settings → Roles**.</Note>
+
+A member can accept roles from any number of boosters by default. In **Roles ? Booster roles ? Sharing**, set **Shared roles per member** to a positive number to cap accepted shares, or 0 for no limit. Lowering the cap does not remove existing roles. Each owner's separate sharing allowance still applies.

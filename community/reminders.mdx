@@ -1,0 +1,52 @@
+---
+title: "Reminders"
+description: "Ask cure to remind you later, in your DMs or with a ping in the channel."
+icon: "bell"
+---
+
+import { Discord, Cure, You, Box, Line, Small, Mention } from "/snippets/discord.jsx";
+
+Tell cure when and what, and it reminds you then. Reminders are kept safe through restarts.
+
+<Discord>
+  <You>,remind tomorrow 9am send the event poster to Mira</You>
+  <Cure>
+    <Box>
+      <Line><Mention>@Ivan</Mention> I'll remind you in 14 hours in your DMs</Line>
+      <Small>ID 3f9a2c</Small>
+    </Box>
+  </Cure>
+</Discord>
+
+## Set one
+
+| Command | Does |
+| --- | --- |
+| `,remind 2h stretch` | DMs you in 2 hours |
+| `,remind tomorrow 8pm call mom` | DMs you tomorrow at 8pm, your time |
+| `,remind here friday 18:30 raid night` | Pings you in this channel instead |
+| `,remind 31 Dec 23:55 \| happy new year` | Use `\|` when the time and the reminder are hard to tell apart |
+| `/remind me when: in 2 hours about: stretch` | The same as a slash command. Add `here: True` to be pinged in the channel |
+
+`,remindme` works too.
+
+**Times** can be a length (`30m`, `2h30m`, `in 3 days`), a day (`tomorrow 9am`, `friday 18:30`, `next monday noon`), a date (`31 Dec 8pm`, `2026-12-31 20:00`) or a time on its own (`20:00`, the next time the clock says it). They're read in your own time zone. If you haven't set one, cure uses UTC and says so; set yours with `,timezone set London`.
+
+## See and cancel them
+
+| Command | Does |
+| --- | --- |
+| `,remind list` or `/remind list` | Your reminders in this server, soonest first, with their IDs |
+| `,remind cancel 3f9a2c` or `/remind cancel` | Cancels one by its ID |
+
+## When it's time
+
+cure DMs you the reminder and when you set it. If your DMs are closed, it pings you in the channel where you set it instead. A reminder you set with `here` pings you in that channel.
+
+## Limits
+
+- Up to 25 reminders per person in each server.
+- From 30 seconds to a year ahead.
+- Up to 1,000 characters each.
+
+<Tip>Server staff can have [workflows](/studio/workflows) set reminders for members too, with **Remind them later**: "remind them to verify in 1 day", "remind whoever bumped to bump again in 2 hours".</Tip>

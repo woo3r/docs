@@ -1,0 +1,114 @@
+---
+title: "Games"
+description: "Casino games with your coins, duels, word games, speed races and guessing games, all switched on or off from the dashboard."
+icon: "gamepad-2"
+---
+
+import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+
+## Playing
+
+Every game is a prefix command, like `,slots 500`, and a slash command under `/play`. `,games` lists the games this server has on; `,games stats` shows what you've played and won.
+
+| Type | Games |
+| --- | --- |
+| Casino | `,slots`, `,coinflip`, `,dice`, `,mines`, `,crash`, `,higherlower`, `,plinko`, `,scratch`, `,horserace`, `,lottery`, `,poker`, `,diceduel`, plus `,blackjack` and `,roulette` |
+| Duels | `,tictactoe` and `,rps`, against a member or against cure |
+| Word games | `,blacktea`, `,greentea`, `,redtea`, `,whitetea`, `,unscramble`, `,wordchain`, `,forbiddenword` |
+| Speed | `,fasttype`, `,mathrace` |
+| Guessing | `,guesslogo`, `,guessflag`, `,guesscountry`, `,guessanime`, `,guessmovie`, `,guesscharacter`, `,guesscar`, `,guessfood` |
+
+## Community games and activities
+
+These commands also have slash versions under `/play`. Their switches and channel restrictions are in **Dashboard → Games**.
+
+| Command | How it works |
+| --- | --- |
+| `,duckhunt` | Spawn a duck for everyone to catch. Use `collection [member] [page]`, `name id new name`, or `leaderboard`. Ducks wait for 90 seconds. Collections keep the latest 250 ducks; lifetime totals remain. |
+| `,punchline` | Submit a punchline privately with the button, then vote anonymously. At least two entries are needed. Authors and the original ending are revealed afterward. |
+| `,catsay [--gif] text` | Caption a cat photo or GIF with up to 180 characters. |
+| `,factorcap [rounds]` | Vote on strange facts and made-up statements. Sources for factual claims are revealed. |
+| `,ask question` | Receive a random yes/no reaction GIF. For fun. |
+| `,guesspokemon [rounds]` | Guess a Pokémon from a silhouette. Artwork, type hints and an optional cry link appear halfway through. |
+| `,guessbreed [rounds]` | Guess a dog's breed from a photo, with hints halfway through. |
+| `,puzzlerace [kind]` | Choose `anagram`, `wordsearch`, `sudoku` or `minesweeper`. Instructions appear with the puzzle. |
+| `,triviaroyale [rounds] [--category id] [--teams]` | Join an elimination trivia lobby. Use `,triviaroyale categories` for category IDs. In team mode the unique most-voted answer decides survival; a tie or no answer eliminates the team. |
+| `,dadduel @member` | The other member accepts, then the channel votes between your randomly assigned dad jokes. Self-votes are blocked. |
+| `,sidequest` | View today's shared activity. Use `submit what you did`, `status` or `leaderboard`. Two distinct other members approve a completion, once per UTC day. |
+
+Guess and voting games support up to 25 rounds and track guesses in `,games stats`. A unique winner of a competitive game with at least two participants receives the server's configured game reward. Sidequest completions and duck collections have their own leaderboards.
+
+### Automatic posts
+
+Open **Games → Activities** to choose channels and enable automatic duck spawns or daily sidequests. Both start off. Duck intervals are 5–1440 minutes with a little variation; daily posting hours use UTC. Channel restrictions and disabled-game settings still apply. No messages are sent to members by DM.
+
+### Providers
+
+Content comes from [Random-d.uk](https://random-d.uk/api), [JokeAPI](https://jokeapi.dev/), [CATAAS](https://cataas.com/doc.html), [Useless Facts](https://uselessfacts.jsph.pl/), [YesNo.wtf](https://yesno.wtf/), [PokéAPI](https://pokeapi.github.io/pokeapi.co/v2/), [Dog CEO](https://dog.ceo/dog-api/), [Shadify](https://shadify.yurace.pro/), [Open Trivia DB](https://opentdb.com/api_config.php), [icanhazdadjoke](https://icanhazdadjoke.com/api), and [Bored API](https://www.boredapi.com/documentation). Open Trivia DB question data is CC BY-SA 4.0; the game identifies its source.
+
+Requests have timeouts, size limits, caching where appropriate and cooling-off periods after failures or rate limits. Puzzles, dad jokes and daily activities have local fallbacks during provider outages. Duck rarity, collections, voting and game rules are implemented by cure.
+
+## Guess the logo
+
+Use `,guesslogo [rounds]` or `/play guess logo`. `,logoquiz` and `,logos` also work. Anyone in the channel can answer, with no lobby or bet.
+
+The full bundled [Simple Icons](https://github.com/simple-icons/simple-icons) collection supplies over 3,400 logos, with no category, region or difficulty filters. Games run for up to 25 rounds, with each brand appearing only once in a game. Images are large PNGs rendered locally, so no logo API key or live image service is needed.
+
+Common abbreviations, alternative names and local names count. Capitalisation, accents, spaces and punctuation do not matter. Hints appear halfway through each round; the first correct answer scores. Scores, total guesses and the server's normal game rewards are tracked as usual.
+
+## Blackjack
+
+The rules:
+
+- **Double down** on a hand's first two cards: add an equal bet, take one card and stand.
+- **Split** two matching ranks into separately played hands, up to four hands. Each new hand needs another equal bet. Doubling after a split is allowed.
+- Split aces receive one card each and stand. A split hand reaching 21 pays the regular 1:1 win, rather than the natural blackjack bonus.
+- Natural blackjack pays 3:2 profit. Two naturals push; the dealer stands on all 17s.
+- Extra wagers require sufficient balance and obey the per-hand maximum and daily loss limit. They do not start another round's cooldown.
+- Unfinished hands automatically stand when the five-minute round expires.
+
+Controls highlight the current hand, show each hand's wager, and disable unavailable moves.
+
+## Betting
+
+Casino games bet in the currency your server picks under **Dashboard → Activities → Games → Currency**: everyone's cure coins, or your [server's own currency](/community/fun#two-kinds-of-money). Bets accept a number, `1k`, `half` or `all`.
+
+<Discord>
+  <You>,roulette 500 red</You>
+  <Cure>
+    <Box>
+      <Line>Landed on <b>14 red</b></Line>
+      <Line>You won 💎 <b>500</b> gems.</Line>
+      <Small>Balance 💎 12,980 gems</Small>
+    </Box>
+  </Cure>
+</Discord>
+
+Your bet leaves your balance when the round starts and comes back with any winnings when it ends, so walking away from mines or higher or lower cashes out what you'd earned.
+
+Each server sets its own limits under **Games**:
+
+| Limit | What it does |
+| --- | --- |
+| **Smallest and largest bet** | Bets outside these are refused |
+| **Daily loss limit** | The most one member can lose here in a day. Resets at midnight UTC |
+| **Cooldown** | Seconds between rounds, for every game or one game at a time |
+
+## Word games
+
+Group games open with a **Join** button; the host can press **Start** early. Words have to be real English words.
+
+- **Black tea**: on your turn, a word containing the letters shown. Miss and you lose a life.
+- **White tea**: a word that leaves the letters out.
+- **Green tea**: everyone races; first valid word scores.
+- **Red tea**: everyone answers; the slowest, or anyone who misses, loses a life.
+- **Word chain**: start with the last letter of the word before.
+- **Forbidden word**: keep chatting without saying the hidden word.
+
+## Rewards
+
+Games that aren't bets pay the winner the server's win reward (250 unless changed), in the same currency as bets, when two or more people play. Playing against cure doesn't pay, so it can't be farmed.
+
+## Setting it up
+
+In the dashboard, **Games** lists every game with a switch and a search. From there you can also pick channels games work in, the difficulty, how long people get to answer, the regions flags come from, the anime eras and movie decades the guessing games use, and the lottery's ticket price and draw time.
