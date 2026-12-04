@@ -10,7 +10,18 @@ Fixed voice channels are either empty or too crowded. With voice rooms, there's 
 
 ## Set it up
 
-**Dashboard → Members → Voice rooms**, or `/manage voice action:setup`. cure creates a category, the Join to create channel and a panel channel. You can point it at ones you already have instead.
+Open **Dashboard → Members → Voice rooms** and choose how to start:
+
+- **cure makes them** creates a category, the Join to create channel and a panel channel for the buttons.
+- **Use my channels** lets you pick a category, a voice channel to join and a text channel for the panel that you already have. Leave any of them on **cure makes one** and cure creates just that one.
+
+From Discord, `,vm setup` makes everything. To use your own, give them in order: `,vm setup [category] [join channel] [panel channel]`. Write `new` for any cure should make, like `,vm setup Voice new #voice-panel`.
+
+{/* screenshot: voice-setup — the voice rooms setup card with Use my channels picked */}
+
+### Turning it off
+
+`,vm reset`, or **Remove** in the dashboard, deletes every room and the channels cure made. Channels you picked yourself stay. In your own panel channel, only cure's panel message is deleted. A category cure made is kept if you've added other channels to it.
 
 Then choose the defaults for new rooms: name (like `{user.display_name}'s room`), member limit, bitrate, region, and a role members get while they're in a room.
 

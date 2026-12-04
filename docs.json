@@ -86,6 +86,7 @@
               "server/modmail",
               "server/channels",
               "server/voice-rooms",
+              "server/analytics",
               "server/emoji-sorta",
               "server/twitch"
             ]
@@ -293,7 +294,7 @@
     },
     {
       "source": "/configuration/logging-analytics",
-      "destination": "/moderation/cases"
+      "destination": "/server/analytics"
     },
     {
       "source": "/configuration/greetings",

@@ -1,0 +1,156 @@
+---
+title: "Analytics"
+description: "How your server is doing: messages, voice, members and cure's features, with heatmaps, filters, a weekly digest and ,stats."
+icon: "chart-line"
+---
+
+import { Discord, You, Cure, Box, Line, Small, Rule, Buttons, Mention } from "/snippets/discord.jsx";
+
+Open **Dashboard → Server → Analytics**. Staff need **Manage Server**, or the **Analytics** group in [dashboard access](/start/dashboard-access).
+
+cure starts counting when it joins. Days before that show as empty, and the page tells you when counting began.
+
+## The page
+
+<Frame caption="1 Live now, 2 the date range and filters, 3 the tabs.">
+  <img src="/images/screenshots/analytics-overview.png" alt="The Analytics page with the live strip, filter bar and tabs highlighted" />
+</Frame>
+
+1. **Live now** shows messages in the last hour, who's in voice and how many people are online. It updates every 30 seconds.
+2. **The date range** can be today, the last 7, 30 or 90 days, the last 12 months, or your own dates. **Compare** puts the period before next to it: a dashed line on charts, and up or down on each number.
+3. **The tabs** split the page up:
+
+| Tab | What's in it |
+| --- | --- |
+| **Overview** | Messages, active members, voice time and member growth, a chart over time, when people are around, and the last 12 months day by day |
+| **Messages** | Busiest channels and categories, each channel by hour, attachments, links and reactions, and text channels nobody wrote in |
+| **Voice** | Time in voice and streaming, the most people in voice at once, busiest rooms, and voice by day and hour |
+| **Members** | Joins and leaves, who's active and who's quiet, how many newcomers stay after 1, 7 and 30 days, where they came from, and the most active members |
+| **Features** | What cure did: commands, custom commands, workflows, tickets and first reply times, modmail, music, levels, economy and moderation |
+
+Every chart and table has a download button for a CSV file.
+
+The link in your address bar keeps the tab, dates and filters, so you can share a view with other staff.
+
+## Heatmaps
+
+<Frame caption="When people are around: each square is an hour of the week. Brighter squares are busier.">
+  <img src="/images/screenshots/analytics-heatmap.png" alt="The week by hour heatmap on the Overview tab" />
+</Frame>
+
+- **When people are around** shows messages by day and hour. The Voice tab has the same for voice.
+- **The last 12 months** shows each day, like a calendar.
+- **Each channel by hour** on the Messages tab shows when each channel is busy.
+
+Hover over a square to see its number. Times use the time zone in the filters.
+
+## Filters
+
+Press **Filters** to narrow everything down.
+
+<Frame caption="More filters: channels, a role or a member, the time zone and bots.">
+  <img src="/images/screenshots/analytics-filters.png" alt="The filter panel open under the filter bar" />
+</Frame>
+
+| Filter | Does |
+| --- | --- |
+| **Channels and categories** | Count only these, or everything except these. A category counts every channel in it |
+| **Role** | Only members with this role |
+| **Member** | One member. You can also open anyone from the Members tab |
+| **Time zone** | Which time zone days and hours use. Your own is first |
+| **Include bots** | Count messages from bots too. Off by default |
+
+**Clear** removes every filter.
+
+### One member
+
+Pick a member and the whole page shows only them: their messages, voice time, channels and when they're around.
+
+<Frame caption="Looking at one member. Press the cross to see everyone again.">
+  <img src="/images/screenshots/analytics-member.png" alt="The Analytics page filtered to one member" />
+</Frame>
+
+<Note>Detailed numbers, which you need for filters, members and hours, go back 90 days. For longer ranges, the server's daily totals are kept for a year, so charts still show them without filters.</Note>
+
+## Weekly digest
+
+At the bottom of the Overview tab, turn on the **weekly digest** and pick a channel and day. Each week cure posts:
+
+- a heatmap of when people were around;
+- messages, active members, voice time and member growth, each compared with the week before;
+- the busiest channels and the busiest time;
+- what cure's features did, like tickets opened and how fast staff first replied;
+- a button to open analytics.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line big>This week in Test Server</Line>
+      <Small>26 November to 2 December</Small>
+      <Rule />
+      <Line><b>4,812</b> messages</Line>
+      <Small>Up 12% on the week before</Small>
+      <Line><b>86</b> active members</Line>
+      <Small>Down 3% on the week before</Small>
+      <Line><b>41 h</b> in voice</Line>
+      <Small>Up 20% on the week before. 9 at once at the most</Small>
+      <Line><b>+7</b> members</Line>
+      <Small>11 joined and 4 left</Small>
+      <Rule />
+      <Line><b>Busiest channels</b></Line>
+      <Line>1. <Mention>#general</Mention> with 2,140 messages</Line>
+      <Line>2. <Mention>#gaming</Mention> with 980 messages</Line>
+      <Line><b>Busiest time</b> Saturdays around 21:00 (UTC)</Line>
+      <Rule />
+      <Line><b>cure this week</b></Line>
+      <Line>312 commands used</Line>
+      <Line>6 tickets opened, first reply in 14 min on average</Line>
+      <Buttons items={["Open analytics"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+The digest uses UTC. cure needs View Channel, Send Messages and Attach Files in its channel. **Send one now** posts one straight away.
+
+## ,stats
+
+Anyone can see their own numbers with `,stats`:
+
+| Command | Shows |
+| --- | --- |
+| `,stats` | Your last 30 days: messages and your rank, voice time, reactions, top channels, your busiest time and a heatmap |
+| `,stats 7` | The same for any number of days from 1 to 90 |
+| `,stats @member` | Someone else's. Staff only |
+| `,stats server` | The server's numbers, busiest channels and most active members. Staff only |
+
+Staff means **Manage Server** or the **Analytics** group in dashboard access. Their replies have an **Open in dashboard** button that opens the same view. Times use your time zone from `,timezone set`, or UTC.
+
+<Discord>
+  <You>,stats</You>
+  <Cure>
+    <Box>
+      <Line big>Your stats in Test Server</Line>
+      <Small>Over the last 30 days, times in Europe/London</Small>
+      <Rule />
+      <Line><b>612</b> messages</Line>
+      <Small>#4 of 132 members who talked. Up 18% on the 30 days before</Small>
+      <Line><b>9 h 40 min</b> in voice</Line>
+      <Line><b>85</b> reactions</Line>
+      <Rule />
+      <Line><b>Top channels</b></Line>
+      <Line>1. <Mention>#general</Mention> with 340 messages</Line>
+      <Line><b>Busiest time</b> Fridays around 20:00</Line>
+    </Box>
+  </Cure>
+</Discord>
+
+`,mystats` and `,activity` do the same.
+
+## What's kept
+
+cure counts activity. It never keeps message text.
+
+- **Hourly counts for each member** (messages, voice time, reactions and so on) are deleted after **90 days**.
+- **Daily totals for the server**, with no member IDs, are kept for **1 year**.
+
+The [privacy policy](https://cure.cv/privacy) has the details.
