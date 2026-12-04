@@ -61,7 +61,7 @@ An incoming webhook is a private link. Whatever another app POSTs to it, cure po
     In **Incoming**, give it a name (like Ko-fi) and pick the channel it posts in. Press **Make**.
   </Step>
   <Step title="Copy its URL">
-    It looks like `https://cure.cv/api/hooks/3f9a1c2b7d4e/…`. Paste it into the other app wherever it asks for a webhook URL.
+    It looks like `https://curebot.site/api/hooks/3f9a1c2b7d4e/…`. Paste it into the other app wherever it asks for a webhook URL.
   </Step>
   <Step title="Choose what it posts">
     Open the webhook and fill in **What to post**. Leave it empty to start; see the options below.
@@ -114,7 +114,7 @@ Copy your incoming webhook's URL from the dashboard and replace the example URL 
   <Tab title="Bash / zsh">
 
 ```bash
-curl -X POST "https://cure.cv/api/hooks/<id>/<secret>" \
+curl -X POST "https://curebot.site/api/hooks/<id>/<secret>" \
   -H "content-type: application/json" \
   -d '{"from_name": "Ivan", "amount": "5.00", "message": "testing"}'
 ```
@@ -125,7 +125,7 @@ curl -X POST "https://cure.cv/api/hooks/<id>/<secret>" \
 ```powershell
 $request = @{
   Method = "Post"
-  Uri = "https://cure.cv/api/hooks/<id>/<secret>"
+  Uri = "https://curebot.site/api/hooks/<id>/<secret>"
   ContentType = "application/json"
   Body = '{"from_name": "Ivan", "amount": "5.00", "message": "testing"}'
 }
@@ -136,7 +136,7 @@ Invoke-RestMethod @request
   </Tab>
   <Tab title="Command Prompt">
 ```batch
-curl.exe -X POST "https://cure.cv/api/hooks/<id>/<secret>" ^
+curl.exe -X POST "https://curebot.site/api/hooks/<id>/<secret>" ^
   -H "content-type: application/json" ^
   -d "{\"from_name\": \"Ivan\", \"amount\": \"5.00\", \"message\": \"testing\"}"
 ```

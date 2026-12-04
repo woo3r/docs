@@ -186,7 +186,7 @@
     "links": [
       {
         "label": "Commands",
-        "href": "https://cure.cv/commands"
+        "href": "https://curebot.site/commands"
       },
       {
         "label": "Support",
@@ -196,7 +196,7 @@
     "primary": {
       "type": "button",
       "label": "Dashboard",
-      "href": "https://cure.cv/dashboard"
+      "href": "https://curebot.site/dashboard"
     }
   },
   "footer": {
@@ -218,7 +218,7 @@
   "redirects": [
     {
       "source": "/dashboard",
-      "destination": "https://cure.cv/dashboard"
+      "destination": "https://curebot.site/dashboard"
     },
     {
       "source": "/discord",
@@ -426,7 +426,7 @@
     },
     {
       "source": "/commands",
-      "destination": "https://cure.cv/commands"
+      "destination": "https://curebot.site/commands"
     },
     {
       "source": "/reference/studio",
