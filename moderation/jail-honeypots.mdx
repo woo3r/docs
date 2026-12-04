@@ -27,12 +27,14 @@ You can edit the message jailed members see in the dashboard. cure's role needs 
 
 Honeypots are bait channels that catch spam and compromised accounts. Set them up in **Moderation → Jail & honeypots → Honeypots**. Up to 25 traps can run in a server. Administrator is required to change them.
 
-```text
-/security honeypot add channel:#bait punishment:softkick
-/security honeypot configure channel:#bait dry_run:true
-/security honeypot preview channel:#bait
-/security honeypot warning channel:#bait
-```
+From Discord:
+
+| Run | To |
+| --- | --- |
+| `/security honeypot add` | Make a channel a trap and pick what happens to anyone caught |
+| `/security honeypot configure` | Change a trap's settings, like test mode |
+| `/security honeypot preview` | See the warning card without posting it |
+| `/security honeypot warning` | Post or update the warning card in the trap |
 
 The warning is a card with a clear instruction, the configured action, an optional note, the trap's state and a catch counter. Previewing does not post in the trap; publishing updates cure's existing warning when possible.
 
@@ -71,22 +73,9 @@ With **Keep active** on, cure posts a line of plain text in the trap once a day 
 
 cure needs **View Channel** and **Send Messages** in the trap to post the note. If it can't, it tries again the next day.
 
-```text
-/security honeypot configure channel:#bait keep_active:false
-,honeypot configure #bait keepactive off
-```
+To turn it off, set **Keep active** off in the dashboard, or run `/security honeypot configure` with `keep_active` set to false.
 
-Prefix examples:
-
-```text
-,honeypot configure #bait test on
-,honeypot configure #bait history 15
-,honeypot configure #bait dm on
-,honeypot configure #bait keepactive on
-,honeypot warning #bait
-,honeypot pause #bait
-,honeypot resume #bait
-```
+The prefix version is `,honeypot`, followed by what to do and the trap's channel: `configure` (test mode, cleanup history, DM notice, keep active), `warning`, `pause` and `resume`.
 
 Removing a trap stops monitoring and marks its published warning as paused. The channel itself stays.
 

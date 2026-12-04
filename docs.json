@@ -168,7 +168,6 @@
               "reference/general",
               "reference/music",
               "reference/giveaways",
-              "reference/economy",
               "reference/community",
               "reference/play",
               "reference/fun",
@@ -207,8 +206,11 @@
   "seo": {
     "metatags": {
       "theme-color": "#111216",
-      "og:site_name": "cure documentation",
-      "description": "Guides for cure, the all-in-one Discord bot: set-up, moderation, security, tickets, music, levels, automation and every command."
+      "description": "Guides for cure, the all-in-one Discord bot: set-up, moderation, security, tickets, music, levels, automation and every command.",
+      "og:site_name": "cure docs",
+      "og:type": "website",
+      "og:locale": "en_GB",
+      "twitter:card": "summary_large_image"
     },
     "indexing": "navigable"
   },
@@ -402,7 +404,7 @@
     },
     {
       "source": "/commands/community",
-      "destination": "/reference/economy"
+      "destination": "/reference/community"
     },
     {
       "source": "/commands/music",
