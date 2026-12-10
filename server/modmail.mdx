@@ -32,3 +32,40 @@ Unlike [tickets](/server/tickets), modmail uses **your own bot account**, with y
 ## Saved replies
 
 Write answers you give often ("How do I verify?") once, as text or a design, and send them from the thread with one command.
+
+## Your own commands
+
+Build staff commands of your own in **Modmail → Commands**, like `?resolve`. Each one is a list of steps that run in order. Steps can:
+
+- message the member
+- ask them something with buttons or a form
+- move the thread to a category
+- set a status, priority or tag
+- wait, or wait for a reply
+- leave a staff note or ping a role
+- rename the channel or pause the member's messages
+- send the transcript
+- give or take a role, or run a workflow
+- close the conversation
+
+Steps like **Wait for a reply** and **Ask the member** split into branches, so you choose what happens when the member answers and what happens when they don't.
+
+Custom commands follow your modmail bot's command mode, so they work with its prefix, as slash commands, or both. Anything typed after the command is filled in wherever you wrote `{args}`, and `{staff}` is whoever ran it.
+
+<Tip>Start from a template. **Resolve** asks whether that's everything, moves the thread to a Resolved category, and closes it if the member doesn't reply within 12 hours. A reply moves it back.</Tip>
+
+## Automations
+
+Automations use the same steps, but run on their own. They can start when:
+
+- a conversation opens, optionally only for one topic
+- the member replies
+- nobody replies for a while (the member, after a staff reply; or staff, after the member's message)
+- a conversation closes
+
+A member's reply stops any wait that's still counting down, so an automatic close never lands on someone who just answered. Staff replies don't stop it. Waits survive restarts.
+
+The editor shows a live preview of both sides as you build: the member's DMs and the staff channel. Select a step to see the conversation at that point.
+
+You can have up to 25 commands and 25 automations, with up to 20 steps each (branches included).
+
