@@ -6,6 +6,17 @@ icon: "key"
 
 import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
 
+## When you add cure
+
+Four different things decide what happens. Don't mix them up:
+
+- **Who can add cure**: you need **Manage Server** in the server.
+- **What the bot is given**: adding cure to a server asks Discord for the **Administrator** permission. Discord shows the full list before you agree, and you can untick any of it. If you do, give cure the permissions each feature you turn on needs; `/server audit` tells you what's missing.
+- **Where cure can act**: Discord never lets a bot manage a role above its own, Administrator or not. Keep the cure role above the roles it hands out or moderates.
+- **Who can use each command**: set by the command's own requirement, your [staff roles](#staff-roles), [fake permissions](#fake-permissions) and the server's command settings. The bot having Administrator doesn't let members use staff commands.
+
+You can also add cure to your own Discord account instead of a server. That asks for no server permissions.
+
 ## Staff roles
 
 Tell cure who your staff are in **Moderation → Punishment messages → Staff and limits**:
