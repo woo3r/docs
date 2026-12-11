@@ -1,0 +1,148 @@
+---
+title: "Staff"
+description: "Run your staff team: departments and ranks, quotas, scores, breaks and leave, promotions, reviews and reports."
+icon: "users"
+---
+
+import { Discord, You, Cure, Box, Line, Small, Rule, Buttons, Mention } from "/snippets/discord.jsx";
+
+Open **Dashboard → Support → Staff**. Staff managers need **Manage Server**, or the **Staff team** group in [dashboard access](/start/dashboard-access).
+
+cure counts the work your staff already do (messages, moderation actions, tickets, modmail, appeals and time in voice), checks it against the targets you set, and tells you who's ready for the next rank. Everything is free.
+
+## The page
+
+The Staff page has five tabs:
+
+| Tab | What's in it |
+| --- | --- |
+| **Team** | Everyone on staff, who's on duty, on a break or on leave, and **Needs you**: leave requests, promotions and reviews waiting on a manager. Open anyone for their own page |
+| **Leaderboard** | Staff ranked by score for this week, this month, last week or last month |
+| **Coverage** | When staff are around, hour by hour, so you can spot the gaps |
+| **Reports** | Weekly and monthly reports, and a spreadsheet of the team's numbers |
+| **Settings** | One page per part: general, departments and ranks, promotions, quotas, scores, recognition, reviews, breaks, tracking and notifications |
+
+## Departments and ranks
+
+Staff are whoever has a department's roles. cure starts with two departments:
+
+- **Moderation**, which uses the staff, moderator and admin roles from moderation settings, so an older setup keeps working;
+- **Support**, linked to tickets.
+
+Add your own in **Settings → Departments and ranks**. Ranks are roles inside a department, lowest first, like Trial mod then Moderator.
+
+## Quotas
+
+A quota is a set of targets for a period: daily, weekly, monthly or your own dates. Each target is one thing cure counts, like **Moderation actions 10** or **Tickets closed 8**.
+
+- A quota can apply to everyone, one department, one role or one member.
+- **While on leave** decides what approved leave does: pause the quota, shrink it to fit, or keep it as it is.
+- When a period ends, each person gets a DM saying whether they met it, and managers get a list of who missed it in the staff log channel. Both can be turned off in **Notifications**.
+
+Staff check theirs with `/staff quota`.
+
+<Discord>
+  <You>/staff stats</You>
+  <Cure>
+    <Box>
+      <Line bold>sukii</Line>
+      <Small>Moderation, Trial mod</Small>
+      <Rule />
+      <Line bold>This week</Line>
+      <Line>Messages <b>212</b></Line>
+      <Line>Moderation actions <b>14</b></Line>
+      <Small>9 warnings, 4 timeouts, 1 ban</Small>
+      <Line>Tickets closed <b>9</b></Line>
+      <Line>Score <b>412</b>, 1st of 5</Line>
+      <Rule />
+      <Line bold>Weekly quota</Line>
+      <Line>Moderation actions <b>14</b> of 10</Line>
+      <Line>Tickets closed <b>9</b> of 8</Line>
+      <Small>2 of 2 done, ends in 2 days</Small>
+      <Buttons items={["Open in dashboard"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+### What counts
+
+Not every message counts. In **Settings → Tracking and fair play** you can leave channels out, and cure ignores very short messages, repeats and messages sent in a rush. A moderation action undone by the same person within an hour counts for neither.
+
+## Scores
+
+A score turns everything someone did into one number, so the team can be ranked. In **Settings → Scores**, start from a preset (**Balanced**, **Moderation**, **Support** or **Activity**), then move the sliders to say how much each thing is worth and where it stops counting. Scores can also be a custom formula.
+
+Scores rank the leaderboard, pick Staff of the Month candidates and fill the reports. Managers always see scores; whether staff see the leaderboard and the numbers on it is up to you.
+
+## Breaks, leave and shifts
+
+Staff can step away four ways:
+
+- **A message** in a break channel you pick, written the way they'd tell the team, like "brb 20, dinner" or "lunch, back at 2". cure reacts to show the break started, and "back" ends it;
+- **The status panel**, buttons cure posts with `/staff panel`;
+- **Commands**: `/staff break`, `/staff back` and `/staff leave`;
+- **Their status**: going away in Discord, or idling in voice.
+
+Leave can need a manager's approval first. **Shifts** add an on-duty clock with `/staff shift`, and `/staff list` shows who's on duty, on a break or on leave.
+
+## Promotions
+
+In **Settings → Promotions**, say what each rank asks for: days at the rank below, active days, quotas met in a row, an average weekly score, and no confirmed fair-play flags. cure checks everyone once a day and suggests whoever is ready in the staff log channel.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line bold>Promotion suggested</Line>
+      <Line><Mention>@sukii</Mention> from Trial mod to <b>Moderator</b> in Moderation</Line>
+      <Small>30 days as Trial mod: 64 days</Small>
+      <Small>Met their last 4 quotas: 4 of 4 met</Small>
+      <Small>A weekly score of 300 on average: 386 on average</Small>
+      <Small>No confirmed flags in 30 days: None</Small>
+      <Buttons items={["Approve", "Deny", "Open in dashboard"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+**Approve** gives them the new rank's role and takes away the old one. **Deny** changes nothing, and cure won't suggest that rank again for 30 days. Promotions are off until you turn them on, and start in **You approve each one**. Switch to **Automatic** to skip the approval. Demotions after missed quotas are a separate switch, off by default.
+
+cure needs **Manage Roles**, and its role must be above every rank role.
+
+Staff see what their next rank needs with `/staff rank`.
+
+## Recognition and reviews
+
+- **Kudos**: staff thank each other with `/staff kudos`, up to three times a week. On by default.
+- **Staff of the Month**: cure picks candidates by score each month, and a manager chooses the winner. Off by default.
+- **Ratings**: members rate the help they got after a ticket or modmail conversation closes. A low rating goes to the staff log channel.
+- **Reviews**: managers write check-ins with a rating and goals, every 90 days by default. People only see the reviews shared with them.
+
+## Reports and exports
+
+Turn on **reports** to get a weekly and monthly summary in a channel. `/staff report` shows the report so far.
+
+`/staff export` gives managers the team's numbers as a spreadsheet, for any period or the full quota and score history. With the `,staff export` prefix command, it comes by DM so the numbers don't land in a channel.
+
+## Commands
+
+| Run | To |
+| --- | --- |
+| `/staff stats` | See your stats this week, or a team member's (managers and leads) |
+| `/staff quota` | See how far along your quotas are |
+| `/staff break` and `/staff back` | Take a break and come back. `,break` and `,back` work too |
+| `/staff leave` | Ask for time off, like 3 days for exams |
+| `/staff shift` | Go on or off duty |
+| `/staff list` | See who's on duty, on a break or on leave |
+| `/staff leaderboard` | Staff ranked by score |
+| `/staff kudos` | Thank a staff member |
+| `/staff rank` | Your rank and what the next one needs |
+| `/staff report` | The staff report so far (managers) |
+| `/staff export` | The team's numbers as a spreadsheet (managers) |
+| `/staff panel` | Post the status panel (managers) |
+
+## Workflows and the assistant
+
+[Workflows](/studio/workflows) can start when staff go on a break, come back, miss a quota, get promoted and more, and can set someone's staff status. Managers can also ask the assistant about the team, like who missed their quota last week.
+
+## Your data
+
+cure keeps each person's hourly activity for 90 days. Summaries (quota results, scores, awards, reviews and breaks) stay while your server uses cure, and are deleted 90 days after someone leaves staff. See the [privacy policy](https://curebot.site/privacy).

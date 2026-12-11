@@ -84,6 +84,7 @@
               "server/roles",
               "server/tickets",
               "server/modmail",
+              "server/staff",
               "server/channels",
               "server/voice-rooms",
               "server/analytics",
@@ -152,7 +153,8 @@
               "reference/roles",
               "reference/members",
               "reference/manage",
-              "reference/support"
+              "reference/support",
+              "reference/staff"
             ]
           },
           {
