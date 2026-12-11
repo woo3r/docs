@@ -339,11 +339,13 @@ kbd {
 .cure-used { position: relative; grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; min-width: 0; margin-left: 20px; padding-left: 34px; color: #949ba4; font-size: 13px; line-height: 18px; white-space: nowrap; }
 .cure-spine { position: absolute; top: 9px; bottom: -4px; left: -1px; width: 28px; border-top: 2px solid #4e5058; border-left: 2px solid #4e5058; border-top-left-radius: 6px; }
 .cure-used-avatar { flex: none; width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
-.cure-used-name { color: #dbdee1; font-weight: 500; }
-.cure-used-command { overflow: hidden; color: #00a8fc; text-overflow: ellipsis; }
+.cure-used-name { color: #dbdee1; font-weight: 600; }
+.cure-used-command { display: inline-flex; align-items: center; gap: 3px; overflow: hidden; color: #00a8fc; font-weight: 500; text-overflow: ellipsis; }
+.cure-used-icon { flex: none; width: 14px; height: 14px; }
 .cure-msg-head { display: flex; align-items: center; gap: 6px; }
 .cure-name { color: #f2f3f5; font-weight: 600; }
-.cure-app { padding: 0 5px; border-radius: 4px; color: #fff; background: #5865f2; font-size: 10.5px; font-weight: 700; line-height: 16px; }
+.cure-app { display: inline-flex; align-items: center; gap: 1px; padding: 0 5px 0 3px; border-radius: 4px; color: #fff; background: #5865f2; font-size: 10.5px; font-weight: 700; line-height: 16px; }
+.cure-app svg { width: 14px; height: 14px; }
 .cure-time { color: #949ba4; font-size: 12px; }
 .cure-msg-text { color: #dbdee1; overflow-wrap: anywhere; }
 .cure-box { max-width: 520px; margin-top: 4px; overflow: hidden; border: 1px solid #3f4147; border-radius: 8px; background: #393a41; }

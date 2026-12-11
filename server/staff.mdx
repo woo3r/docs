@@ -4,7 +4,7 @@ description: "Run your staff team: departments and ranks, quotas, scores, breaks
 icon: "users"
 ---
 
-import { Discord, You, Cure, Box, Line, Small, Rule, Buttons, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Line, Small, Rule, Buttons, Mention } from "/snippets/discord.jsx";
 
 Open **Dashboard → Support → Staff**. Staff managers need **Manage Server**, or the **Staff team** group in [dashboard access](/start/dashboard-access).
 
@@ -42,10 +42,9 @@ A quota is a set of targets for a period: daily, weekly, monthly or your own dat
 Staff check theirs with `/staff quota`.
 
 <Discord>
-  <You>/staff stats</You>
-  <Cure>
+  <Cure used="/staff stats">
     <Box>
-      <Line bold>sukii</Line>
+      <Line bold>in the pool</Line>
       <Small>Moderation, Trial mod</Small>
       <Rule />
       <Line bold>This week</Line>
@@ -93,7 +92,7 @@ In **Settings → Promotions**, say what each rank asks for: days at the rank be
   <Cure>
     <Box>
       <Line bold>Promotion suggested</Line>
-      <Line><Mention>@sukii</Mention> from Trial mod to <b>Moderator</b> in Moderation</Line>
+      <Line><Mention>@in the pool</Mention> from Trial mod to <b>Moderator</b> in Moderation</Line>
       <Small>30 days as Trial mod: 64 days</Small>
       <Small>Met their last 4 quotas: 4 of 4 met</Small>
       <Small>A weekly score of 300 on average: 386 on average</Small>

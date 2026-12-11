@@ -51,14 +51,17 @@ export const Cure = ({ only, name = "cure", avatar, used, children }) => (
         <img className="cure-used-avatar" src="/images/showcase-member.png" alt="" />
         <span className="cure-used-name">in the pool</span>
         <span>used</span>
-        <span className="cure-used-command">{used}</span>
+        <span className="cure-used-command">
+          <svg className="cure-used-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.5 10 3.5 8 5.5 6 3.5ZM12.5 6 14.5 8 12.5 10 10.5 8ZM3.5 6 5.5 8 3.5 10 1.5 8ZM8 10.5 10 12.5 8 14.5 6 12.5Z" /></svg>
+          {used.startsWith("/") ? used.slice(1) : used}
+        </span>
       </div>
     ) : null}
     {name === "cure" || avatar
       ? <img className="cure-avatar" src={avatar ?? "/images/cure-avatar.jpg"} alt="" />
       : <div className="cure-avatar cure-avatar-you" aria-hidden="true">{name.slice(0, 1).toUpperCase()}</div>}
     <div className="cure-msg-main">
-      <div className="cure-msg-head"><span className="cure-name">{name}</span><span className="cure-app">APP</span><span className="cure-time">Today at 4:12 PM</span></div>
+      <div className="cure-msg-head"><span className="cure-name">{name}</span><span className="cure-app"><svg viewBox="0 0 16 16" aria-label="Verified" role="img"><path fill="currentColor" d="M7.4 11.17 4 8.62l1-1.36 2 1.53L10.64 4 12 5z" /></svg>APP</span><span className="cure-time">Today at 4:12 PM</span></div>
       {children}
       {only ? <div className="cure-only">Only you can see this</div> : null}
     </div>
