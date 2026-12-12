@@ -28,12 +28,31 @@ Set them up in **Dashboard → Content → Autoresponders**, or with `/automatio
 
 {/* screenshot: autoresponder — a member's message and cure's automatic reply in a test channel */}
 
+### Limit who and where
+
+Every autoresponder and autoreaction works for everyone, everywhere, until you limit it. Open the rule in the dashboard and choose **Only some** under **Who and where**:
+
+| List | What it does |
+| --- | --- |
+| **Only in these channels** | Works in these channels and nowhere else. Threads follow their channel, and a category covers every channel in it |
+| **Never in these channels** | Skips these channels |
+| **Only for these roles** | Works for members with at least one of these roles |
+| **Never for these roles** | Skips anyone with one of these roles |
+| **Only for these members** | Works for these people and nobody else |
+| **Never for these members** | Skips these people |
+
+Leave a list empty to skip it. The "never" lists always win, so a role you leave out stays left out even in an allowed channel. Up to 25 of each.
+
+In Discord, use `limit` with the trigger, then `only`, `ignore` or `clear`, like `,autorespond limit how do i verify only #verify`. Mention channels, roles and members in any mix.
+
 ## Autoreactions
 
 When a message contains a word, cure reacts with an emoji: 👋 on "good morning", ⭐ on "suggestion". Or react to *every* message in a channel (good for a suggestions or art channel):
 
 - `/automation autoreaction add emoji:👋 trigger:good morning`
 - `/automation autoreaction messages channel:#suggestions emoji_1:👍 emoji_2:👎`
+
+Keyword reactions can be limited the same way as autoresponders, like `,autoreaction limit good morning ignore #serious`. See [limit who and where](#limit-who-and-where).
 
 ## Custom commands
 
@@ -42,3 +61,16 @@ Make commands of your own in **Dashboard → Automation → Custom commands**: a
 ## Aliases
 
 Give built-in commands extra names. `/customize alias add name:b command:ban` makes `,b` work like `,ban`. `/customize alias list` shows them all.
+
+An alias can also fill in arguments and flags for you, so a long command becomes a short one:
+
+| Alias | Runs | So typing | Runs |
+| --- | --- | --- | --- |
+| `,b` | `ban -delete 7` | `,b @ivan spamming` | `,ban @ivan spamming -delete 7` |
+| `,raid` | `ban {0} raiding -delete 7` | `,raid @ivan` | `,ban @ivan raiding -delete 7` |
+| `,gifsay` | `catsay --gif {}` | `,gifsay hi` | `,catsay --gif hi` |
+
+- `{}` is everything typed after the alias, `{0}` the first word, `{1}` the second. Without a placeholder, what's typed goes after the alias's own words.
+- Flags are added every time. If someone types the same flag themselves, theirs wins, so `,b @ivan -delete 1` deletes one day instead of seven.
+
+The easiest way to build one is **Dashboard → Automation → Custom commands → Aliases**. Pick the command and its usage shows up, its flags are one click away, and **Try typing** shows exactly what cure will run before you save.

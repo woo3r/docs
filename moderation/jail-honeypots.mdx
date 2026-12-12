@@ -36,7 +36,21 @@ From Discord:
 | `/security honeypot preview` | See the warning card without posting it |
 | `/security honeypot warning` | Post or update the warning card in the trap |
 
-The warning is a card with a clear instruction, the configured action, an optional note, the trap's state and a catch counter. Previewing does not post in the trap; publishing updates cure's existing warning when possible.
+The warning is a card with a big heading, what happens to anyone who posts, a honey pot picture and a counter button showing how many have been caught. Pressing the counter tells only that person. Previewing does not post in the trap; publishing updates cure's existing warning when possible.
+
+#### Change the warning
+
+Everything on the card can change in **Moderation → Jail & honeypots → Honeypots**, on the trap's **Warning card** tab:
+
+| Change | How |
+| --- | --- |
+| **Heading** | Your own, or leave it empty for "DO NOT SEND MESSAGES IN THIS CHANNEL" |
+| **Text** | Your own wording. `{honeypot.action}` says what happens, `{honeypot.count}` how many were caught |
+| **Picture** | The honey pot, your server icon, a link, or none |
+| **Counter button** | Its text and emoji, or turn it off |
+| **Saved design** | Swap the whole card for one of your [designs](/studio/messages). cure adds the counter button under it |
+
+Saving updates a card that's already posted. A paused or test-mode trap still says so under custom text, so staff aren't caught out.
 
 ### Actions
 

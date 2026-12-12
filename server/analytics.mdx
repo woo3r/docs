@@ -123,6 +123,8 @@ Anyone can see their own numbers with `,stats`:
 | `,stats @member` | Someone else's. Staff only |
 | `,stats server` | The server's numbers, busiest channels and most active members. Staff only |
 
+The reply is one page at a time, so it stays small in the channel. Use the arrows to flip between your numbers, your top channels, and when you're around with the heatmap. Only whoever ran it can turn the pages, and the arrows go after five quiet minutes.
+
 Staff means **Manage Server** or the **Analytics** group in dashboard access. Their replies have an **Open in dashboard** button that opens the same view. Times use your time zone from `,timezone set`, or UTC.
 
 <Discord>
@@ -136,11 +138,9 @@ Staff means **Manage Server** or the **Analytics** group in dashboard access. Th
       <Small>#4 of 132 members who talked. Up 18% on the 30 days before</Small>
       <Line><b>9 h 40 min</b> in voice</Line>
       <Line><b>85</b> reactions</Line>
-      <Rule />
-      <Line><b>Top channels</b></Line>
-      <Line>1. <Mention>#general</Mention> with 340 messages</Line>
-      <Line><b>Busiest time</b> Fridays around 20:00</Line>
+      <Small>Overview, 1 of 3</Small>
     </Box>
+    <Buttons items={["◀", "▶"]} />
   </Cure>
 </Discord>
 
