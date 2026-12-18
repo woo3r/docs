@@ -1,0 +1,73 @@
+---
+title: "Kick alerts"
+description: "Announce Kick streams, sum each one up when it ends, and celebrate follows, subs and gifts."
+icon: "signal-stream"
+---
+
+import { Discord, Cure, Box, Line, Facts, Small, Buttons } from "/snippets/discord.jsx";
+
+Add the Kick channels your community watches, and cure posts in your server when they go live. The alert keeps up with the stream (title, category, viewers), and when it ends it can turn into a recap of how it went.
+
+## Set it up
+
+**Dashboard → Feeds → Kick → Add streamer**. Kick has no channel search, so type the exact channel name or paste a kick.com link. Then choose:
+
+| Setting | What it does |
+| --- | --- |
+| **Channel** | Where alerts go |
+| **Ping these roles** | Off by default, so nobody's pinged by surprise |
+| **Style** | A card, a compact line, plain text, or your own design |
+| **Line above** | A message above the card, like "We're live" with `{kick.stream.category}` |
+| **When the stream ends** | Update the alert, leave it, or delete it |
+| **Stream recap** | When the alert updates, it sums the stream up |
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line bold>sweetily is live on Kick</Line>
+      <Line>ranked grind until diamond</Line>
+      <Facts items={[["Streaming", "VALORANT"], ["Watching", "312"]]} />
+      <Small>Started 14 minutes ago</Small>
+    </Box>
+    <Buttons items={["Watch stream ↗"]} />
+  </Cure>
+</Discord>
+
+## Stream recap
+
+With **Stream recap** on, the alert changes when the stream ends to show how long it ran, the most people watching at once, every category played, and how many new followers, subs, gifted subs and KICKs came in. The recap counts need community events from Kick, so on a bot that only checks Kick every minute you'll see the length, peak viewers and categories.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line bold>sweetily was live on Kick</Line>
+      <Facts items={[["Streamed for", "3h 12m"], ["Peak viewers", "1,284"], ["Played", "VALORANT, Just Chatting"], ["New followers", "214"], ["Subs", "37 (25 gifted)"], ["KICKs", "1,500"]]} />
+    </Box>
+    <Buttons items={["Open channel ↗"]} />
+  </Cure>
+</Discord>
+
+## Community alerts
+
+Turn on **Extras → Community alerts** to post when someone follows, subs, renews, gifts subs or sends KICKs. Pick which ones you want, the channel (it can differ from the live alerts), and the smallest KICK gift worth a post. New followers are grouped into one post a minute so a raid doesn't flood the channel, and community alerts never ping anyone.
+
+## Filters and extras
+
+- **Skip mature streams** skips streams Kick marks as mature.
+- **Only these categories**, **Only titles with** and **Skip titles with** narrow down which streams are announced.
+- **Quiet period** stops a stream that drops and restarts from being announced twice.
+- **Live discussion thread** opens a thread on each alert and archives it when the stream ends.
+- **Live role** gives the streamer's Discord account a role while they're live.
+- **Publish to following servers** shares alerts from an announcement channel.
+
+## Sub roles
+
+On the **Roles** tab, pick your Kick channel, a subscriber role and a linked role. Members link their Kick once from **Me → Connections**, and cure gives the subscriber role while their sub runs, gifted subs included, then takes it back when it runs out. The linked role goes to everyone who linked, sub or not.
+
+Kick doesn't share a list of existing subs, so cure learns about subs as they happen. Someone who subbed before you set this up gets the role when their sub renews. cure only keeps your Kick name, never your Kick sign-in.
+
+## Do more when someone goes live
+
+Workflows have **A Kick stream goes live** and **A Kick stream ends** triggers, and a **Kick streamer** condition. Give a "Live now" role, post in another channel, or anything else: see [workflows](/studio/workflows).
+
+<Note>Kick channels added with the old Kick feed moved into this page on their own. They ping the same role and leave the post as it is when the stream ends, like before.</Note>

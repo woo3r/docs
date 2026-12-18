@@ -89,7 +89,9 @@
               "server/voice-rooms",
               "server/analytics",
               "server/emoji-sorta",
-              "server/twitch"
+              "server/twitch",
+              "server/kick",
+              "server/discography"
             ]
           },
           {

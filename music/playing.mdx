@@ -33,6 +33,18 @@ Livestreams play too. Paste a YouTube live or Twitch link and cure plays it unti
 
 cure posts a player with buttons for pause, skip, previous, loop, shuffle and volume. `/music player` brings it back if it's scrolled away.
 
+Staff choose how it looks in **Dashboard → Activities → Music → Now playing look**:
+
+| Look | What members see |
+| --- | --- |
+| **Panel, cover beside the song** | The song, its cover and the queue, the default |
+| **Big artwork** | The cover large, with the song under it |
+| **One line** | The song and who asked for it |
+| **The requester's card** | The now playing card of whoever queued the song, as they styled it on their Me page |
+| **Your own design** | Your own message, with variables like `{track}`, `{requester}` and `{queue.next}` |
+
+You can also pick an accent colour and hide the buttons.
+
 | Run | To |
 | --- | --- |
 | `/music pause` / `resume` | Pause and carry on |
@@ -48,6 +60,38 @@ cure posts a player with buttons for pause, skip, previous, loop, shuffle and vo
 `/music lyrics` shows the words to what's playing, synced: the current line lights up as the song goes.
 
 {/* screenshot: music-lyrics — /music lyrics while a well-known song is playing */}
+
+## Radio
+
+`/music radio search:lofi` finds live internet radio stations by name or genre, from [Radio Browser](https://www.radio-browser.info), a free directory of stations from around the world. Pick one from the menu and it plays in your voice channel. With no search, it shows popular stations and your server's own station.
+
+<Discord>
+  <You>,radio lofi</You>
+  <Cure>
+    <Box>
+      <Line bold>Stations for lofi</Line>
+      <Line bold>1. Lofi Girl radio</Line>
+      <Small>France, lofi, chill, 128 kbps</Small>
+      <Line bold>2. Chillhop</Line>
+      <Small>Netherlands, lofi, hip hop, 192 kbps</Small>
+    </Box>
+  </Cure>
+</Discord>
+
+Queue a song while the radio is on and the song takes over. The radio doesn't come back by itself afterwards, except for your server's station.
+
+### Your server's station
+
+A station is one voice channel that plays a live station or a playlist on repeat. Set it up in **Dashboard → Activities → Music → Radio station**: pick the channel, then search for a station, paste a stream link, or paste a playlist link from Spotify, YouTube, SoundCloud or Bandcamp.
+
+- It starts when someone joins its channel, and leaves 2 minutes after the last person goes. Switch on **Stay connected** to keep it playing to an empty channel.
+- Songs people queue take over, and the station comes back when the queue ends.
+- `,radio station` starts it straight away.
+- cure plays in one voice channel per server, so a server has one station.
+
+## Look up an artist
+
+`/music discography artist:Radiohead` lists an artist's albums, EPs and singles, newest first. Filter to albums or to singles and EPs, and pick a release to see its tracks, with links to listen on Deezer or Spotify.
 
 ## Your own music
 

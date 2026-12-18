@@ -41,6 +41,11 @@ The panel's buttons work on the room you're in, if you own it:
 | Info | Who owns it, who's allowed, limits |
 | Claim | Take over a room whose owner left |
 | Delete | Delete the room |
+| Disconnect | Move someone out of the room. They can come back unless you lock it or remove them |
+| Increase / decrease | Raise or lower the member limit by one |
+| Activity | Start a Discord activity, like Watch Together or Gartic Phone, in the room |
+
+The last four are new, so they start hidden on cure's panel. Turn them on under **Buttons**.
 
 **Info** shows your room at a glance:
 
@@ -54,5 +59,22 @@ The panel's buttons work on the room you're in, if you own it:
 </Discord>
 
 `/manage voice` does the same from a command.
+
+## Design your own panel
+
+The panel doesn't have to look like cure's. Under **Control panel**, pick **Your own design** and start from a template, or from a blank embed:
+
+- **Icon grid**: one embed with a two-column guide and ten emoji buttons in two rows.
+- **Two embeds**: a welcome embed with the button guide in a second embed under it.
+- **Cards**: containers with labelled buttons, grouped by what they do.
+- **Labelled** and **Minimal**: shorter versions with named buttons, or just the five most used.
+
+The designer opens full screen in Message Studio. Change any text, add up to ten embeds or switch to containers, and put the buttons wherever you want. To make a button control the room, open its settings and set the action to **Voice room**, then pick the control. A button can show just an emoji: clear its label. **Start a new row** moves the buttons after it down a row.
+
+Use `{voice.join}` to mention the Join to create channel. `{voice.panel}`, `{voice.category}` and `{voice.rooms}` (how many rooms are open) work too.
+
+When you save, cure checks the design and updates the panel message. A design needs at least one voice room button. If it ever stops working, for example because an image link breaks, cure shows its own panel instead and the dashboard says why.
+
+In a script of your own, a voice room button is written as `voice: lock`, the same way as the other button actions.
 
 <Note>Rooms can be renamed once every ten minutes, because Discord limits how often channels can change name.</Note>

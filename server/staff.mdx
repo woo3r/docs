@@ -20,7 +20,13 @@ The Staff page has five tabs:
 | **Leaderboard** | Staff ranked by score for this week, this month, last week or last month |
 | **Coverage** | When staff are around, hour by hour, so you can spot the gaps |
 | **Reports** | Weekly and monthly reports, and a spreadsheet of the team's numbers |
-| **Settings** | One page per part: general, departments and ranks, promotions, quotas, scores, recognition, reviews, breaks, tracking and notifications |
+| **Settings** | One page per part: general, log channels, departments and ranks, promotions, quotas, scores, recognition, reviews, breaks, tracking and notifications |
+
+## Log channels
+
+In **Settings → Log channels**, choose a separate destination for leave requests, inactivity, rank changes, reviews, low ratings, fair-play flags, staff awards, missed quotas, coverage alerts and reports. Several logs can share a channel. **None** turns off that log; the notification switches still apply.
+
+Existing setups keep their old staff log destination for each category. A separate report channel is preserved too. Public promotion and award announcements keep their own settings.
 
 ## Departments and ranks
 
@@ -33,11 +39,11 @@ Add your own in **Settings → Departments and ranks**. Ranks are roles inside a
 
 ## Quotas
 
-A quota is a set of targets for a period: daily, weekly, monthly or your own dates. Each target is one thing cure counts, like **Moderation actions 10** or **Tickets closed 8**.
+A quota is a set of targets for a period: daily, weekly, monthly or your own dates. Each target is one thing cure counts, like **Moderation actions 10**, **Tickets closed 8** or **Members invited 5**.
 
 - A quota can apply to everyone, one department, one role or one member.
 - **While on leave** decides what approved leave does: pause the quota, shrink it to fit, or keep it as it is.
-- When a period ends, each person gets a DM saying whether they met it, and managers get a list of who missed it in the staff log channel. Both can be turned off in **Notifications**.
+- When a period ends, each person gets a DM saying whether they met it, and managers get a list of who missed it in the missed-quota log channel. Both can be turned off in **Notifications**.
 
 Staff check theirs with `/staff quota`.
 
@@ -67,6 +73,8 @@ Staff check theirs with `/staff quota`.
 
 Not every message counts. In **Settings → Tracking and fair play** you can leave channels out, and cure ignores very short messages, repeats and messages sent in a rush. A moderation action undone by the same person within an hour counts for neither.
 
+**Members invited** counts people who join through a staff member's invite link. The same rules as `/server invites` keep it fair: rejoins, accounts under a week old and inviting yourself don't count, and each member only counts once.
+
 ## Scores
 
 A score turns everything someone did into one number, so the team can be ranked. In **Settings → Scores**, start from a preset (**Balanced**, **Moderation**, **Support** or **Activity**), then move the sliders to say how much each thing is worth and where it stops counting. Scores can also be a custom formula.
@@ -86,7 +94,7 @@ Leave can need a manager's approval first. **Shifts** add an on-duty clock with 
 
 ## Promotions
 
-In **Settings → Promotions**, say what each rank asks for: days at the rank below, active days, quotas met in a row, an average weekly score, and no confirmed fair-play flags. cure checks everyone once a day and suggests whoever is ready in the staff log channel.
+In **Settings → Promotions**, say what each rank asks for: days at the rank below, active days, quotas met in a row, an average weekly score, and no confirmed fair-play flags. cure checks everyone once a day and suggests whoever is ready in the rank change log channel.
 
 <Discord>
   <Cure>
@@ -112,7 +120,7 @@ Staff see what their next rank needs with `/staff rank`.
 
 - **Kudos**: staff thank each other with `/staff kudos`, up to three times a week. On by default.
 - **Staff of the Month**: cure picks candidates by score each month, and a manager chooses the winner. Off by default.
-- **Ratings**: members rate the help they got after a ticket or modmail conversation closes. A low rating goes to the staff log channel.
+- **Ratings**: members rate the help they got after a ticket or modmail conversation closes. A low rating goes to the low-rating log channel when its notification is on.
 - **Reviews**: managers write check-ins with a rating and goals, every 90 days by default. People only see the reviews shared with them.
 
 ## Reports and exports

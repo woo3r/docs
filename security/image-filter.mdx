@@ -4,7 +4,7 @@ description: "Catch NSFW images in messages, profiles, emojis and stickers, and 
 icon: "image"
 ---
 
-The image filter looks at pictures posted in your server and sorts each one into **Safe, Drawn NSFW, Real NSFW, Suggestive** or **Gore**. It runs on cure's own trained model, on cure's servers: pictures are never sent to another company to check. It's a **beta**: it learns from examples and gets better over time, so it will sometimes be wrong. Use it as a helper, not a replacement for moderators.
+The image filter looks at pictures posted in your server and sorts each one into **Safe, Drawn NSFW, Real NSFW, Suggestive** or **Gore**. It runs on cure's own trained model, on cure's servers. Pictures are only sent to another company if you turn on the [OpenAI check](#openai-check). It's a **beta**: it learns from examples and gets better over time, so it will sometimes be wrong. Use it as a helper, not a replacement for moderators.
 
 ## What it checks
 
@@ -24,9 +24,17 @@ Turn on any of these in **Dashboard → Security → Image filter**:
 
 The **action** can be delete, delete and warn, delete and time out, jail, or only log.
 
-Catches go to the [automod log](/moderation/automod) (or the image filter's own log channel, if you set one). The picture is shown blurred behind a spoiler, with what the filter thought, for example *Real NSFW 91%, suggestive 6%*. **False alarm** undoes the action and stops that picture being flagged in your server again.
+Catches go to the [automod log](/moderation/automod) (or the image filter's own log channel, if you set one). The picture is shown behind a spoiler, not blurred, so your staff can see what was removed, along with what the filter thought, for example *Real NSFW 91%, suggestive 6%*. **False alarm** undoes the action and stops that picture being flagged in your server again.
 
 Suggestive pictures count for a bit over half: on *medium*, a picture that's only suggestive isn't removed, but one that's explicit is.
+
+Very dark, washed-out or tinted pictures don't slip past: cure evens out the light before it looks for skin.
+
+## OpenAI check
+
+**Check images with OpenAI first** is off by default, and only an administrator can turn it on. OpenAI's moderation model is trained on far more pictures than cure's, so when it's on, it checks each image first and its answer decides. Images your moderators or cure's team already labelled still go by that label. The log card says which one decided.
+
+This sends the image to OpenAI to be checked. OpenAI doesn't use it to train its models. If OpenAI is slow or unavailable, cure's own model checks the image instead.
 
 ## Helping it learn
 

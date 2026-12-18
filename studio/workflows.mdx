@@ -16,7 +16,23 @@ That one workflow replaces a moderator remembering to check every new member, ev
 
 ## Start from a template
 
-**Workflows** lists ready-made workflows under **Start from a template**. Each one opens in the editor switched off, as a normal workflow you can change:
+The **Templates** tab lists ready-made workflows in two groups, **Staff** and **Your community**. Each one opens in the editor switched off, as a normal workflow you can change.
+
+**Staff** templates work with the [staff module](/server/staff) and the metrics you made there. Most start from a [custom command](/studio/custom-commands), so make the command the template names first:
+
+| Template | Does |
+| --- | --- |
+| **Add staff points**, **Remove staff points** | A manager's command adds or takes away points, with a reason, straight away |
+| **Staff points with approval** | Staff ask for points; a manager approves or rejects before they land |
+| **Check your points**, **Points leaderboard** | Staff see their own points, or the top of the board |
+| **Weekly staff report** | Every Monday, posts the top five for a metric in your staff log |
+| **Staff quota reminder** | Once a week, reminds staff who are under their goal |
+| **Event participation**, **Training completion** | Records who hosted an event or finished training |
+| **Staff warnings** | Counts warnings for a staff member and tells managers on the third |
+| **Automatic milestone reward**, **Metric goal shout-out** | Rewards or thanks someone as they reach a goal |
+| **New staff welcome** | Greets someone when they get a staff role |
+
+**Your community** templates:
 
 | Template | Does |
 | --- | --- |
@@ -39,22 +55,55 @@ Roles and channels differ in every server, so templates leave them empty. The ed
   <img src="/images/screenshots/workflows-templates.png" alt="The Workflows page with the template gallery highlighted" />
 </Frame>
 
+## Build one step by step
+
+**New workflow** opens a guided builder that asks six questions in order:
+
+<Steps>
+  <Step title="When should it start?">
+    A custom command, a member joining, a schedule, a metric goal, or any other trigger. For a custom command, pick which one.
+  </Step>
+  <Step title="Who can use it?">
+    Everyone, a role, staff, or staff managers. Optionally, what to tell someone who isn't allowed.
+  </Step>
+  <Step title="What needs to be true?">
+    Checks to pass first, like a channel or a staff rank. You can skip this.
+  </Step>
+  <Step title="What should it do?">
+    The actions, in order: change a metric, give a role, ask a manager to approve, and so on.
+  </Step>
+  <Step title="What should it say?">
+    A reply, a message in a channel, a DM, or a note in the staff log.
+  </Step>
+  <Step title="Check and save">
+    A summary in plain words, anything that still needs picking, and a test run. Name it, choose whether to switch it on now, and save.
+  </Step>
+</Steps>
+
+What you build is a normal workflow. **Open in the full editor** takes it to the editor at any point, with everything you picked so far.
+
 ## The editor
 
-Open a workflow, or press **New workflow**, and the editor fills the whole window.
+Open a workflow and the editor fills the whole window.
 
 | Part | What it does |
 | --- | --- |
-| **Top bar** | Back to the list, the workflow's name, on or off, undo and redo, **Test**, and **Save** |
+| **Top bar** | Back to the list, the workflow's name, on or off, list or canvas, undo and redo, **Test**, and **Save** |
 | **Add a step** (left) | Every step, grouped and searchable. Click one to add it, or drag it onto the canvas |
 | **Canvas** (middle) | Your steps and the links between them |
-| **Settings** (right) | The selected step's settings. With nothing selected, an overview, recent runs and shortcuts |
+| **Settings** (right) | The selected step's settings. With nothing selected, an overview, recent runs, earlier versions and archiving |
 
 <Frame caption="1 the top bar, 2 Add a step, 3 the canvas, 4 the selected step's settings.">
   <img src="/images/screenshots/workflow-editor.png" alt="The workflow editor with four numbered areas" />
 </Frame>
 
-On phones the canvas fills the screen. **Add a step** and a step's settings open as sheets from the bottom, and undo and redo sit with the zoom buttons.
+On phones the editor opens in the list view. **Add a step** and a step's settings open as sheets from the bottom.
+
+### List or canvas
+
+The **list** shows the steps top to bottom in the order a run meets them, with the paths after a check or a question indented under it. Each step has **Add a step** below it, which adds the new step there and links it in. In a step's settings, move it up or down; removing a step joins up the steps either side of it. Steps no run can reach are listed at the end under **Not linked**.
+
+The **canvas** shows the same workflow as a map, for building branches by dragging. Switch between them at any time from the top bar. **Tidy** lays the canvas out again neatly.
 
 ### Moving around
 
@@ -123,6 +172,21 @@ Nothing changes in your server until you press **Save**. If you try to leave wit
 
 Switch a workflow **On** in the top bar, or straight from the list, to start it running.
 
+### Earlier versions
+
+Each time you save a change, cure keeps the version before it. The overview lists the last 10, with who saved each one and when. **Load** puts that version in the editor; save to keep it, or leave without saving to go back.
+
+### Live, paused, draft and archived
+
+| State | Means |
+| --- | --- |
+| **Live** | Switched on and running |
+| **Paused** | Switched off after it was live |
+| **Draft** | Never switched on |
+| **Archived** | Put away. It never runs and sits in its own section at the bottom of the list |
+
+Archive a workflow from its overview, and **Bring back** it from the list. It comes back paused. Deleting a workflow also deletes its runs and versions.
+
 ## How a run moves
 
 When the trigger happens, a **run** starts at the trigger and follows the links:
@@ -153,6 +217,10 @@ The trigger is the first step, and every workflow has exactly one. Select it to 
 | **Giveaways** | A giveaway starts, ends, or a member wins one |
 | **Moderation** | A member is warned, timed out, kicked, banned or jailed; an appeal is sent or decided |
 | **Twitch** | A stream goes live, a stream ends |
+| **Staff** | A staff member goes on or comes back from a break, goes on or off duty, starts or ends leave, misses a quota, changes rank, gets kudos, wins Staff of the Month, counts as inactive, joins or leaves the staff team, or reaches a metric's goal; a review is shared; a custom metric changes |
+| **Custom commands** | A custom command is used, or one of its buttons pressed |
+
+Staff triggers need the [staff module](/server/staff) on. Changes a workflow makes to a metric don't start workflows, so nothing loops. For a custom command, add a **Command name** check to pick which command.
 
 The editor only offers steps and checks that make sense for your trigger. If you change the trigger later, steps that no longer fit are marked **This step needs a different trigger**.
 
@@ -246,6 +314,21 @@ Ask a question and go a different way for each answer.
 
 The answer picked is `{answer}`, its number (1 to 5) is `{answer.number}`, and the ID of whoever pressed it is `{answer.user}`. Once answered, the buttons grey out and the message says who answered. Like long waits, questions survive restarts.
 
+### Ask for approval
+
+**Ask for approval** is a question with two buttons, **Approve** and **Reject**, that only staff managers or a role you pick can answer. It pings them, and the member who started the run can never sign off their own request. It goes down **Approve**, **Reject** or **No answer**, and later steps can use `{approval.status}` (approved, rejected or timeout) and `{approval.by.name}`.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line><strong>Points request</strong></Line>
+      <Line><Mention>@sukii</Mention> asks for 5 Event points</Line>
+      <Small>Ran game night</Small>
+    </Box>
+    <Buttons items={["Approve", "Reject"]} />
+  </Cure>
+</Discord>
+
 <Frame caption="1 an ask step with an output per answer and one for no answer, 2 its settings.">
   <img src="/images/screenshots/workflow-ask.png" alt="An ask step on the canvas and its settings" />
 </Frame>
@@ -267,6 +350,7 @@ A check tests things about what happened. The editor lists the ones that fit you
 | About | Tests |
 | --- | --- |
 | **The member** | Is a bot, account age in days, has or lacks a role, is boosting, days since they joined, their ID |
+| **Their staff place** | Is on the staff team, is a staff manager, their department, their rank (at least, or below) |
 | **The message** | Its text, length, files attached, has a link, mentions in it |
 | **Where** | Channel, channel type (text, voice, announcement, forum, stage, category, thread), channel name, voice channel |
 | **The event** | Reaction, ticket panel, reason, appeal decision, new level, giveaway prize, post tags and title, thread title, command name, bot ID, form, modmail topic and rating, Twitch streamer |
@@ -346,6 +430,16 @@ Numbers compare with *is over* and *is under*; text with *is*, *is not* and *con
     | **Run a custom command** | One of your [custom commands](/studio/custom-commands): one of its functions by name, or its command script. It runs as the member |
     | **Cancel waiting runs** | Stops this workflow's (or another's, or every workflow's) waiting runs for this member |
   </Accordion>
+  <Accordion title="Staff">
+    | Action | Settings |
+    | --- | --- |
+    | **Change their staff status** | On a break (with a length and reason), back, on duty or off duty |
+    | **Change a metric** | A metric, add, take away, set or reset, an amount (variables work, like `{command.arguments.amount}`), a reason, and who for. It runs with a manager's say, so the metric's own approval and daily limit don't apply: put an approval step before it if someone should sign off |
+    | **Get a metric** | Reads someone's value, goal, place on the board or the period's name into a variable |
+    | **Metric leaderboard** | The top people for a metric, into a variable you can post |
+    | **Get staff info** | Someone's rank, departments, status, or whether they're staff or a manager, into a variable |
+    | **Tell staff** | Posts a message in the staff log channel from the Staff page |
+  </Accordion>
   <Accordion title="Data and logic">
     | Action | Settings |
     | --- | --- |
@@ -399,6 +493,10 @@ Variables fill in text when a step runs. Select the trigger to see the list for 
 | A nickname changes | `{nickname.before}`, `{nickname.after}` |
 | A message is edited | `{message.before}`, `{message.content}` |
 | A Twitch stream goes live | `{twitch.user.name}`, `{twitch.stream.title}`, `{twitch.stream.url}`, `{twitch.stream.category}` |
+| A custom command is used | `{command.name}`, `{command.args}`, each argument as `{command.arguments.<name>}`, `{command.button}` |
+| A custom metric changes | `{metric.name}`, `{metric.before}`, `{metric.after}`, `{metric.change}`, `{metric.reason}`, `{metric.by}` |
+| A staff member reaches a metric's goal | `{metric.name}`, `{metric.after}`, `{metric.goal}` |
+| A staff member goes on a break or leave | `{staff.reason}`, `{staff.minutes}`, `{staff.until}` |
 
 **From the run**:
 
@@ -408,6 +506,9 @@ Variables fill in text when a step runs. Select the trigger to see the list for 
 | `{mvar:name}` | A variable saved for the member |
 | `{svar:name}` | A variable saved for the server |
 | `{answer}` | The answer to the last question |
+| `{approval.status}`, `{approval.by.name}` | The last approval: approved, rejected or timeout, and who signed it off |
+| `{metric.after}`, `{metric.status}` | After **Change a metric**: the new value, and done or refused |
+| `{staff.rank}`, `{staff.department}`, `{staff.status}` | The member's place on the staff team |
 | `{created.channel.mention}`, `{created.thread.mention}` | What a step made |
 | `{http.status}`, `{http.body}`, `{http.json.key}` | The last web request's answer |
 | `{loop.index}` | Which pass of a repeat this is |
@@ -448,11 +549,23 @@ If you change the workflow after testing, run the test again.
 
 ## Runs, logs and waiting runs
 
-The list page has three tabs:
+The list page has four tabs:
 
-- **Workflows**: every workflow, with its trigger, how many steps and runs it has, when it last ran, and its on switch.
+- **Workflows**: every workflow, with its state, its trigger, how many steps and runs it has, when it last ran, and its on switch. A workflow with failed runs today shows how many.
+- **Templates**: see [start from a template](#start-from-a-template).
+- **Run history**: every run from the last 30 days, newest first. Filter by workflow, result, the last day, week or month, or a member's ID. Open a run to see who started it, how long it took, each step and whether it worked, and what each check saw.
 - **Waiting**: runs paused at a wait or a question, when each one carries on, and a button to cancel it.
-- **Recent runs**: what happened, newest first: how many actions worked, which failed and why, and when a run stopped at a limit or is waiting. These are kept since cure last started.
+
+Each run has a result:
+
+| Result | Means |
+| --- | --- |
+| **Done** | Every action worked |
+| **Partly failed** | Some actions failed, and the run says which and why |
+| **Failed** | Every action failed |
+| **Didn't match** | Its checks stopped it before any action. Kept once a minute per workflow, so busy triggers don't fill the history |
+| **Waiting** | Paused at a wait or a question |
+| **Stopped by a limit** | It reached one of the [limits](#limits) |
 
 <Frame caption="A run waiting at a wait or question, with the button to cancel it.">
   <img src="/images/screenshots/workflows-waiting.png" alt="The Waiting tab with one waiting run" />
@@ -477,6 +590,8 @@ Open a workflow and its overview shows its own recent runs too.
 | Runs waiting, per workflow | 500 |
 | Things waiting, per server (waits, questions and reminders) | 2,000 |
 | Web requests a minute, per server | 30 |
+| Run history kept | 30 days |
+| Earlier versions kept, per workflow | 10 |
 
 A run that reaches a limit stops, and its log says which one. The run limits also stop a path that loops back on itself forever.
 

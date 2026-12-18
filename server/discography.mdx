@@ -1,0 +1,56 @@
+---
+title: "Discography"
+description: "Post new releases from the artists your server loves, with links for every app."
+icon: "compact-disc"
+---
+
+import { Discord, Cure, Box, Line, Facts, Small, Buttons } from "/snippets/discord.jsx";
+
+Follow the artists your community listens to, and cure posts their new albums, EPs and singles with the cover, the tracklist and buttons for Spotify, Apple Music, YouTube Music and Deezer. It can also post what's coming up, celebrate album anniversaries and sum up the week in one post.
+
+## Set it up
+
+**Dashboard → Feeds → Discography → Add artist**. Search by name or paste a Deezer artist link, then choose:
+
+| Setting | What it does |
+| --- | --- |
+| **Channel** | Where the posts go |
+| **Ping these roles** | Off by default, and only new releases ever ping |
+| **Style** | A card with the cover, a compact card, plain text, or your own design |
+| **Tracklist** | Lists the first 15 tracks under the cover |
+| **Listen links everywhere** | Buttons for Spotify, Apple Music, YouTube Music and Deezer. Off means one Deezer button |
+
+Adding an artist posts nothing straight away. cure learns what's already out and posts from their next release on.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Line>New album from **Daft Punk**</Line>
+      <Line bold>Random Access Memories</Line>
+      <Small>13 tracks, 1 h 14 min, Columbia</Small>
+    </Box>
+    <Buttons items={["Spotify ↗", "Apple Music ↗", "YouTube Music ↗", "Deezer ↗"]} />
+  </Cure>
+</Discord>
+
+## Filters
+
+Turn albums, EPs, singles and compilations on or off for each artist (compilations start off). **Skip titles with** leaves out releases with words like "sped up", "slowed" or "instrumental" in the title.
+
+## Coming up
+
+When an artist announces a release, cure posts it with the date and a countdown. Turn on **Day-before reminder** to post again the day before it's out. Announcements come from Deezer's pre-saves and from MusicBrainz, and the **Coming up** tab lists everything your artists have announced.
+
+## Anniversaries
+
+Turn on **Anniversaries** and cure posts when one of the artist's albums or EPs turns another year older: on round numbers (1, 5, 10, 15 years and so on) or every year. They go out in the afternoon, UK time, and never ping.
+
+## Weekly roundup
+
+The **Weekly roundup** tab posts one list of everything your artists released that week, through each artist's filters, on the day and hour you pick. Weeks with nothing new are skipped, and you can choose one role to ping.
+
+## Your own message
+
+Pick **Your own** to write the post yourself. It takes `{artist.name}`, `{release.title}`, `{release.type}`, `{release.cover}`, `{release.url}`, `{release.spotify_url}`, `{release.apple_url}`, `{release.tracks}`, `{release.length}`, `{release.label}` and more. The full list is on the page, under the message box.
+
+<Note>Artists added with the old Discography feed or a Spotify artist feed moved into this page on their own. They ping the role they used to, and coming-soon posts start off. Spotify podcasts are still a feed.</Note>
