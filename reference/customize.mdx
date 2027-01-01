@@ -8,28 +8,66 @@ icon: "pen-ruler"
 
 <Tip>Type the command in Discord and pick from the list. Discord asks for each option in turn, so you don't need to remember the order. Options marked optional can be left out.</Tip>
 
+## Main commands
+
+### /customize message
+
+Build a message with buttons, menus and panels, and see it as you go.
+
+- `edit` (optional): A link to a message cure sent, to change it.
+- `design` (optional): Start from a saved container.
+
 ## /customize alias
 
-Manage this server's prefix command aliases.
+Manage this server's command aliases.
 
 ### /customize alias add
 
-Create or update a custom alias.
+Make a new alias.
 
-- `name`: The new alias.
-- `command`: The command this alias should run.
+- `name`: The alias, one to three words like btc price.
+- `command`: What it runs, like crypto price bitcoin.
+
+### /customize alias edit
+
+Change what an alias runs.
+
+- `name`: The alias, one to three words like btc price.
+- `command`: What it runs now.
+
+### /customize alias rename
+
+Rename an alias, keeping what it runs.
+
+- `name`: The alias, one to three words like btc price.
+- `new_name`: Its new name.
 
 ### /customize alias remove
 
-Remove a custom alias.
+Delete an alias.
 
-- `name`: The alias to remove.
+- `name`: The alias, one to three words like btc price.
+
+### /customize alias view
+
+See what an alias runs, who can use it and how often it's used.
+
+- `name`: The alias, one to three words like btc price.
+
+### /customize alias roles
+
+Limit an alias to some roles, or open it to everyone.
+
+- `name`: The alias, one to three words like btc price.
+- `role` (optional): A role that can use it. Leave empty to open it to everyone. Pick a role.
+- `role2` (optional): Another role. Pick a role.
+- `role3` (optional): Another role. Pick a role.
 
 ### /customize alias list
 
-List built-in and custom aliases.
+List this server's aliases.
 
-No options.
+- `search` (optional): Only aliases whose name or command has this.
 
 ## /customize branding
 
@@ -51,22 +89,13 @@ Set the bot's server banner.
 
 Set the bot's server bio.
 
-- `text`: The new server bio (cure's links are added below it).
-
-### /customize branding styles
-
-Preview every available name font and effect.
-
-No options.
+- `text`: The new server bio. Include curebot.site anywhere, or cure's links go below it.
 
 ### /customize branding namestyle
 
-Style the bot's name; use /customize styles to preview choices.
+Pick the bot's name, font, effect and colours in this server.
 
-- `font`: Display font. One of `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`.
-- `effect`: Colour effect. One of `1`, `2`, `3`, `4`, `5`, `6`.
-- `color`: Primary hex colour, such as #5865F2.
-- `second_color` (optional): Required for Gradient; optional Glow accent.
+No options.
 
 ### /customize branding reset
 
@@ -96,7 +125,7 @@ Remove a server variable.
 Browse server variables and built-in placeholders.
 
 - `search` (optional): Only show variables matching this.
-- `category` (optional): Only show one group. One of `server`, `guild`, `user`, `target`, `channel`, `date`, `context`, `leaderboard`, `punishment`, `core`.
+- `category` (optional): Only show one group.
 
 ### /customize variables test
 
@@ -140,6 +169,12 @@ Download a saved script.
 
 - `name`: Template name.
 
+### /customize embed protect
+
+Make this server's embeds and containers harder to copy, with Premium.
+
+- `on` (optional): Whether protection is on. Leave it out to check. True or false.
+
 ## /customize container
 
 Create and manage scripted Components V2 containers.
@@ -175,3 +210,9 @@ No options.
 Download a saved script.
 
 - `name`: Template name.
+
+### /customize container protect
+
+Make this server's embeds and containers harder to copy, with Premium.
+
+- `on` (optional): Whether protection is on. Leave it out to check. True or false.

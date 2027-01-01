@@ -4,7 +4,7 @@ description: "Every moderation action becomes a numbered case. Here's how to fin
 icon: "folder-open"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text } from "/snippets/discord.jsx";
 
 When someone is warned, timed out, kicked, banned or jailed, cure opens a **case**: a numbered record with who did it, to whom, why, and when. Cases are your server's memory, so a new moderator can see someone's history in seconds.
 
@@ -20,19 +20,23 @@ When someone is warned, timed out, kicked, banned or jailed, cure opens a **case
 <Discord>
   <Cure used="/mod punishments">
     <Box>
-      <Line bold>Punishments for Suki</Line>
-      <Line><b>#18</b> Timeout, active</Line>
-      <Line>Spamming invites after a warning</Line>
-      <Small>By <Mention>@Ivan</Mention> 2 hours ago, DM delivered</Small>
-      <Line><b>#12</b> Warn, active</Line>
-      <Line>Posting invites in #general</Line>
-      <Small>By <Mention>@Ivan</Mention> 3 days ago, DM delivered</Small>
-      <Small>2 total, 2 active, page 1/1</Small>
+      <Text>{`**Punishments for i miss you**`}</Text>
+      <Text>{`**#18** Timeout, active
+        Spamming invites after a warning
+        -# By <@𝒟itto⁵> <t:2 hours ago>, DM delivered
+
+        **#12** Warn, active
+        Posting invites in #the-ward
+        -# By <@𝒟itto⁵> <t:3 days ago>, DM delivered
+
+        -# 2 total, 2 active, page 1/1`}</Text>
     </Box>
   </Cure>
 </Discord>
 
-{/* screenshot: server-punishments — /mod punishments on a test account that has a warning and a timeout */}
+Staff can also read and search every case in **Dashboard → Moderation → Punishments → Cases**, add a private note to one, or mark it appealed.
+
+To see one person's cases next to their activity and tickets, use [Member lookup](/moderation/member-lookup).
 
 ## What a case holds
 

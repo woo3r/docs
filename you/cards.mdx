@@ -1,0 +1,250 @@
+---
+title: "Your cards"
+description: "Style your profile, rank, level-up, now playing, stats and quote cards. They look the same in every server."
+icon: "id-card"
+---
+
+import { Discord, You, Cure, Picture, Mention } from "/snippets/discord.jsx";
+
+cure draws pictures about you: your level, your profile, your stats. How they look is up to you.
+
+Open [Me → Cards](https://curebot.site/dashboard/me) to change them, and watch the picture redraw as you go.
+
+<Frame caption="Me → Cards, on the Profile card.">
+  <img src="/images/screenshots/me-cards.png" alt="The Cards section with a profile card" />
+</Frame>
+
+## Make one your own
+
+All your cards open in a full image editor. Pick a template, then press **Edit card** to move, restyle or add anything.
+
+- Text, pictures, shapes, icons, emojis and drawing
+- Bars, rings and sliders that fill with your real progress
+- Charts of your last 14 days, on rank, level-up and stats cards
+- Layers that only show sometimes, set under **Rules**
+
+It's the same editor servers use for [welcome cards](/server/greetings#welcome-cards), and it works on phones too. [The image editor](/studio/image-editor) teaches it step by step.
+
+### Your pictures and saved designs
+
+Donators can press **Upload a picture or GIF** in the editor. It stays under **Your pictures** for every card you make.
+
+Open **Templates** in the editor to save the card you're working on under **Your designs**, then use it on another card later. Anyone can do this.
+
+| | Free | Donator | Supporter |
+| --- | --- | --- | --- |
+| **Pictures you upload** | None, links only | 50 | 100 |
+| **Designs you save** | 10 | 50 | 100 |
+| **Cards you share** | 10 | 50 | 100 |
+
+<Note>Uploads can be PNG, JPEG, WebP or GIF, up to 6 MB for a GIF. The image filter checks each one. If you delete one, cards that use it lose the picture.</Note>
+
+### Your own fonts
+
+Every card can use the fonts in the picker, and search finds one by name. [Donators](/start/perks) can also add 10 of their own, and Supporters 25. Choose **Add a font** in the picker and pick a TTF or OTF file, up to 3 MB each. Pick several files to add more than one weight.
+
+Only add fonts you're allowed to use. Ones whose maker doesn't allow it are turned away.
+
+### Draw on it
+
+Press **Draw** in the editor and drag on the card. Each stroke stays its own, so you can change it later. [Draw an emote](/studio/drawing) covers layers, filling in and shading.
+
+<Picture src="/images/cards/drawing-pens.webp" alt="One wavy stroke drawn with each of the seventeen pens" />
+
+There are 14 pens, each with its own **Size**, **Opacity** and **Steady hand**. A drawing tablet or stylus makes lines thicker as you press harder.
+
+<Tabs>
+  <Tab title="Colour">
+    Open **Colour** and choose **Plain** or **Gradient**. A gradient can follow the line, or cross the whole stroke.
+
+    **Colour changes each stroke** gives every new line its own shade.
+  </Tab>
+  <Tab title="Mixing">
+    Open **Mix colours** and pick two. **Like paint** turns blue and yellow into green; **Like light** mixes them the way a screen does.
+
+    The paintbrush and watercolour can also mix on the card: turn up **Picks up paint** and they carry colour from the strokes they cross.
+  </Tab>
+  <Tab title="Shapes and mirrors">
+    Draw a line, box or circle, or turn on **Mirror** to draw both sides at once. **Around the middle** repeats each stroke in a ring.
+  </Tab>
+  <Tab title="Fixing it">
+    The **Eraser** rubs out what it touches or takes whole strokes. **Pick** lets you choose one or several to move, scale, recolour, copy, reorder or delete.
+  </Tab>
+  <Tab title="Your brushes">
+    Press **Save this brush** to keep its pen, size and colour. Saved brushes stay in the browser you made them in.
+  </Tab>
+</Tabs>
+
+| Key | Does |
+| --- | --- |
+| `B`, `E`, `G`, `V` | Brush, eraser, fill, pick |
+| `[` and `]` | Smaller or bigger |
+| `Shift` while drawing | Keeps the line straight |
+| `Alt` and click | Takes the colour under the pointer |
+
+<Tip>With [perks](/start/perks), pick **Draw itself** in the drawing's **Motion** tab and it appears stroke by stroke, in the order you drew it.</Tip>
+
+### Make it move
+
+Rank cards can move for free. With [perks](/start/perks), any card can. cure sends it as a GIF.
+
+<Picture src="/images/cards/moving-welcome.gif" alt="A welcome card where the avatar grows in and the name types itself out" />
+
+<Steps>
+  <Step title="Bring it in">
+    Click an empty part of the card, find **Motion**, then press **Slide up one by one** or another of the three.
+  </Step>
+  <Step title="Change one layer">
+    Select it and open its **Motion** tab. Choose how it comes in, how it goes out and what it does in between.
+  </Step>
+  <Step title="Watch it">
+    Press play under the card. It also plays once after every change.
+  </Step>
+</Steps>
+
+- Text can type itself out, and numbers can count up
+- Pictures can be GIFs, with **Play it if it's a GIF** on
+- A card lasts from 1 to 6 seconds, once or on repeat
+
+For keyframes and frame by frame drawing, see [Animate a card](/studio/animation).
+
+<Note>If a moving card can't be drawn in time, cure sends it still, so nobody misses their card.</Note>
+
+### Share a card
+
+Press the share button at the top of the editor. You get a code and a link, and whoever has them can use their own copy.
+
+<Tabs>
+  <Tab title="Use someone's card">
+    Open **Templates** in the editor and paste the code or link under **From someone else**.
+  </Tab>
+  <Tab title="Join the gallery">
+    Turn on **Put it in the public gallery** when you share. cure's team looks at each card before it appears in the [gallery](https://curebot.site/gallery?view=cards).
+  </Tab>
+  <Tab title="Stop sharing">
+    Open [What you share](https://curebot.site/gallery?view=mine) and press **Stop sharing**. Copies people already saved stay theirs.
+  </Tab>
+</Tabs>
+
+<Note>Previews use a made-up name and numbers, so sharing a card never shows your own. Rules about roles are left out, because roles belong to one server.</Note>
+
+<Note>Cards you made before the editor keep their look until you edit and save them.</Note>
+
+## Rank
+
+Shown by `@cure rank`. Design it in [Me → Cards → Rank](https://curebot.site/dashboard/me#rank), or pick a layout from chat with `@cure rank layout`. Every template, effect and background is free.
+
+<Tabs>
+  <Tab title="Classic">
+    <Discord><You who="suki"><Mention>@cure</Mention> rank</You><Cure who="suki" reply="@cure rank"><Picture src="/images/cards/rank.webp" alt="Classic rank card" /></Cure></Discord>
+  </Tab>
+  <Tab title="Compact">
+    <Discord><You who="tae"><Mention>@cure</Mention> rank</You><Cure who="tae" reply="@cure rank"><Picture src="/images/cards/rank-compact.webp" alt="Compact rank card" /></Cure></Discord>
+  </Tab>
+  <Tab title="Ring">
+    <Discord><You who="nishu"><Mention>@cure</Mention> rank</You><Cure who="nishu" reply="@cure rank"><Picture src="/images/cards/rank-ring.webp" alt="Ring rank card" /></Cure></Discord>
+  </Tab>
+  <Tab title="HUD">
+    <Discord><You who="kenn"><Mention>@cure</Mention> rank</You><Cure who="kenn" reply="@cure rank"><Picture src="/images/cards/rank-hud.webp" alt="HUD rank card" /></Cure></Discord>
+  </Tab>
+  <Tab title="Polaroid">
+    <Discord><You who="lulu"><Mention>@cure</Mention> rank</You><Cure who="lulu" reply="@cure rank"><Picture src="/images/cards/rank-polaroid.webp" alt="Polaroid rank card" width={260} /></Cure></Discord>
+  </Tab>
+</Tabs>
+
+## Profile
+
+Shown by `/discover profile view`: your bio, badges and linked accounts. Your bio and the **Private** switch are under the card, in **Options**.
+
+Artwork you set with `/discover profile avatar` and `/discover profile banner` stays on the card, as **Your picture** and **Your banner** in the editor.
+
+<Tabs>
+  <Tab title="Card">
+    <Discord><Cure used="/discover profile view"><Picture src="/images/cards/profile-card.webp" alt="Card profile layout" width={380} /></Cure></Discord>
+  </Tab>
+  <Tab title="Split">
+    <Discord><Cure who="nishu" used="/discover profile view"><Picture src="/images/cards/profile-split.webp" alt="Split profile layout" /></Cure></Discord>
+  </Tab>
+  <Tab title="Field guide">
+    <Discord><Cure who="tae" used="/discover profile view"><Picture src="/images/cards/profile-specimen.webp" alt="Profile card drawn like a page from a nature guide" /></Cure></Discord>
+  </Tab>
+  <Tab title="Minimal">
+    <Discord><Cure who="suki" used="/discover profile view"><Picture src="/images/cards/profile-minimal.webp" alt="Minimal profile layout" /></Cure></Discord>
+  </Tab>
+  <Tab title="Terminal">
+    <Discord><Cure who="leet" used="/discover profile view"><Picture src="/images/cards/profile-terminal.webp" alt="Terminal profile layout" /></Cure></Discord>
+  </Tab>
+  <Tab title="Poster">
+    <Discord><Cure who="reki" used="/discover profile view"><Picture src="/images/cards/profile-poster.webp" alt="Poster profile layout" width={300} /></Cure></Discord>
+  </Tab>
+  <Tab title="Badge">
+    <Discord><Cure who="lulu" used="/discover profile view"><Picture src="/images/cards/profile-badge.webp" alt="Badge profile layout" width={300} /></Cure></Discord>
+  </Tab>
+  <Tab title="Zine">
+    <Discord><Cure who="kenn" used="/discover profile view"><Picture src="/images/cards/profile-zine.webp" alt="Zine profile layout" width={320} /></Cure></Discord>
+  </Tab>
+</Tabs>
+
+## Level-up
+
+Turn this on and your own card shows when you level up, in every server that allows it. See what's next with `@cure card levelup`.
+
+<Tabs>
+  <Tab title="Burst">
+    <Discord><Cure><Picture src="/images/cards/levelup-burst.webp" alt="Burst level-up card" /></Cure></Discord>
+  </Tab>
+  <Tab title="Banner">
+    <Discord><Cure><Picture src="/images/cards/levelup-banner.webp" alt="Banner level-up card" /></Cure></Discord>
+  </Tab>
+  <Tab title="Pixel">
+    <Discord><Cure><Picture src="/images/cards/levelup-pixel.webp" alt="Pixel level-up card" /></Cure></Discord>
+  </Tab>
+  <Tab title="Trophy">
+    <Discord><Cure><Picture src="/images/cards/levelup-trophy.webp" alt="Trophy level-up card" /></Cure></Discord>
+  </Tab>
+</Tabs>
+
+## Stats
+
+Shown by `/stats`, for the server you run it in.
+
+<Tabs>
+  <Tab title="Grid">
+    <Discord><Cure used="/stats"><Picture src="/images/cards/stats-grid.webp" alt="Grid stats card" /></Cure></Discord>
+  </Tab>
+  <Tab title="Receipt">
+    <Discord><Cure used="/stats"><Picture src="/images/cards/stats-receipt.webp" alt="Receipt stats card" width={320} /></Cure></Discord>
+  </Tab>
+  <Tab title="Trading card">
+    <Discord><Cure used="/stats"><Picture src="/images/cards/stats-trading.webp" alt="Trading card stats card" width={300} /></Cure></Discord>
+  </Tab>
+  <Tab title="Terminal">
+    <Discord><Cure used="/stats"><Picture src="/images/cards/stats-terminal.webp" alt="Terminal stats card" /></Cure></Discord>
+  </Tab>
+</Tabs>
+
+## Quote
+
+Yours is used when **you** quote someone, in any server. Until you save one, you get the server's card or cure's own.
+
+<Discord>
+  <You who="nishu"><Mention>@cure</Mention> quote</You>
+  <Cure who="nishu" reply="@cure quote"><Picture src="/images/cards/quote-film.webp" alt="A quote card that looks like a film still with subtitles" /></Cure>
+</Discord>
+
+To go back, press **Stop using it** under the card. For one quote only, press **Edit** under it and pick another look.
+
+## What's free
+
+The editor is free. Some templates are for donators:
+
+| Card | Free templates | With [perks](/start/perks) |
+| --- | --- | --- |
+| **Profile** | Card, Split, Field guide, Cartridge | Minimal, Poster, Terminal, ID badge, Zine |
+| **Quote** | All of them | |
+| **Rank** | All of them | |
+| **Level-up** | Burst, Banner, Elevator | Pixel, Trophy |
+| **Now playing** | Minimal, Vinyl, Gig poster | Cassette, Lyrics |
+| **Stats** | Grid, Receipt, Library card | Trading card, Terminal |
+
+Moving cards are a perk too, except rank cards.

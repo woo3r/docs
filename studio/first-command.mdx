@@ -1,0 +1,222 @@
+---
+title: "Your first command"
+description: "Build a small digging game from blocks, one step at a time. No code, and nothing to know first."
+icon: "seedling"
+---
+
+import { Discord, You, Cure, Text, Buttons, Mention } from "/snippets/discord.jsx";
+
+You're going to build `@cure dig`. People dig holes in the server's garden, and find things.
+
+<Discord>
+  <You><Mention>@cure</Mention> dig</You>
+  <Cure reply="@cure dig">
+    <Text>{`You dig and find a very small crown. That's hole number 3.`}</Text>
+  </Cure>
+  <Cure>
+    <Text>{`The garden is mostly holes now.`}</Text>
+    <Buttons items={["Fill them in"]} />
+  </Cure>
+</Discord>
+
+It works after step 1. Every step after that adds one new thing, so you can stop whenever you like.
+
+<Note>You need a server with cure in it, and **Automation** access in [dashboard access](/start/dashboard-access). A computer is easiest, because you'll be dragging things.</Note>
+
+## Four words to know
+
+| Word | What it means |
+| --- | --- |
+| **Block** | One thing for cure to do, like "reply" |
+| **Start block** | The round one on top. It says when to begin |
+| **Stack** | Blocks snapped together. cure reads them from top to bottom, like a shopping list |
+| **Variable** | A box with a name on it. You put something in, and look inside later |
+
+## 1. Make it say something
+
+Go to **Dashboard → Automation → Custom commands** and press **New command**. This opens:
+
+<Frame>
+  <img src="/images/screenshots/cc-new.png" alt="A new command with a start block and a Reply block" />
+</Frame>
+
+1. **The name**\
+   What people type.
+2. **The blocks**\
+   Everything cure can do. Drag them from here.
+3. **Your stack**\
+   There's one already: when the command is used, reply.
+4. **Save**\
+   It stays grey until the command has a name.
+
+Now change two things, and save.
+
+<Frame>
+  <img src="/images/screenshots/cc-reply.png" alt="The dig command with a new reply" />
+</Frame>
+
+1. Click **command-name** and type `dig`.
+2. Click the white box in **Reply** and type `You dig a hole. It's a nice hole.`
+3. Press **Save**.
+
+Go to your server and type `@cure dig`. Pick cure from the list when you type the `@`.
+
+<Discord>
+  <You><Mention>@cure</Mention> dig</You>
+  <Cure reply="@cure dig">
+    <Text>{`You dig a hole. It's a nice hole.`}</Text>
+  </Cure>
+</Discord>
+
+You've made a command.
+
+## 2. Try it without sending anything
+
+You don't have to go to Discord each time. The **Test** tab pretends to use the command and tells you what would happen.
+
+<Frame>
+  <img src="/images/screenshots/cc-test.png" alt="The Test tab showing what the command would reply" />
+</Frame>
+
+1. Open **Test**.
+2. Press **Run test**.
+3. Read what cure would do, one line for each block.
+
+## 3. Find something different each time
+
+cure needs to pick something, then tell you what it picked. So the picking goes **above** the reply.
+
+<Frame>
+  <img src="/images/screenshots/cc-pick.png" alt="A Pick at random block above the Reply block" />
+</Frame>
+
+1. Find **Pick at random** under **Operators**. Drag it to the top edge of **Reply** and let go. It snaps in.
+2. Name its box `find`. Then type things to find, and press **+ option** for more.
+3. Change the reply to `You dig and find {var:find}.`
+
+`{var:find}` means "look in the box called find, and say what's inside".
+
+<Tip>If a block lands in the wrong place, pick it up by its coloured edge and drop it again. To throw it away, drop it back on the list.</Tip>
+
+## 4. Count the holes
+
+The `find` box is emptied when the command finishes. To remember something until next time, you need a box that's kept.
+
+<Frame>
+  <img src="/images/screenshots/cc-count.png" alt="A Change a variable block between the pick and the reply" />
+</Frame>
+
+1. Find **Change a variable by** under **Variables**. Drop it above **Reply**.
+2. Choose **the member's**, name it `holes`, and leave the number at `1`.
+3. Add `That's hole number {mvar:holes}.` to the reply.
+
+Now everyone has their own box called `holes`, and it goes up by 1 each time they dig.
+
+| You choose | You write | Who has the box | How long it's kept |
+| --- | --- | --- | --- |
+| **this run's** | `{var:find}` | Nobody, it's a scrap of paper | Until the command finishes |
+| **the member's** | `{mvar:holes}` | Each person has their own | Until you change it |
+| **the server's** | `{svar:holes}` | Everyone shares one | Until you change it |
+
+<Tip>For one garden that the whole server digs up together, choose **the server's** and write `{svar:holes}`.</Tip>
+
+## 5. Let it decide
+
+**If … else** asks a question. When the answer is yes, it runs the blocks inside.
+
+<Frame>
+  <img src="/images/screenshots/cc-if.png" alt="An If block with a message inside it" />
+</Frame>
+
+1. Find **If … else** under **Control** and drop it below **Reply**. Set it to `{mvar:holes}`, then **≥**, then `3`. That sign means "3 or more".
+2. Drag **Say in this channel** into the gap. Type `The garden is mostly holes now.`
+
+The gap under **else** is for when the answer is no. Leave it empty and nothing happens.
+
+## 6. Add a button
+
+A button needs something to do when it's pressed. You build that as its own little stack, called a **function**.
+
+<Steps>
+  <Step title="Start a new stack">
+    Drag **Define a function** onto an empty part of the canvas. Name it `fill`.
+  </Step>
+  <Step title="Empty the box">
+    Snap **Set a variable** under it: **the member's**, `holes`, to `0`.
+  </Step>
+  <Step title="Say so">
+    Snap a **Reply** under that: `You fill every hole in. The garden forgives you.`
+  </Step>
+  <Step title="Swap the message for one with a button">
+    Drag **Say in this channel** out of the If block and back to the list to delete it. Drop **Post buttons** in the gap instead.
+  </Step>
+  <Step title="Connect them">
+    Type the message again, write `Fill them in` on the button, and choose **runs** `fill`.
+  </Step>
+</Steps>
+
+Press **Tidy up** if the stacks overlap. It should look like this:
+
+<Frame>
+  <img src="/images/screenshots/cc-button.png" alt="The finished command, with a button that runs the fill function" />
+</Frame>
+
+1. **The button**\
+   It says which function to run.
+2. **The function**\
+   What happens when somebody presses it.
+
+Press **Save**, then dig three times.
+
+<Discord>
+  <You><Mention>@cure</Mention> dig</You>
+  <Cure reply="@cure dig">
+    <Text>{`You dig and find somebody's homework. That's hole number 3.`}</Text>
+  </Cure>
+  <Cure>
+    <Text>{`The garden is mostly holes now.`}</Text>
+    <Buttons items={["Fill them in"]} />
+  </Cure>
+  <Cure>
+    <Text>{`You fill every hole in. The garden forgives you.`}</Text>
+  </Cure>
+</Discord>
+
+<Note>Pressing a button starts again from nothing, so `{var:find}` is empty there. `{mvar:holes}` still works, because it's kept.</Note>
+
+## If something's wrong
+
+Look at the label in the top corner of the canvas first. Click it to see each problem. Many have a button that fixes them.
+
+| What you see | What to do |
+| --- | --- |
+| **Save** is grey | Give the command a name, and fix anything red |
+| Nothing happens in Discord | Check that you saved, and that **On** is on |
+| A block is faded | It isn't attached. Drag it under a start block |
+| cure says `{var:fnd}` with the brackets | No box has that name. Spell it the way you did in the block that fills it |
+| The number is always empty | The block that fills the box has to be above the one that reads it |
+| It picks the same thing twice in a row | That's luck. Add more options |
+
+**Test** shows where it goes wrong. Each line is one block, so find the first line that isn't what you expected.
+
+<Frame caption="A test of the finished command. The last line is no, because this is only the first hole.">
+  <img src="/images/screenshots/cc-test-all.png" alt="Four test steps, ending with an If that answered no" />
+</Frame>
+
+## Make it yours
+
+Try these on your own. Each one uses a block you haven't met yet.
+
+- Make people wait between digs, with **Wait between uses** in **Arguments & settings**
+- Let them say where to dig, with **+ argument** on the start block
+- Show who has dug the most, with **Leaderboard** under **Games**
+- Give the best digger a role, with **Give a role**
+
+<CardGroup cols={2}>
+  <Card title="Every block" icon="puzzle-piece" href="/studio/custom-commands">
+    What each block does, all the settings, limits and four bigger recipes.
+  </Card>
+  <Card title="Make a picture for it" icon="paintbrush" href="/studio/image-editor">
+    Draw a card with the member's name on it, and send it from your command.
+  </Card>
+</CardGroup>

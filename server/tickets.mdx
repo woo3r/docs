@@ -4,7 +4,7 @@ description: "Private help channels, opened from a panel, with forms, claiming a
 icon: "ticket"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text, Rule, Buttons } from "/snippets/discord.jsx";
 
 Tickets give members a private place to talk to your staff: reports, questions, applications. Each one is its own channel (or private thread) that only the member and your staff can see.
 
@@ -16,7 +16,9 @@ Tickets give members a private place to talk to your staff: reports, questions, 
 4. cure opens their ticket and pings your staff.
 5. Staff claim it, help, and close it. cure saves a transcript.
 
-{/* screenshot: ticket-panel — a posted ticket panel with two or three ticket types */}
+<Frame caption="A panel with two ticket types, open in the editor.">
+  <img src="/images/screenshots/tickets-panel.png" alt="The ticket panel editor with Support and Report buttons" />
+</Frame>
 
 ## Set it up
 
@@ -30,7 +32,7 @@ Tickets give members a private place to talk to your staff: reports, questions, 
     Up to seven per panel. Each has its own button, staff roles, form and naming, like `report-{number}`.
   </Step>
   <Step title="Add a form (optional)">
-    Questions members answer before the ticket opens. Answers appear at the top of the ticket.
+    Members answer these questions before the ticket opens. Answers appear at the top of the ticket. For reports, add an optional [File upload](/studio/buttons-forms#collect-files-and-pictures) question so members can include screenshots.
   </Step>
   <Step title="Save">
     Press **Save** in the bar at the bottom. cure posts the panel, and later saves update it in place.
@@ -78,25 +80,50 @@ Panels designed earlier in Message Studio keep working. Open one and you'll see 
 <Discord>
   <Cure>
     <Box>
-      <Line bold>Ticket #42</Line>
-      <Line>Opened by <Mention>@Suki</Mention></Line>
-      <Rule />
-      <Line bold>Who are you reporting?</Line>
-      <Line>@spammer123</Line>
-      <Line bold>What happened?</Line>
-      <Line>They're DMing everyone a fake Nitro link.</Line>
+      <Text>{`**Ticket #42**
+        Opened by <@Reki my love..>
+
+        -# Ticket #42, unclaimed`}</Text>
+      <Buttons items={["<:vc_claim:> Claim", "<:vc_userpermit:> Add member", "<:vc_userdeny:> Remove member", "<:transcript:> Transcript", "<:lock:> Close"]} />
     </Box>
-    <Buttons items={["Claim", "Close"]} />
+    <Box>
+      <Text>{`**Report someone**`}</Text>
+      <Rule />
+      <Text>{`**Who are you reporting?**
+        @freenitro_9921`}</Text>
+      <Text>{`**What happened?**
+        They're DMing everyone a fake Nitro link.`}</Text>
+    </Box>
   </Cure>
 </Discord>
 
-{/* screenshot: ticket-open — a freshly opened ticket showing the form answers and the Claim / Close buttons */}
+<Frame caption="The Queue tab: claim or close any open ticket from the dashboard.">
+  <img src="/images/screenshots/tickets-queue.png" alt="The ticket queue with two open tickets" />
+</Frame>
 
 ## Your own messages
 
-Every message a ticket sends can be yours: the message when it opens, claimed and unclaimed notices, the closed and reopened messages, the DMs the member gets when it opens and closes, and the post in your transcript channel. Open a ticket type in **Support → Tickets** and go to **Message designs**.
+Every message a ticket sends can be yours: the message when it opens, claimed and unclaimed notices, the closed and reopened messages, the DMs the member gets when it opens and closes, the post in your transcript channel, and the activity log. Open a ticket type in **Support → Tickets** and go to **Message designs**.
 
-Write plain text, or start with `{embed}` or `{components}` for a full design. Leave one empty to keep cure's. Variables like `{ticket.number}`, `{ticket.owner}`, `{ticket.staff}` and `{ticket.reason}` fill in each ticket's details, and the preview shows a sample ticket as you type. cure still adds the buttons, the link to the ticket and the transcript file for you.
+Write plain text, or start with `{embed}` or `{components}` for a full design. Leave one empty to keep cure's.
+
+Variables like `{ticket.number}`, `{ticket.owner}`, `{ticket.staff}` and `{ticket.reason}` fill in each ticket's details, and the preview shows a sample ticket as you type. cure still adds the link to the ticket and the transcript file for you.
+
+## Buttons and wording
+
+Every button in a ticket is yours to change. Open a ticket type and go to **Buttons and wording**, then click a button in the preview, or drag it to move it.
+
+| You can change | How |
+| --- | --- |
+| **Look** | Text, emoji and colour. **Claim** has a second look for once someone has the ticket |
+| **Order** | Drag a button, or use the arrows |
+| **Rows** | **Start a new row** puts a button on the next line. A row holds up to five |
+| **Which ones show** | Turn off **Show it** to hide one |
+| **Where they go** | In the box, below it, or on your own message |
+
+The same section has the lines cure writes around the buttons, the questions it asks when someone presses **Close**, and the private replies after each button.
+
+<Note>Staff can still close, claim, reopen and delete a ticket with `/support ticket` when its button is hidden. A hidden **Transcript** button has no command to replace it.</Note>
 
 ## Transcripts
 

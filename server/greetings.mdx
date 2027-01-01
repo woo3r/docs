@@ -4,7 +4,7 @@ description: "Greet new members, say goodbye, thank boosters, and send a DM on j
 icon: "hand-wave"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Text, Picture } from "/snippets/discord.jsx";
 
 First impressions matter. A good welcome tells someone where to start and makes them feel noticed.
 
@@ -17,11 +17,11 @@ First impressions matter. A good welcome tells someone where to start and makes 
 | **Boost** | Someone boosts the server | A channel you choose |
 | **Join DM** | Someone joins | Their DMs |
 
-You can have several of each (say, a welcome in `#welcome` and a ping in `#general` that deletes itself after a minute).
+You can have several of each (say, a welcome in `#front-desk` and a ping in `#the-ward` that deletes itself after a minute).
 
 ## Set it up
 
-**Dashboard → Members → Welcome & goodbye**. Pick a channel, write the message, and preview it. Variables fill in the details:
+**Dashboard → Members → Greetings**. Pick a channel, write the message, and preview it. Variables fill in the details:
 
 | Variable | Becomes |
 | --- | --- |
@@ -30,29 +30,108 @@ You can have several of each (say, a welcome in `#welcome` and a ping in `#gener
 | `{server.name}` | Your server |
 | `{server.member_count}` | How many members you have now |
 
-From Discord: `/automation welcome add channel:#welcome message:Welcome {user.mention}!`, then `/automation welcome test` to see it. `/automation leave`, `/automation boostmessage` and `/automation dmjoin` work the same way.
+From Discord: `/automation welcome add channel:#front-desk message:Welcome {user.mention}!`, then `/automation welcome test` to see it. `/automation leave`, `/automation boostmessage` and `/automation dmjoin` work the same way.
 
 <Discord>
   <Cure>
-    <Box>
-      <Line>Welcome <Mention>@Suki</Mention>! You're member <b>#192</b>.</Line>
-      <Small>Grab your roles in #roles and say hi in #general</Small>
-    </Box>
+    <Text>{`Welcome <@LuLu<3>! You're member **1,284**.
+      -# Grab your roles in <#name-tags> and say hi in <#the-ward>`}</Text>
   </Cure>
 </Discord>
 
-{/* screenshot: welcome-message — the welcome message a test account triggers when it joins */}
+<Frame caption="Members → Greetings. The preview uses you as the new member.">
+  <img src="/images/screenshots/welcome-message.png" alt="The welcome message editor with a live preview" />
+</Frame>
 
 ## Welcome cards
 
-Add an image card to a welcome: the member's avatar and name on a background, in your colours and one of twelve fonts. Design it in the same module with a live preview.
+Add an image card to a welcome, goodbye, boost or join DM. Open the **Card** tab, pick a template and press **Edit card** to change it in the [image editor](/studio/image-editor).
 
 The card arrives in the same message as your welcome: inside an embed as its image, or at the top of a container.
 
-{/* screenshot: welcome-card — the welcome card designer in Members → Welcome & goodbye with a custom background */}
+<Discord>
+  <Cure>
+    <Picture src="/images/cards/welcome-center.webp" alt="A welcome card with the member's avatar in the middle and their name under it" />
+  </Cure>
+</Discord>
+
+<Frame caption="The image editor: tools along the bottom, layers on the left, settings for the selected layer on the right.">
+  <img src="/images/screenshots/image-editor.png" alt="The image editor with a comic style welcome card open and its burst shape selected" />
+</Frame>
+
+<AccordionGroup>
+  <Accordion title="What you can put on a card">
+    - Text in 35 fonts, with variables such as the member's name
+    - Pictures from a link, the member's avatar, or the server's icon and banner
+    - Shapes, icons, emojis and your server's own emojis
+    - Bars, rings and sliders that fill up, such as progress to a member goal
+    - Charts: bars, a line, an area or dots, with messages, active members, joins or voice minutes from the last 14 days
+    - Freehand drawing
+  </Accordion>
+  <Accordion title="Moving things around">
+    Drag to move, pull a corner to resize, and use the round handle to turn. Layers snap to the card and to each other. On a phone, pinch with two fingers to resize and turn.
+
+    Double-click text to type straight onto the card.
+
+    With a mouse:
+
+    | Do this | To |
+    | --- | --- |
+    | Right-click | Copy, paste, reorder, group or lock what's under the pointer |
+    | Turn the wheel | Zoom in and out |
+    | Drag with the right or middle button | Move around the canvas |
+    | Hold Alt and drag | Leave a copy behind |
+    | Hold Ctrl and drag | Turn off snapping |
+    | Double-click outside the card | Fit it to the screen |
+
+    On a phone, hold a finger on the card to open the same menu. **Mouse and keys**, the question mark at the top, lists every shortcut.
+  </Accordion>
+  <Accordion title="Showing a layer only sometimes">
+    Select a layer and open **Rules**. It can show only for boosters, for people with a role, or once a number passes a goal.
+  </Accordion>
+  <Accordion title="A different card each time">
+    Text and pictures have **Pick at random**. Add a few options and cure picks one for each card.
+  </Accordion>
+</AccordionGroup>
+
+<Note>A card can have up to 150 layers. Cards made before the editor keep their look, and become layers when you open them.</Note>
+
+Three of the eight templates:
+
+<Tabs>
+  <Tab title="Centred">
+    <Discord><Cure><Picture src="/images/cards/welcome-center.webp" alt="Centred welcome card" /></Cure></Discord>
+  </Tab>
+  <Tab title="Left">
+    <Discord><Cure><Picture src="/images/cards/welcome-left.webp" alt="Welcome card with the avatar on the left" /></Cure></Discord>
+  </Tab>
+  <Tab title="Split">
+    <Discord><Cure><Picture src="/images/cards/welcome-split.webp" alt="Welcome card split between picture and text" /></Cure></Discord>
+  </Tab>
+</Tabs>
+
+## More options
+
+On the **Options** tab of each message:
+
+| Option | What it does |
+| --- | --- |
+| **Other versions** | Up to 10 more ways to say it, picked at random so greetings don't repeat |
+| **Delete after** | Removes the message again, from a few seconds to days later |
+| **Only greet** | Waits for accounts of a certain age, like at least a week old |
+| **React with** | An emoji cure adds to its own message |
+| **Skip bots** | Don't send it when a bot joins |
+
+## Ping on join
+
+Shows new members a channel by pinging them there for a moment. It's its own tab on the Greetings page, and `@cure pingonjoin #house-rules` sets it from chat.
+
+- Up to **five channels**, like `#house-rules` and `#name-tags`.
+- The ping deletes itself. When many people join together, they share one ping.
+- Skipped during a raid.
 
 ## Make it a design
 
 For buttons ("Read the rules"), an embed or a container, write the message as a design: start it with `{embed}` or `{components}`, or pick one you saved in **Designs**. See [Message Studio](/studio/messages).
 
-<Tip>During a raid, cure pauses welcomes automatically so the channel isn't flooded with bots.</Tip>
+<Note>During a raid, cure pauses welcomes automatically so the channel isn't flooded with bots.</Note>

@@ -4,12 +4,12 @@ description: "Every block you can use in a design script, and every variable."
 icon: "code"
 ---
 
-A script is a design written as text. It starts with the kind of message, then blocks in curly brackets, separated by `$v`. You'll rarely write one from scratch: build in **Dashboard → Content → Designs** and press **Export** to see it. This page is for when you want to tweak one by hand.
+A script is a design written as text. It starts with the kind of message, then blocks in curly brackets, separated by `$v`. You'll rarely write one from scratch: build in **Dashboard → Content & tools → Designs** and press **Export** to see it. This page is for when you want to tweak one by hand.
 
 ```text
-{embed}$v{title:Server rules}$v{description:Be kind. No spam.}$v{color:#5865f2}
-{components}$v{container}$v{text:## Hello {user.name}}$v{/container}
-{modal}$v{title:Apply}$v{input:why|Why do you want to join?|paragraph|required}
+{embed}$v{title: Today's soup}$v{description: Leek and potato. It's always leek and potato.}$v{footer: Served until it runs out}
+{components}$v{container}$v{text: ## Hello {user.name}}$v{/container}
+{modal}$v{title: Book the stage}$v{input: act|What are you doing up there?|paragraph|required}
 ```
 
 Line breaks inside a block are kept exactly as you type them, and Markdown works in text.
@@ -18,37 +18,42 @@ Line breaks inside a block are kept exactly as you type them, and Markdown works
 
 | Block | Format | Limit |
 | --- | --- | --- |
-| `content` or `text` | `{content:text outside the embed}` | 2,000 characters |
-| `title` | `{title:text}` | 256 characters |
-| `description` | `{description:text}` | 4,096 characters |
-| `url` | `{url:https://...}` | HTTP(S) URL |
-| `color` | `{color:#5865F2}` | Six-digit hex |
-| `author` | `{author:name\|icon URL\|link URL}` | Name required |
-| `thumbnail` | `{thumbnail:https://...}` | HTTP(S) URL |
-| `image` | `{image:https://...}` | HTTP(S) URL |
-| `field` | `{field:name\|value\|inline}` | Up to 25 fields |
-| `footer` | `{footer:text\|icon URL}` | Text required |
-| `timestamp` | `{timestamp}` or `{timestamp:ISO date}` | Valid date |
+| `content` or `text` | `{content: text outside the embed}` | 2,000 characters |
+| `title` | `{title: text}` | 256 characters |
+| `description` | `{description: text}` | 4,096 characters |
+| `url` | `{url: https://...}` | HTTP(S) URL |
+| `color` | `{color: #5865F2}` | Six-digit hex |
+| `author` | `{author: name\|icon URL\|link URL}` | Name required |
+| `thumbnail` | `{thumbnail: https://...}` | HTTP(S) URL |
+| `image` | `{image: https://...}` | HTTP(S) URL |
+| `field` | `{field: name\|value\|inline}` | Up to 25 fields |
+| `footer` | `{footer: text\|icon URL}` | Text required |
+| `timestamp` | `{timestamp}` or `{timestamp: ISO date}` | Valid date |
 | `button` | Named `&&` options or legacy pipe format | Five per row |
 | `row` | `{row}` | Starts a new button row |
-| `select` | `{select:placeholder\|Label=target\|...}` | Its own row; buttons and dropdowns share five rows |
+| `select` | `{select: placeholder\|Label=target\|...}` | Its own row; buttons and dropdowns share five rows |
 
 ## Container blocks
 
 | Block | Format | Notes |
 | --- | --- | --- |
 | Container | `{container}` ... `{/container}` | Cannot nest |
-| Accent container | `{container:#5865F2}` | Optional six-digit accent |
-| Spoiler container | `{container:#5865F2\|spoiler}` | Hides its content until opened |
-| Text | `{text:Markdown}` | Up to 4,000 characters per block |
-| Separator | `{separator}`, `{separator:large}`, `{separator:space}` | Divider or whitespace |
-| Media | `{media:URL\|description\|spoiler}` | Root or container gallery item |
+| Accent container | `{container: #5865F2}` | Optional six-digit accent |
+| Spoiler container | `{container: #5865F2\|spoiler}` | Hides its content until opened |
+| Text | `{text: Markdown}` | Up to 4,000 characters per block |
+| Separator | `{separator}`, `{separator: large}`, `{separator: space}` | Divider or whitespace |
+| Media | `{media: URL\|description\|spoiler}` | Root or container gallery item |
 | Section | `{section}` ... `{/section}` | 1–3 text blocks plus one accessory |
-| Thumbnail | `{thumbnail:URL\|description\|spoiler}` | Section accessory |
-| Accessory button | `{accessory-button:...}` | Section link accessory |
-| Button | `{button:...}` | Row inside current container or at root |
-| Select | `{select:placeholder\|Label=target\|...}` | Up to 25 options; script, modal, or role targets, each used once |
+| Thumbnail | `{thumbnail: URL\|description\|spoiler\|size}` | Section accessory. Size is `small`, `medium`, `large` (these shrink on phones), `medium fixed` or `large fixed` |
+| Accessory button | `{accessory-button: ...}` | A button beside the text. It can do anything a normal button does |
+| Button | `{button: ...}` | Row inside current container or at root |
+| Select | `{select: placeholder\|Label=target\|...}` | Up to 25 options; script, modal, or role targets, each used once |
 | Row | `{row}` | Flushes current buttons into a row |
+| Collapsible | `{collapsible}` ... `{/collapsible}` | Panels people open and close. At the top or in a container, never inside another |
+| Panel | `{panel: label\|description\|open}` | Starts a panel in a collapsible, up to 10. `open` shows it open at first. Text, media, sections, buttons, menus and selects after it go inside |
+| Menu | `{menu: group label}` ... `{/menu}` | A ⋯ menu in the button row, or a section's accessory when it's opened inside the section |
+| Menu group | `{menu-group: label}` | Starts another group in the menu |
+| Menu item | `{menu-item: label: Close && script: close && style: danger && description: Can't be undone}` | Up to 8 in one menu. Takes a button's options; `danger` shows it in red, a `url` opens a link |
 
 ## Button options
 
@@ -70,7 +75,7 @@ Buttons are written as `{button: label: Rules && url: https://curebot.site && em
 
 ## Form fields
 
-A form (`{modal}`) asks questions in a pop-up. Each field is `{input:id|Label|style|required|placeholder}`:
+A form (`{modal}`) asks questions in a pop-up. Each field is `{input: id|Label|style|required|placeholder}`:
 
 | Part | Rules |
 | --- | --- |
@@ -80,6 +85,8 @@ A form (`{modal}`) asks questions in a pop-up. Each field is `{input:id|Label|st
 | Required | `true`/`required`, or `false`/`optional`/`no` |
 | Placeholder | Optional, up to 100 characters |
 | Min/max | Optional whole-number character limits; max 4,000 |
+
+For a colour, use `{color: id|Label|required|#3557d4}`. The last part is the colour it starts on, and you can leave it out.
 
 Save a form with `/automation form save`, then open it from a button with `modal: name`.
 
@@ -94,10 +101,10 @@ Save a form with `/automation form save`, then open it from a button with `modal
 
 ## Showing different things to different people
 
-Wrap blocks in `{if:…}`, `{else-if:…}`, `{else}` and `{/if}`:
+Wrap blocks in `{if: …}`, `{else-if: …}`, `{else}` and `{/if}`:
 
 ```text
-{components}$v{if:{user.boost} = Yes}$v{text:Thanks for boosting!}$v{else}$v{text:Welcome!}$v{/if}
+{components}$v{if: {user.boost} = Yes}$v{text: Thanks for boosting!}$v{else}$v{text: Welcome!}$v{/if}
 ```
 
 Comparisons: `=`, `!=`, `>`, `<`, `>=`, `<=`, `contains`, `not contains`, `starts with`, `ends with`. A variable alone is true unless it's empty, `0`, `false`, `no` or `off`.

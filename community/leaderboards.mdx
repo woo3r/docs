@@ -1,0 +1,57 @@
+---
+title: "Leaderboards and activity"
+description: "Live message and voice rankings, and your own stats."
+icon: "ranking-star"
+---
+
+import { Discord, Cure, Text, Picture, Menu, Buttons } from "/snippets/discord.jsx";
+
+cure counts messages and time in voice from the day it joins. It never keeps what people wrote.
+
+## See who's most active
+
+| Run | Shows |
+| --- | --- |
+| `/community leaderboard messages` | Members by messages sent |
+| `/community leaderboard voice` | Members by time in voice |
+| `@cure levels leaderboard` | Members by XP. See [levels](/community/levels) |
+| `/stats` | Your own numbers here |
+| `/stats server:True` | The server's duos, streaks and ratios |
+
+<Frame caption="Channels → Standings: who'd be on the board right now.">
+  <img src="/images/screenshots/standings.png" alt="The Standings tab, with members in order of messages sent" />
+</Frame>
+
+## Keep a live board in a channel
+
+`/community leaderboard post` puts a board in a channel, thread or forum, and refreshes it every minute. You can also make one in **Dashboard → Content & tools → Channels → Leaderboards**.
+
+| Change | Where |
+| --- | --- |
+| How many people it shows, 3 to 25 | **Leaderboard look → Members shown** |
+| How it looks | **Leaderboard look**, with a [design script](/studio/scripts) for each kind |
+| Which channel | Delete the board, then post it in the new one |
+
+## Your stats
+
+<Discord>
+  <Cure used="/stats">
+    <Text>{`### Your stats in my Ailment
+      -# Over the last 30 days, times in Asia/Tokyo`}</Text>
+    <Picture src="/images/cards/stats-grid.webp" alt="A stats card with messages, rank, voice time, voice duo, streak and top channel" />
+    <Text>{`-# Messages: up 12% on the 30 days before`}</Text>
+    <Menu>Overview</Menu>
+    <Buttons items={["7 days", ["30 days", "blue"], "90 days", "Customize stats card ↗", "Open in dashboard ↗"]} />
+  </Cure>
+</Discord>
+
+| On the card | Means |
+| --- | --- |
+| **Rank** | Your place by messages, out of everyone who talked |
+| **Voice duo** | Who you've spent the most time in voice with |
+| **Streak** | Days in a row you've been active |
+| **Ratios** | How often your posts won or lost a ratio |
+
+Pick what to see first with `/stats view:`, and change the card's look on [your Me page](/you/cards).
+
+<Note>Don't want to be on a board? Turn on **Hide me from leaderboards** under **Me → Privacy**. You keep earning as normal.</Note>

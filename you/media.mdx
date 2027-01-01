@@ -1,0 +1,126 @@
+---
+title: "Media tools"
+description: "Download, trim, caption and edit videos, GIFs, pictures and sound."
+icon: "film"
+---
+
+import { Discord, You, Mention } from "/snippets/discord.jsx";
+
+Attach a file or paste a link, and cure edits it and sends it back. If the file is already in the chat, reply to it with `@cure media` and the edit:
+
+<Discord>
+  <You who="suki"><Mention>@cure</Mention> media trim 0:05 0:12</You>
+  <You who="ender"><Mention>@cure</Mention> caption me explaining the plot</You>
+</Discord>
+
+## Save and caption
+
+| Run | Does |
+| --- | --- |
+| `/utility media download` and a link | Saves a public video or post as a file |
+| `/utility media caption` and your text | Adds black text on a white bar above the picture |
+| `/utility media edit tool:speechbubble` | Puts a speech bubble on top |
+
+## Clips and GIFs
+
+| Run | Does |
+| --- | --- |
+| `/utility media edit tool:trim value:0:05 0:12` | Keeps the part between two times |
+| `/utility media edit tool:speed value:2` | Speeds it up or slows it down, from 0.25 to 4 |
+| `/utility media edit tool:reverse` | Plays it backwards |
+| `/utility media edit tool:boomerang` | Forwards, then backwards |
+| `/utility media edit tool:loop value:3` | Repeats it 2 to 10 times |
+| `/utility media edit tool:togif`, `/utility media edit tool:tomp4` | Changes the format |
+
+## Pictures
+
+These work on videos and GIFs as well.
+
+| Run | Does |
+| --- | --- |
+| `/utility media edit tool:resize value:50%` | Changes the size. `value:512` sets the width |
+| `/utility media edit tool:compress` | Makes the file smaller |
+| `/utility media edit tool:rotate value:90` | Turns it. The `mirror` and `flip` tools work too |
+| `/utility media edit tool:grayscale`, `/utility media edit tool:invert` | Changes the colours |
+| `/utility media edit tool:pixelate value:12` | Bigger numbers mean bigger blocks, up to 64 |
+| `/utility media edit tool:deepfry` | Ruins it, on purpose |
+
+## Sound
+
+| Run | Does |
+| --- | --- |
+| `/utility media edit tool:mp3` | Takes the sound out of a video |
+| `/utility media edit tool:bassboost value:10` | More bass, from 1 to 20 |
+| `/utility media edit tool:nightcore` | Faster and higher |
+| `/utility media edit tool:slowed` | Slower, with reverb |
+
+## Read a picture or video
+
+| Run | Get |
+| --- | --- |
+| `/discover imageocr` | The text in a picture, ready to copy |
+| `/transcribe` | What's said in a voice message, video or sound |
+| `/discover transcript` and a link | What's said in a social media video |
+| `/discover screenshot` and a website | A picture of the page. Set `full` to True for all of it |
+
+### Voice messages
+
+Reply to a voice message with `@cure transcribe` and cure writes down what's said, up to 10 minutes at once. Add a language, like `@cure transcribe spanish`, to get it translated.
+
+- **Supporters** can use it in any server or DM
+- **Servers with Premium** have it for everyone
+
+Outside cure's servers, use `/transcribe`, or right-click the message and choose **Apps → Media and quote → Transcribe**. Turn on **private** to be the only one who sees it.
+
+<Note>The sound is sent to an external transcription service to be written down. cure doesn't keep the sound or the text.</Note>
+
+## Remove a background
+
+`/removebg` cuts the subject out of a picture and posts it as a PNG on a see-through background, cropped to the subject. Attach a picture, paste its link, or reply to one with `@cure removebg`. It's also **Remove background** in **Apps → Media and quote**, and `tool:removebg` in `/utility media edit`.
+
+<Discord><Cure who="reki" used="/removebg"><Picture src="/images/media/removebg-coffee.webp" alt="A cup of coffee and its saucer, cut out on a see-through background" width={240} /></Cure></Discord>
+
+It's for [Supporters](/start/perks) in any server or DM, up to 100 a day, and for everyone in a server with Premium, up to 300 a day between them. Pictures only, not GIFs or videos.
+
+<Note>The picture never leaves cure: the subject is found on cure's own machine, and the picture is deleted once the cut-out is made. The cut-out goes past the image filter before it's posted.</Note>
+
+## Sound from anywhere
+
+`/tomp3` turns a file or a link into an MP3, in any server or DM. It's a [Supporter perk](/start/perks). `/utility media edit tool:mp3` does the same for files, for everyone.
+
+## Your GIF gallery
+
+Supporters can keep 30 GIFs with cure and send them anywhere, even in servers cure isn't in.
+
+<Steps>
+  <Step title="Keep one">
+    Right-click a message with a GIF, then **Apps → Media and quote → Save GIF**. Or use `/gifs add` with a file or link. A GIF you make with togif has a **Save to my GIFs** button under it, which only you can use.
+  </Step>
+  <Step title="Send it">
+    Type `/gifs send` and start its name.
+  </Step>
+  <Step title="Tidy up">
+    Rename, download and delete them on the [Perks page](https://curebot.site/dashboard/perks?tab=gifs).
+  </Step>
+</Steps>
+
+GIFs can be up to 10 MB, and a video of up to 20 seconds becomes one. The image filter checks each GIF before it's kept, and checks your GIFs again before they're sent when it learns new illegal pictures.
+
+<Note>Anything togif makes is checked by the image filter before it's posted. Explicit or illegal pictures aren't posted or kept, in any channel. Using it for illegal pictures blocks you from cure.</Note>
+
+<Note>If your Supporter ends, your GIFs stay and you can still download or delete them. Sending them needs Supporter.</Note>
+
+## Emojis and stickers
+
+| Run | Does |
+| --- | --- |
+| `/utility emoji add` | Adds emojis from a link or an attachment. To take them from a message, reply to it with `@cure emoji add` |
+| `/utility emoji enlarge` | Shows one at full size |
+| `/utility emoji export` | Downloads up to ten as files |
+| `/utility sticker add`, `/utility sticker export` | The same for stickers |
+
+Adding emojis and stickers needs **Manage Expressions**. To tidy up the ones you have, see [Emoji Sorta](/server/emoji-sorta).
+
+## Post social links as videos
+
+`/utility repost type:tiktok` turns on automatic reposts: when someone sends a TikTok link, cure replies with the video. It works for Instagram, Twitter, YouTube, Reddit, Twitch, Kick, Medal and more, one at a time. Needs **Manage Server**.

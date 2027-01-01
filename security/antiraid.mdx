@@ -13,9 +13,11 @@ Set a threshold, like *8 joins in 30 seconds*. When it's crossed, the server ent
 - cure acts on new joins with your chosen action: **jail**, **kick** or **ban** (or only records them).
 - Welcome messages and other join extras pause, so the channel isn't flooded.
 - With **lock** on, channels are locked until you end it.
-- If the raid keeps going, it can escalate to a full [lockdown](/security/lockdown).
+- If you'd rather have a full [lockdown](/security/lockdown), turn on **When a raid is detected** on that page. It then starts instead of raid state.
 
-{/* screenshot: antiraid — Dashboard → Security → Antiraid with mass-join protection set up */}
+<Frame caption="Mass joins set to 8 members in a minute.">
+  <img src="/images/screenshots/antiraid.png" alt="The Antiraid page with Mass joins on" />
+</Frame>
 
 ## Account checks
 
@@ -28,8 +30,20 @@ Each has its own action. Exempt accounts you trust (like a friend's alt) on the 
 
 ## During and after a raid
 
-`,raid` lists the accounts recorded during raid state, so you can review before removing anyone. End raid state in the dashboard (or `,antiraid state off`), and cure puts channel permissions back the way they were.
+`@cure raid` lists the accounts recorded during raid state, so you can review before removing anyone. End raid state in the dashboard (or `@cure antiraid state off`), and cure puts channel permissions back the way they were.
 
 <Tip>Jail is the safest action: if a real person gets caught, release them with `/mod jail` and nothing is lost.</Tip>
 
-Antiraid is set up in **Dashboard → Security → Antiraid**. Its chat command, `,antiraid`, has no slash version yet.
+## Incidents
+
+The **Incidents** tab keeps every raid and lockdown for 90 days. Open one and press play to watch it back: who joined, when raid mode started, and what cure did.
+
+Below that is everyone cure banned or jailed during the raid. Take one back if it was a mistake, or all of them. People who were kicked have to rejoin by themselves.
+
+## Test drill
+
+**Run a drill** sends a made-up raid through your settings and shows what cure would do, starting with anything that needs fixing, like a missing permission. No channel is locked and nobody is touched. Turn on **Send a test alert** to check the alert reaches the owner and your alert channel. It's marked as a drill and pings nobody.
+
+You need Administrator to undo things or run a drill.
+
+Antiraid is set up in **Dashboard → Security → Antiraid**. Its chat command, `@cure antiraid`, has no slash version yet.

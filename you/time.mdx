@@ -1,0 +1,49 @@
+---
+title: "Time zones and birthdays"
+description: "See anyone's local time, convert times, and save your birthday once for every server."
+icon: "globe"
+---
+
+import { Discord, You, Cure, Box, Section, Text, Mention } from "/snippets/discord.jsx";
+
+## Set your time zone
+
+Give a city, a country or an offset. Reminders and cards then use your own time.
+
+<Discord>
+  <You><Mention>@cure</Mention> timezone set Tokyo</You>
+  <You who="suki"><Mention>@cure</Mention> time <Mention>@𝒟itto⁵</Mention></You>
+  <Cure who="suki" reply="@cure time @𝒟itto⁵">
+    <Box>
+      <Section thumb="/images/members/ditto.webp">
+        <Text>{`**𝒟itto⁵'s time**
+          ## 21:14
+          Wednesday 23 December
+          -# UTC+9 in Tokyo, 9 hours ahead of you`}</Text>
+      </Section>
+    </Box>
+  </Cure>
+</Discord>
+
+| Run | To |
+| --- | --- |
+| `@cure time` | See your own time |
+| `@cure time Paris` | See the time somewhere |
+| `@cure time convert 8pm from London to Tokyo` | Turn one place's time into another's |
+| `@cure timezone list` | See everyone here who's set one, grouped by the time it is now |
+| `@cure timezone format 12h` | Show 9:00 PM instead of 21:00 |
+| `@cure timezone remove` | Forget your time zone |
+
+## Share a time everyone understands
+
+`@cure timestamp friday 8pm in London` gives you a Discord timestamp to paste. Everyone sees it in their own time.
+
+## Your birthday
+
+`/birthday set date:14 March` saves it, and servers with [birthdays](/community/calendar#birthdays) turned on can celebrate. The year is optional.
+
+Choose who sees it with `/birthday privacy`, and delete it with `/birthday remove`.
+
+## Reminders
+
+`/remind me when:2h about:check the oven` sends you a DM in 2 hours. See [reminders](/community/reminders).

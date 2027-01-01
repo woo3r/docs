@@ -4,55 +4,72 @@ description: "When something happens in your server, check things, then do steps
 icon: "diagram-project"
 ---
 
-import { Discord, Cure, You, Box, Line, Small, Buttons, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Text, Buttons } from "/snippets/discord.jsx";
 
 A workflow is a map of steps that cure follows by itself whenever something happens. It starts at a **trigger**, and every step after it is linked to the one before:
 
-> **When** a member joins, **wait** 3 days, then **check** whether they have the *Verified* role. **If not**, kick them. **If they do**, DM them a welcome.
+> **When** a member joins, **ask** your regulars who'll show them around. **Open** a private thread for the two of them, **wait** 3 days, then **ask** the newcomer how it's going. **If** they're still a bit lost, tell their guide.
 
-That one workflow replaces a moderator remembering to check every new member, every day, forever. Workflows can branch, merge, pause for up to 30 days, ask members questions with buttons, repeat parts of themselves, make channels and threads, run cure's own features and talk to other apps.
+Nobody has to remember any of that. Workflows can branch, merge, loop back, pause for up to 30 days, ask questions with buttons, remember things between runs, make channels and threads, and talk to other bots and apps.
 
 <Note>Workflows are built on the dashboard: **Dashboard → Automation → Workflows**. You need **Automation** access in [dashboard access](/start/dashboard-access) to change them, or view access to look.</Note>
 
 ## Start from a template
 
-The **Templates** tab lists ready-made workflows in two groups, **Staff** and **Your community**. Each one opens in the editor switched off, as a normal workflow you can change.
+The **Templates** tab has 15 ready-made workflows. None of them copy something cure already does: they're new things to do with your server, and each one is a normal workflow you can take apart. They open switched off.
 
-**Staff** templates work with the [staff module](/server/staff) and the metrics you made there. Most start from a [custom command](/studio/custom-commands), so make the command the template names first:
+<Discord>
+  <Cure>
+    <Text>{`<@LuLu<3> is holding a lit potato. Take it off them before it goes.
+      -# Answer <t:in a minute>`}</Text>
+    <Buttons items={[["Grab it", "blue"]]} />
+  </Cure>
+  <Cure>
+    <Text>{`It went off in <@ender>'s hands after 4 grabs.`}</Text>
+  </Cure>
+</Discord>
 
-| Template | Does |
-| --- | --- |
-| **Add staff points**, **Remove staff points** | A manager's command adds or takes away points, with a reason, straight away |
-| **Staff points with approval** | Staff ask for points; a manager approves or rejects before they land |
-| **Check your points**, **Points leaderboard** | Staff see their own points, or the top of the board |
-| **Weekly staff report** | Every Monday, posts the top five for a metric in your staff log |
-| **Staff quota reminder** | Once a week, reminds staff who are under their goal |
-| **Event participation**, **Training completion** | Records who hosted an event or finished training |
-| **Staff warnings** | Counts warnings for a staff member and tells managers on the third |
-| **Automatic milestone reward**, **Metric goal shout-out** | Rewards or thanks someone as they reach a goal |
-| **New staff welcome** | Greets someone when they get a staff role |
+### Games and stories
 
-**Your community** templates:
+| Template | What happens | Shows you |
+| --- | --- | --- |
+| **The lighthouse** | A choose-your-own-adventure in a private thread, with five endings. What you carry decides which way out you find | Questions, branches that meet again, a variable that matters later |
+| **Hot potato** | A lit potato jumps to whoever grabs it. Any grab might set it off | A path that loops back until chance stops it |
+| **The beast under the server** | One monster for everyone, with health that carries over from day to day. Each one is tougher than the last | Server variables and sums |
+| **Message in a bottle** | A note goes into the sea and washes up days later. Whoever finds it keeps it or throws it back | Forms, long waits, luck |
+| **The novel nobody planned** | The server writes one story a line at a time, and votes on how each chapter opens | Text tools, counting, polls |
 
-| Template | Does |
-| --- | --- |
-| **Staff application review** | A form opens a private thread; your staff press Accept or Decline; the role and a DM follow |
-| **Ticket follow-up** | An hour after a ticket closes, asks in DMs whether it was solved, and opens a new ticket if not |
-| **Close quiet tickets** | Three days after a ticket opens, asks if it's still needed, and closes it on no or no answer |
-| **Low modmail rating follow-up** | A 1 or 2 star modmail rating alerts your staff and sends the member an apology |
-| **Urgent modmail alert** | Modmail mentioning a scam, a hacked account or something urgent pings your staff |
-| **Bump milestones** | Counts each member's /bump uses with another bot, and rewards every 10th |
-| **Trial role that ends** | Takes your trial role away again after 7 days, and tells them |
-| **Website down alert** | Checks a web address every 30 minutes and tells staff when it doesn't answer properly |
-| **Live chat thread** | When your stream goes live, opens a thread for it, and locks it 6 hours later |
-| **Welcome back** | Greets members who rejoin differently from first-timers |
+### Bringing people together
 
-Each one does something cure's own features can't do alone: wait days, ask and branch on the answer, keep count, or link features and other apps together.
+| Template | What happens | Shows you |
+| --- | --- | --- |
+| **Coffee with a stranger** | Once a week, two seats. The first two people to sit down get a private thread and something to talk about | Schedules, questions anyone can answer, adding people to threads |
+| **Somebody to show you around** | A regular takes each newcomer under their wing, and cure checks in after three days | A role that answers, a DM question days later |
+| **Channels that have to be wanted** | Anyone can open a channel. When nobody says they still need it, it closes itself | Making channels, using **No answer** as an answer |
+| **No question left behind** | Keeps finding helpers for a forum post until its author says it's solved | Forum tags, going round again |
+
+### Real life and other bots
+
+| Template | What happens | Shows you |
+| --- | --- | --- |
+| **The rain room** | A channel that's only open while it's really raining where you live | Web requests, reading their answer |
+| **Wave at the space station** | Speaks up when the International Space Station passes over, and counts who waved | Checking several numbers at once |
+| **The bump war** | Turns another bot's `/bump` into a tug of war between two teams | Another bot's command, roles, sums |
+
+### Staff
+
+| Template | What happens | Shows you |
+| --- | --- | --- |
+| **Staff fire drill** | On weeks nobody expects, your team gets a made-up emergency and ten minutes to claim it | Luck on a schedule, right and wrong answers |
+| **A second look** | One timeout in five goes quietly to a manager: fair, too harsh or too soft? | Moderation triggers, running totals |
+| **Learning the ropes** | Pairs new staff with a mentor, and asks every week if they're ready to work alone | Approvals that can send a run back a week |
+
+<Tip>Some start from a [custom command](/studio/custom-commands), like `potato` or `popup`. Make one with that name first. All it needs is a **React** block, because the workflow does the rest.</Tip>
 
 Roles and channels differ in every server, so templates leave them empty. The editor's [problems list](#problems) says what to pick before it saves.
 
-<Frame caption="Workflows, with Start from a template under your workflows.">
-  <img src="/images/screenshots/workflows-templates.png" alt="The Workflows page with the template gallery highlighted" />
+<Frame caption="The Templates tab.">
+  <img src="/images/screenshots/workflows-templates.png" alt="The Templates tab of the Workflows page" />
 </Frame>
 
 ## Build one step by step
@@ -61,7 +78,7 @@ Roles and channels differ in every server, so templates leave them empty. The ed
 
 <Steps>
   <Step title="When should it start?">
-    A custom command, a member joining, a schedule, a metric goal, or any other trigger. For a custom command, pick which one.
+    A custom command, a member joining, a schedule, a form, or any other trigger. For a custom command, pick which one.
   </Step>
   <Step title="Who can use it?">
     Everyone, a role, staff, or staff managers. Optionally, what to tell someone who isn't allowed.
@@ -86,16 +103,18 @@ What you build is a normal workflow. **Open in the full editor** takes it to the
 
 Open a workflow and the editor fills the whole window.
 
-| Part | What it does |
-| --- | --- |
-| **Top bar** | Back to the list, the workflow's name, on or off, list or canvas, undo and redo, **Test**, and **Save** |
-| **Add a step** (left) | Every step, grouped and searchable. Click one to add it, or drag it onto the canvas |
-| **Canvas** (middle) | Your steps and the links between them |
-| **Settings** (right) | The selected step's settings. With nothing selected, an overview, recent runs, earlier versions and archiving |
-
-<Frame caption="1 the top bar, 2 Add a step, 3 the canvas, 4 the selected step's settings.">
+<Frame>
   <img src="/images/screenshots/workflow-editor.png" alt="The workflow editor with four numbered areas" />
 </Frame>
+
+1. **Top bar**\
+   Back to the list, the workflow's name, on or off, list or canvas, undo and redo, **Test**, and **Save**.
+2. **Add a step**\
+   Every step, grouped and searchable. Click one to add it, or drag it onto the canvas.
+3. **Canvas**\
+   Your steps and the links between them.
+4. **Settings**\
+   The selected step's settings. With nothing selected, an overview, recent runs, earlier versions and archiving.
 
 On phones the editor opens in the list view. **Add a step** and a step's settings open as sheets from the bottom.
 
@@ -131,9 +150,14 @@ Each step has a dot on its left (where a run comes in) and one or more labelled 
   </Step>
 </Steps>
 
-<Frame caption="1 drag from an output dot, 2 let go in empty space and pick the step to add there.">
+<Frame>
   <img src="/images/screenshots/workflow-linking.png" alt="Dragging from a step's output dot into empty space opens Add a step here" />
 </Frame>
+
+1. **Drag from an output dot**\
+   Pull the line out from the step it should follow.
+2. **Let go in empty space**\
+   Pick a step from the menu. It's added there, already linked.
 
 Drag a step by its body to move it. Steps placed higher up run first when one output leads to several steps (see [how a run moves](#how-a-run-moves)).
 
@@ -162,9 +186,14 @@ The editor checks the workflow as you build it:
 
 Steps with an error get a red outline and a count; steps with a warning get a grey count. The **problems** button in the top bar opens the full list, and clicking one takes you to its step. A step's own problems also show at the top of its settings. If cure refuses something when you save, that's added to the list too.
 
-<Frame caption="1 the problems button, 2 the list. Click a problem to go to its step.">
+<Frame>
   <img src="/images/screenshots/workflow-problems.png" alt="The problems button and the problems list" />
 </Frame>
+
+1. **The problems button**\
+   How many there are. It opens the list.
+2. **The list**\
+   What's wrong and on which step. Click one to go to it.
 
 ### Saving
 
@@ -247,7 +276,7 @@ Each schedule has its own **time zone**, set to your browser's when you make it.
 
 If cure was offline when a schedule was due, it runs once when cure is back, then carries on at its usual times. It never runs every missed time in a row.
 
-<Frame caption="A schedule that runs every 30 minutes, in its own time zone.">
+<Frame caption="The rain room looks at the sky every 15 minutes.">
   <img src="/images/screenshots/workflow-schedule.png" alt="Schedule settings on the trigger" />
 </Frame>
 
@@ -290,11 +319,11 @@ In the run:
 | **Stop** | none | Ends the run |
 | **Note** | none | A note for your staff. Never runs, never linked |
 
-Any step can have a **Step name**, shown on the canvas instead of its default title. "Kick unverified" reads better than "Kick them".
+Any step can have a **Step name**, shown on the canvas instead of its default title. "Is it raining?" reads better than "Check".
 
 ### Waits that survive restarts
 
-A wait of **a minute or more** is saved: the run stops there, and cure carries it on when the time comes, even if cure restarted in between. When it carries on, the member, channel and message are looked up again, so a check after a wait sees the member *as they are by then*. That's what makes "wait 3 days, then check for the Verified role" work.
+A wait of **a minute or more** is saved: the run stops there, and cure carries it on when the time comes, even if cure restarted in between. When it carries on, the member, channel and message are looked up again, so a check after a wait sees the member *as they are by then*. That's what makes "wait 30 days, then see if they ever became an insomniac" work.
 
 Shorter waits just pause, and are lost if cure restarts during them.
 
@@ -320,26 +349,26 @@ The answer picked is `{answer}`, its number (1 to 5) is `{answer.number}`, and t
 
 <Discord>
   <Cure>
-    <Box>
-      <Line><strong>Points request</strong></Line>
-      <Line><Mention>@sukii</Mention> asks for 5 Event points</Line>
-      <Small>Ran game night</Small>
-    </Box>
-    <Buttons items={["Approve", "Reject"]} />
+    <Text>{`<@&matron> <@leet> has been shadowing for 2 weeks. Ready to work alone?
+      -# Answer <t:in 2 days>`}</Text>
+    <Buttons items={[["Approve", "blue"], "Reject"]} />
   </Cure>
 </Discord>
 
-<Frame caption="1 an ask step with an output per answer and one for no answer, 2 its settings.">
+<Frame>
   <img src="/images/screenshots/workflow-ask.png" alt="An ask step on the canvas and its settings" />
 </Frame>
 
+1. **The ask step**\
+   One output for each answer, and one for no answer.
+2. **Its settings**\
+   The question, the answers, how long to wait, where to ask and who can answer.
+
 <Discord>
   <Cure>
-    <Box>
-      <Line><Mention>@sukii</Mention> Want pings for announcements?</Line>
-      <Small>Answer in 1 day</Small>
-    </Box>
-    <Buttons items={["Yes", "No"]} />
+    <Text>{`<@nishu> Halfway up, the stairs are gone. Below you, somebody is talking.
+      -# Answer <t:in a day>`}</Text>
+    <Buttons items={[["Climb the wall", "blue"], "Go down to the voices"]} />
   </Cure>
 </Discord>
 
@@ -404,9 +433,8 @@ Numbers compare with *is over* and *is under*; text with *is*, *is not* and *con
     | **Give a role**, **Remove a role** | A role below cure's highest role |
     | **Change their nickname** | Up to 32 characters, variables work |
     | **Give XP** | A whole number. A minus sign takes XP away |
-    | **Give points**, **Give coins**, **Take coins** | 1 to 1,000,000 |
     | **Move them to a voice channel**, **Disconnect them from voice** | A voice channel |
-    | **Remind them later** | After how long (30m, 2h, 3d, up to a year), the reminder, and optionally a channel to ping them in instead of a DM. It's the same as [`,remind`](/community/reminders) |
+    | **Remind them later** | After how long (30m, 2h, 3d, up to a year), the reminder, and optionally a channel to ping them in instead of a DM. It's the same as [`/remind me`](/community/reminders) |
   </Accordion>
   <Accordion title="Tickets">
     | Action | Settings |
@@ -514,7 +542,7 @@ Variables fill in text when a step runs. Select the trigger to see the list for 
 | `{loop.index}` | Which pass of a repeat this is |
 | `{workflow.name}` | This workflow |
 
-<Tip>Saved variables are shared with [custom commands](/studio/custom-commands). A workflow can add to `{mvar:warnings}` and a custom command can show it, or the other way round. See every saved value in **Custom commands → Variables**.</Tip>
+<Note>Saved variables are shared with [custom commands](/studio/custom-commands). A workflow can wear down `{svar:beast_hp}` and a custom command can show what's left, or the other way round. See every saved value in **Custom commands → Variables**.</Note>
 
 A run's own variables (`{var:…}`) last for the whole run, including after waits and questions. Saved ones last until something changes them. A server keeps up to 200 saved variables, and each member up to 50.
 
@@ -543,9 +571,14 @@ Press **Test** in the top bar. Pick a channel, and for message or reaction trigg
 
 If you change the workflow after testing, run the test again.
 
-<Frame caption="1 Test, 2 the result: the path it would take, and what each check saw.">
+<Frame>
   <img src="/images/screenshots/workflow-test.png" alt="A test run lighting up the path" />
 </Frame>
+
+1. **Test**\
+   Opens the test panel.
+2. **The result**\
+   Under **Run test**: the steps it would run, and what each check saw.
 
 ## Runs, logs and waiting runs
 
@@ -567,6 +600,10 @@ Each run has a result:
 | **Waiting** | Paused at a wait or a question |
 | **Stopped by a limit** | It reached one of the [limits](#limits) |
 
+<Frame caption="Run history: what ran, for whom and how it ended.">
+  <img src="/images/screenshots/workflows-history.png" alt="The Run history tab" />
+</Frame>
+
 <Frame caption="A run waiting at a wait or question, with the button to cancel it.">
   <img src="/images/screenshots/workflows-waiting.png" alt="The Waiting tab with one waiting run" />
 </Frame>
@@ -583,6 +620,8 @@ Open a workflow and its overview shows its own recent runs too.
 | Steps one run can pass through | 50 |
 | Times one step can run in one run | 25 |
 | Runs a minute, per workflow | 25 |
+| Actions a minute, set off by one member | 25 |
+| Actions a minute, per server | 150 |
 | Checks in one check step | 10 |
 | Repeat | 1 to 25 times |
 | Wait | 1 second to 30 days |
@@ -595,58 +634,45 @@ Open a workflow and its overview shows its own recent runs too.
 
 A run that reaches a limit stops, and its log says which one. The run limits also stop a path that loops back on itself forever.
 
+Only steps that really happen count towards the limits a minute. A run your checks turn away costs nothing, and a run that has started always gets to finish.
+
 ## Recipes
 
-<AccordionGroup>
-  <Accordion title="Verify or kick after 3 days">
-    1. Trigger: **A member joins**.
-    2. **Wait** 3 days.
-    3. **Check**: Member roles don't include *Verified*.
-    4. From **Yes**: **Kick them**, reason "Didn't verify in 3 days". Turn on **I understand**.
-    5. From **No**: **DM the member**: `Thanks for verifying, {user.name}`.
+Five more ideas to build yourself, each around a different trigger.
 
-    To also stop the wait the moment they verify, make a second workflow: **A member passes verification** → **Cancel waiting runs** of the first one.
+<AccordionGroup>
+  <Accordion title="A letter to yourself, a year from now">
+    A wait lasts 30 days at most, but a repeat can stack them up.
+
+    1. Trigger: **A form is sent**, with a **Check** that the form is *letter*.
+    2. **Repeat** 12 times. From **Each time**: **Wait** 30 days.
+    3. From **When done**: **Send a DM**: `A year ago you wrote this to yourself:` and `{form.letter}`.
   </Accordion>
-  <Accordion title="Thank whoever bumps, and remind them in 2 hours">
-    1. Trigger: **Someone uses another bot's command**, command `</bump:…>` pasted from Discord.
-    2. **React to the message**: 👍.
-    3. **Give coins**: 50.
-    4. **Remind them later**: after 2h, "Time to /bump again", ping them in the bump channel.
+  <Accordion title="Nobody streams to an empty room">
+    1. Trigger: **A member starts streaming**.
+    2. **Wait** 10 minutes, so it isn't just a quick look at something.
+    3. **Ask with buttons** in #the-ward, anyone can answer: `{user.display_name} is showing something in voice.` with **On my way**.
+    4. From **On my way**: **Send a DM** to the streamer: `{answer.user.name} is coming to watch.`
   </Accordion>
-  <Accordion title="Question of the day">
-    1. Trigger: **On a schedule**, daily at 12:00 in your time zone.
-    2. **Pick at random**, save as `question`, with one question per line.
-    3. **Make a forum post** in your QOTD forum, title "Question of the day", first message `{var:question}`.
+  <Accordion title="A lamp that lights when your friends arrive">
+    Works with anything that has a webhook address, like Home Assistant.
+
+    1. Trigger: **A member joins voice**, with a **Check** that the channel is *up past bedtime*.
+    2. **Check** that `{svar:lamp}` is not `on`.
+    3. **Send a web request**: POST to your lamp's address, body `{"light": "on", "who": "{user.name}"}`.
+    4. **Set a variable** `lamp` to `on` for the server, **Wait** 2 hours, then set it to `off`.
   </Accordion>
-  <Accordion title="Private help channels that clean up after themselves">
-    1. Trigger: **A reaction is added**, with a **Check**: Reaction is 🎫 and Channel is #get-help.
-    2. **Make a channel**: name `help-{user.name}`, category *Support*, **Only the member and cure can see it** on.
-    3. **Change channel permissions**: channel **The channel made earlier**, for your *Helpers* role, allow ViewChannel and SendMessages.
-    4. **Send a message** in **The channel made earlier**: `{user.mention}, tell us what's wrong.`
-    5. **Wait** 1 day, then **Delete a channel**: **The channel made earlier**. Turn on **I understand**.
+  <Accordion title="The many names of everybody">
+    1. Trigger: **A nickname changes**.
+    2. **Add to a variable**: `names`, add 1, kept for the member.
+    3. **Do a sum**: `{mvar:names}` remainder `10`, save as `left`.
+    4. **Check** that `{var:left}` is `0`. From **Yes**: **Send a message**: `That's name number {mvar:names} for {user.mention}. We'll miss {nickname.before}.`
   </Accordion>
-  <Accordion title="Ask before giving a ping role">
-    1. Trigger: **A member joins**.
-    2. **Wait** 10 minutes.
-    3. **Ask with buttons** in their DMs: "Want pings for game nights?" with **Yes please** and **No thanks**, waiting 1 day.
-    4. From **Yes please**: **Give a role**: *Game nights*.
-    5. From **No answer**: nothing, or a **Note** saying so for your staff.
-  </Accordion>
-  <Accordion title="Count warnings and act on the third">
-    1. Trigger: **A member is warned**.
-    2. **Add to a variable**: name `warnings`, add 1, kept for the member.
-    3. **Check**: **Any value or `{variable}`** `{mvar:warnings}` is over `2`.
-    4. From **Yes**: **Time them out** for 1d, then **Set a variable** `warnings` to `0` for the member.
-  </Accordion>
-  <Accordion title="Post new tickets to a spreadsheet">
-    1. Trigger: **A ticket is opened**.
-    2. **Send a web request**: POST to your Google Apps Script or Zapier URL, body `{"number": "{ticket.number}", "panel": "{ticket.panel}", "user": "{user.name}"}`.
-    3. From **If it fails**: **Send a message** in #staff-logs: `Couldn't log ticket {ticket.number}: {http.status}`.
-  </Accordion>
-  <Accordion title="Weekly announcement, published to followers">
-    1. Trigger: **On a schedule**, daily at 18:00, only Fridays.
-    2. **Send a message** in #announcements with your weekly design.
-    3. **Publish an announcement**: **The last one this run sent**.
+  <Accordion title="A library of good conversations">
+    1. Trigger: **A thread is archived**.
+    2. **Ask with buttons** in #break-room, answered by your *Librarian* role: `"{thread.name}" just went quiet. Worth keeping?` with **Shelve it** and **Let it go**.
+    3. From **Shelve it**: **Add to a variable** `books`, add 1, kept for the server.
+    4. **Make a forum post** in #library, title `No. {svar:books}: {thread.name}`, first message `<#{thread.id}>`, tag *New in*.
   </Accordion>
 </AccordionGroup>
 

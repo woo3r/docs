@@ -1,0 +1,40 @@
+---
+title: "Auto PFPs and banners"
+description: "Post fresh profile pictures and banners on a schedule."
+icon: "images"
+---
+
+A channel that fills itself with profile pictures or banners for members to use.
+
+## Set it up
+
+**Dashboard → Feeds → Auto PFPs & banners**.
+
+<Frame caption="One schedule: four anime pictures in #x-rays every hour.">
+  <img src="/images/screenshots/auto-images.png" alt="The Auto PFPs and banners page" />
+</Frame>
+
+| Setting | What it does |
+| --- | --- |
+| **Type** | Profile pictures or banners |
+| **Category** | Anime, cats, cute, aesthetic, matching, monochrome, Roblox or animated |
+| **How often** | From every minute to every 30 days |
+| **Pictures in each post** | 1 to 4 |
+| **Style** | A card, or just the pictures |
+| **Ping a role** | Off by default |
+| **Reactions** | Up to three, so members can vote |
+
+Each channel has one schedule for each type. **Post now** sends one straight away and starts the wait again.
+
+## From chat
+
+| Run | To |
+| --- | --- |
+| `/automation autopfp add channel:#pfps category:anime interval:1h images:4` | Post four anime pictures every hour |
+| `/automation autopfp list` | See schedules, their IDs and when each posts next |
+| `/automation autopfp pause` or `resume` and an ID | Stop for a while, or carry on |
+| `/automation autopfp remove` and an ID | Delete one |
+
+`/automation autobanner` works the same way. Both need **Manage Server**.
+
+<Tip>Every few hours is plenty for most servers. Posts every few minutes push the good ones out of sight.</Tip>

@@ -1,0 +1,49 @@
+---
+title: "Question of the day"
+description: "A new question every day, with a thread for answers."
+icon: "circle-question"
+---
+
+import { Discord, You, Cure, Text } from "/snippets/discord.jsx";
+
+cure posts a question at the time you pick, and opens a thread so answers don't fill the channel.
+
+<Discord>
+  <Cure>
+    <Text>{`**Question of the day**
+      Would you rather live by the sea or in the mountains?
+      -# Would you rather, question 42`}</Text>
+  </Cure>
+  <You who="kenn">sea. mountains have stairs</You>
+  <You who="lulu">mountains. the sea has things in it</You>
+</Discord>
+
+## Set it up
+
+**Dashboard → Engagement → Question of the day**: pick a channel, a time, a time zone and the days, then turn it on. **Preview one** shows a question without posting it. **Post one now** sends it.
+
+<Frame caption="Questions at 18:00, UK time, with a preview on the right.">
+  <img src="/images/screenshots/qotd.png" alt="The Question of the day page" />
+</Frame>
+
+## Where questions come from
+
+Turn on any mix. cure picks one at random each day, and doesn't repeat recent questions.
+
+| Source | What it is |
+| --- | --- |
+| **cure's question bank** | Hand-picked by cure's team |
+| **Truth or Dare Bot** | Would you rather, never have I ever, truth and paranoia |
+| **AI** | Written fresh. Give it topics to lean on, like *anime, football, baking* |
+| **Your questions** | Your own list, one per line, up to 300 |
+
+Then pick the **categories** you like, from icebreakers and debates to food, gaming and music.
+
+## The message
+
+- Write your own, or use a [saved design](/studio/messages).
+- `{qotd.question}`, `{qotd.category}` and `{qotd.number}` fill in the details.
+- **Ping a role** if you like. Put `{qotd.role}` where the mention should go, or it goes at the top.
+- **Answers thread** has its own name, and closes after an hour to a week without replies.
+
+<Note>The Spicy category and R-rated questions are off by default. They only ever post in an age-restricted channel.</Note>

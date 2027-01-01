@@ -4,9 +4,11 @@ description: "Post new releases from the artists your server loves, with links f
 icon: "compact-disc"
 ---
 
-import { Discord, Cure, Box, Line, Facts, Small, Buttons } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Section, Text, Buttons } from "/snippets/discord.jsx";
 
 Follow the artists your community listens to, and cure posts their new albums, EPs and singles with the cover, the tracklist and buttons for Spotify, Apple Music, YouTube Music and Deezer. It can also post what's coming up, celebrate album anniversaries and sum up the week in one post.
+
+cure checks each artist every half an hour, or about every 10 minutes for servers with [Premium](https://curebot.site/premium).
 
 ## Set it up
 
@@ -18,18 +20,25 @@ Follow the artists your community listens to, and cure posts their new albums, E
 | **Ping these roles** | Off by default, and only new releases ever ping |
 | **Style** | A card with the cover, a compact card, plain text, or your own design |
 | **Tracklist** | Lists the first 15 tracks under the cover |
-| **Listen links everywhere** | Buttons for Spotify, Apple Music, YouTube Music and Deezer. Off means one Deezer button |
+| **Listen links everywhere** | Buttons for Spotify, Apple Music, YouTube Music and a page with every link. Off means one Deezer button |
+
+<Frame caption="Two artists, with one open to change its posts.">
+  <img src="/images/screenshots/discography.png" alt="The Discography page with Daft Punk open" />
+</Frame>
 
 Adding an artist posts nothing straight away. cure learns what's already out and posts from their next release on.
 
 <Discord>
   <Cure>
     <Box>
-      <Line>New album from **Daft Punk**</Line>
-      <Line bold>Random Access Memories</Line>
-      <Small>13 tracks, 1 h 14 min, Columbia</Small>
+      <Section thumb="/images/cards/cover-night.svg">
+        <Text>{`**Random Access Memories**
+          **Daft Punk**
+          -# Album
+          -# 13 tracks, 1 h 14 min, Columbia, out <t:17 May 2013>`}</Text>
+      </Section>
+      <Buttons items={["Spotify ↗", "Apple Music ↗", "YouTube Music ↗", "All links ↗"]} />
     </Box>
-    <Buttons items={["Spotify ↗", "Apple Music ↗", "YouTube Music ↗", "Deezer ↗"]} />
   </Cure>
 </Discord>
 

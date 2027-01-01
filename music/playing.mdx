@@ -4,7 +4,7 @@ description: "Play songs and playlists in voice, manage the queue, add filters a
 icon: "music"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Section, Text, Picture, Rule, Buttons, Menu } from "/snippets/discord.jsx";
 
 Join a voice channel, then:
 
@@ -15,29 +15,37 @@ Type a song name, or paste a link from YouTube, SoundCloud, Spotify, Apple Music
 Livestreams play too. Paste a YouTube live or Twitch link and cure plays it until the stream ends or you skip it. You can't jump around in a live, and if your server has a longest song limit, lives are skipped.
 
 <Discord>
-  <You>,play never gonna give you up</You>
-  <Cure>
-    <Box thumb="/images/cure-avatar.jpg">
-      <Line bold>Never Gonna Give You Up</Line>
-      <Line>Rick Astley</Line>
-      <Small>3:33, 2 queued</Small>
-      <Small>Loop off, autoplay off</Small>
+  <Cure used="/music play">
+    <Box>
+      <Section thumb="/images/cards/cover-pop.svg">
+        <Text>{`### Never Gonna Give You Up`}</Text>
+        <Text>{`<:youtube:> Rick Astley
+          -# Asked for by 𝒟itto⁵`}</Text>
+      </Section>
+      <Text>{`\`0:41\` <:bar_start_on:><:bar_mid_at1:><:bar_mid_off:><:bar_mid_off:><:bar_mid_off:><:bar_mid_off:><:bar_end_off:> \`3:33\`
+        -# Up next: **Wait** by M83, and 1 more`}</Text>
+      <Buttons items={["<:player_repeat:>", ["<:player_previous:>", "off"], ["<:player_pause:>", "blue"], "<:player_next:>", "⋯"]} />
     </Box>
-    <Buttons items={["⏮", "⏸", "⏹", "⏭"]} />
   </Cure>
 </Discord>
 
-{/* screenshot: music-player — the player panel cure posts after /music play */}
-
 ## The player
 
-cure posts a player with buttons for pause, skip, previous, loop, shuffle and volume. `/music player` brings it back if it's scrolled away.
+cure posts a player that moves along with the song: a progress bar, the words when there are timed lyrics for it, four lines at a time with the one being sung in bold, and one row of buttons for repeat, previous, pause and skip. The ⋯ button opens a menu with the rest:
+
+| Group | In the menu |
+| --- | --- |
+| **Queue** | View the queue, add a song, shuffle or unshuffle |
+| **Playback** | Like the song, show or hide the lyrics in the player, turn autoplay on or off, sound and effects (volume and an effect like bass boost) |
+| **Session** | Stop and leave, which clears the queue |
+
+Items change with what's playing: it says **Hide lyrics** while they show, and anything that can't happen right now is greyed out. The same DJ rules apply to the menu as to the buttons. The player also says when cure is reconnecting to voice or retrying a song that failed. `/music player` brings it back if it's scrolled away, and the older one goes.
 
 Staff choose how it looks in **Dashboard → Activities → Music → Now playing look**:
 
 | Look | What members see |
 | --- | --- |
-| **Panel, cover beside the song** | The song, its cover and the queue, the default |
+| **Panel, cover beside the song** | The song, its cover, the words and what's next, the default |
 | **Big artwork** | The cover large, with the song under it |
 | **One line** | The song and who asked for it |
 | **The requester's card** | The now playing card of whoever queued the song, as they styled it on their Me page |
@@ -55,30 +63,121 @@ You can also pick an accent colour and hide the buttons.
 | `/music filters preset:nightcore` | Bass boost, nightcore, vaporwave, karaoke and more |
 | `/music stop` | Stop and clear the queue |
 
+## The Music app
+
+[curebot.site/hub/music](https://curebot.site/hub/music) plays music in the voice channel you're in, from a phone or a computer. Search songs, artists and albums, drag songs around the queue, read along with the lyrics, and find what you've liked and played.
+
+The same rules apply as in Discord: if only the requester or a DJ can skip, that's true here too.
+
+## Playlists
+
+Put songs together, keep them for later, and share them with a link. A playlist is yours, so it follows you to every server with cure.
+
+| To | In the Music app | In Discord |
+| --- | --- | --- |
+| Make one | The plus beside **Playlists** | `/music playlist new` |
+| Add a song | **Add to a playlist** in the song's menu. Albums have it too | `/music playlist add`, or **Like song** in the player's menu, then **Add to a playlist** |
+| Keep the whole queue | **Save as a playlist** in Up next | |
+| Play it | Open it and press play | `/music playlist play` |
+| Change the order | Drag a song by its handle | |
+| Share it | **Share** on the playlist | `/music playlist share` |
+
+Playlists are private until you share them. After that, anyone with the link can see the songs and your display name, play it and save it. Saving keeps it linked to yours, so they see the changes you make. Make it private again and the link stops working, for people who saved it too.
+
+You can have 50 playlists with up to 300 songs each, and save 100 of other people's.
+
 ## Lyrics
 
-`/music lyrics` shows the words to what's playing, synced: the current line lights up as the song goes.
+The words show in the player itself. Hide or show them from its ⋯ menu. `/music lyrics` posts them bigger, in a message of their own, and the line being sung is the large one.
 
-{/* screenshot: music-lyrics — /music lyrics while a well-known song is playing */}
+To read the words to any other song, give `/music lyrics` its name in `song`. Nothing has to be playing and you don't need to be in voice. Add the `artist` if the title isn't enough. Long songs come in pages, and when several songs share a name you can pick another from the menu.
+
+<Discord>
+  <Cure used="/music lyrics" who="suki">
+    <Box>
+      <Section thumb="/images/cards/cover-night.svg">
+        <Text>{`### Last tram home
+          The Umbrella Stand`}</Text>
+      </Section>
+      <Text>{`-# we missed the early one on purpose
+        ## you hummed the stops in order
+        and I got every second one wrong
+        so we went round again
+        past the lamps and the closed flower shop`}</Text>
+      <Text>{`\`0:22\` <:bar_start_at2:><:bar_mid_off:><:bar_mid_off:><:bar_mid_off:><:bar_mid_off:><:bar_mid_off:><:bar_end_off:> \`3:33\`
+        -# lyrics from LRCLIB`}</Text>
+    </Box>
+  </Cure>
+</Discord>
+
+## Settings for staff
+
+<Frame caption="Activities → Music: volume, repeat, limits and who controls playback.">
+  <img src="/images/screenshots/music-settings.png" alt="The Music settings page" />
+</Frame>
+
+| Setting | What it does |
+| --- | --- |
+| **Volume limit** | The loudest anyone can go. New players start at the starting volume |
+| **Stay connected** | cure stays in the channel after the queue ends |
+| **Songs in the queue**, **Songs from one playlist**, **Longest song** | Keep one person from filling the queue |
+| **Only the requester can skip** | DJs and managers still can |
+| **DJ roles** | Can control any song |
+| **Music command channels** | Where music commands work. Empty means anywhere |
 
 ## Radio
 
-`/music radio search:lofi` finds live internet radio stations by name or genre, from [Radio Browser](https://www.radio-browser.info), a free directory of stations from around the world. Pick one from the menu and it plays in your voice channel. With no search, it shows popular stations and your server's own station.
+`/music radio` plays live internet radio in your voice channel. Stations come from [Radio Browser](https://www.radio-browser.info), a free directory from around the world. Pick a kind from the menu, like jazz, lo-fi or news, or add `search` to look for a name.
 
 <Discord>
-  <You>,radio lofi</You>
+  <Cure used="/music radio">
+    <Box>
+      <Text>{`<:icon_radio:> **Radio**`}</Text>
+      <Rule />
+      <Menu>Popular</Menu>
+      <Section button="Play"><Text>{`**KEXP**
+        -# United States, alternative, rock`}</Text></Section>
+      <Section button="Play"><Text>{`**Radio Swiss Jazz**
+        -# Switzerland, jazz`}</Text></Section>
+      <Section button="Play"><Text>{`**Classic FM**
+        -# United Kingdom, classical`}</Text></Section>
+      <Text>{`-# 3 stations`}</Text>
+      <Buttons items={["<:search:> Search"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+While it plays, the player shows the station and the song that's on, if the station says. It changes with the song:
+
+<Discord>
   <Cure>
     <Box>
-      <Line bold>Stations for lofi</Line>
-      <Line bold>1. Lofi Girl radio</Line>
-      <Small>France, lofi, chill, 128 kbps</Small>
-      <Line bold>2. Chillhop</Line>
-      <Small>Netherlands, lofi, hip hop, 192 kbps</Small>
+      <Picture src="/images/cards/radio.webp" alt="A red radio with the station's name and the song on its dial, and the song's cover beside it" />
+      <Text>{`-# Live`}</Text>
+      <Buttons items={["<:pause:>", "<:search:> Stations", "<:heart:> Keep", "<:stop:>"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+**Keep** saves a station. Yours are under **Your stations** in the list, in every server with cure, and you can have 40.
+
+To change that picture, switch on **Radio card** in **Dashboard → Activities → Music**:
+
+<Discord>
+  <Cure>
+    <Box>
+      <Picture src="/images/cards/radio-stereo.webp" alt="A radio card that looks like a car stereo" />
+      <Text>{`-# Live`}</Text>
+      <Buttons items={["<:pause:>", "<:search:> Stations", "<:heart:> Keep", "<:stop:>"]} />
     </Box>
   </Cure>
 </Discord>
 
 Queue a song while the radio is on and the song takes over. The radio doesn't come back by itself afterwards, except for your server's station.
+
+### Radio on the hub
+
+[curebot.site/hub/radio](https://curebot.site/hub/radio) is a radio you tune by hand. Drag the dial or turn the big knob, and it settles on the nearest station. The keys underneath change the kind of station, and the heart keeps one. If songs are playing, it asks before it stops them.
 
 ### Your server's station
 
@@ -86,7 +185,7 @@ A station is one voice channel that plays a live station or a playlist on repeat
 
 - It starts when someone joins its channel, and leaves 2 minutes after the last person goes. Switch on **Stay connected** to keep it playing to an empty channel.
 - Songs people queue take over, and the station comes back when the queue ends.
-- `,radio station` starts it straight away.
+- `@cure radio station` starts it straight away.
 - cure plays in one voice channel per server, so a server has one station.
 
 ## Look up an artist
@@ -95,7 +194,7 @@ A station is one voice channel that plays a live station or a playlist on repeat
 
 ## Your own music
 
-Link Spotify and you can queue your Liked Songs and playlists, or play what you're listening to right now. See [Spotify and Last.fm](/music/spotify-lastfm).
+Once Spotify linking opens (only cure's team can link for now), you can queue your Liked Songs and playlists, or play what you're listening to right now. See [Spotify and Last.fm](/music/spotify-lastfm).
 
 ## When nothing plays
 

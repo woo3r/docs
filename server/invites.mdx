@@ -1,0 +1,71 @@
+---
+title: "Invites and newcomers"
+description: "See who invites people, who stays, and where newcomers drop off."
+icon: "user-plus"
+---
+
+import { Discord, You, Cure, Box, Section, Text, Picture, Rule, Buttons, Mention } from "/snippets/discord.jsx";
+
+cure remembers which invite each new member used, from the day it joins your server.
+
+## Who's inviting
+
+<Discord>
+  <Cure who="suki" used="/server invites">
+    <Box>
+      <Section thumb="/images/members/suki.webp">
+        <Text>{`**Your invites**
+          **27** invites, #1 in the server
+          -# 4 left, 2 fake`}</Text>
+      </Section>
+      <Rule />
+      <Picture src="/images/cards/invites-weekly.webp" alt="A bar chart of invites per week" />
+      <Rule blank />
+      <Text>{`<@i miss you> joined <t:2 hours ago>
+        <@leet> joined <t:3 weeks ago>`}</Text>
+      <Rule blank />
+      <Text>{`-# 33 people invited in total, page 1 of 4`}</Text>
+    </Box>
+    <Buttons items={[["<:previous:>", "off"], "<:next:>"]} />
+  </Cure>
+</Discord>
+
+| Run | Shows |
+| --- | --- |
+| `/server invites` | Yours, and who you brought in. Add `user:@member` for theirs |
+| `/server invites view:Server overview` | Joins, leaves and who's invited the most |
+| `/server invites view:Today`, `This week` or `This month` | Who's invited the most lately |
+| `/server invites view:Who left` | Invited people who have gone |
+| `/server invites view:Graph` | Invites per week, as a chart |
+| `/server invites view:Who invited them user:@member` | Who invited them, with which link, and when |
+
+### What counts
+
+An invite is marked fake, and doesn't count, when:
+
+- the account was **less than a week old**,
+- they'd **been in the server before**, or
+- they used **their own invite**.
+
+## Do newcomers stay?
+
+`@cure funnel` draws a chart of the people who joined: how many talked, how many are quiet but still here, and how many left without saying anything. Below that is how many stayed for at least a week.
+
+<Discord>
+  <You><Mention>@cure</Mention> funnel 30</You>
+  <Cure reply="@cure funnel 30">
+    <Box>
+      <Text>{`### Newcomers in my Ailment
+        -# Everyone who joined in the last 30 days`}</Text>
+      <Picture src="/images/cards/funnel.webp" alt="A chart of 148 people who joined: 86 talked, 41 are quiet but still here and 21 left without speaking. 80 of 112 were still here a week later" />
+      <Text>{`**9** left within a day of joining`}</Text>
+      <Buttons items={["7 days", "14 days", ["30 days", "blue"], "60 days", "90 days"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+It looks back 30 days. The buttons switch to 7, 14, 60 or 90, and only work for whoever ran the command. Bots are left out, and only joins cure saw are counted.
+
+<Tip>If few people say something, try a [welcome message](/server/greetings) that asks them a question, or [button roles](/server/roles) as an easy first step.</Tip>
+
+For charts of joins and leaves, open **Analytics → Members**. See [Analytics](/server/analytics).

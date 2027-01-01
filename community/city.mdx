@@ -1,0 +1,224 @@
+---
+title: "Saint Wren's"
+description: "Live in cure's town: a job, a home, friends and a bit of trouble, with one life that's the same in every server."
+icon: "building-2"
+---
+
+import { Discord, Cure, Box, Text, Section, Rule, Buttons, Menu, Picture } from "/snippets/discord.jsx";
+
+Saint Wren's is a small town that's always just after rain. You move in, find work, make a home and get to know people. You have **one life there, the same in every server** and in DMs with cure, and it uses cure coins.
+
+Use `/economy city` to move in. It's free, and nobody can rob you for your first 3 days.
+
+<Discord>
+  <Cure only used="/economy city">
+    <Box>
+      <Picture src="/images/city/street.gif" alt="Somebody standing on Attic Row at dusk, in the rain" />
+      <Text>{`## Attic Row
+        Narrow houses with crooked roofs and a lot of washing lines. Everyone starts in one of the attic flats up here.`}</Text>
+      <Section button="Talk"><Text>{`**Mrs Okonkwo**
+        -# your landlady: "Rent's due when it's due, love. Not before."`}</Text></Section>
+      <Section button="Have a look"><Text>{`**What's on**
+        -# 3 errands left today`}</Text></Section>
+      <Menu>Step inside somewhere</Menu>
+      <Rule />
+      <Text>{`<:city_energy:>**10** <:city_mood_good:>Good <:city_health:>Healthy <:city_wallet:>**10,000**`}</Text>
+      <Buttons items={["<:city_street:>", "<:city_travel:>", "<:city_work:>", "<:city_home:>", "<:city_profile:>"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+Everything happens in that one message. The five small buttons at the bottom are the street, the map, work, home and you. You can [walk round the town on the website](https://curebot.site/city) too.
+
+## Your first day
+
+Mrs Okonkwo gives you a short list when you move in. It takes you round town, tells you which button to press, and ticks itself off as you go:
+
+1. Say hello to somebody.
+2. Find a job.
+3. Work your first shift.
+4. Get something to eat.
+5. Sleep at home.
+6. Open a bank account.
+
+Finish it for 100 coins. You can put it away from the menu beside the street's name. **How to play** is in the same menu, and answers the questions everyone asks.
+
+## Where to go
+
+`/economy city` takes you to the street you're on. Pick something in **open** to go straight there.
+
+| Open | What's there |
+| --- | --- |
+| **How to play** | Eating, sleeping, earning and the rest |
+| **What's on** | Today's errands, the town's job, festivals and the people you know |
+| **Map** | The whole town, to walk or take the bus |
+| **Work** | Your next shift, and what the next rank needs |
+| **Jobs** | Every career, with its ranks and pay |
+| **School** | Classes and qualifications |
+| **Home** | Sleep, decorate, and who lives with you |
+| **Homes** | Places to rent or buy |
+| **Bank** | An account, savings, loans and sending coins |
+| **Business** | A place of your own |
+| **Crime** | Jobs, pockets, who's wanted and the week's best |
+| **Shelf** | The keepsakes you've found |
+| **Patrons** | Who's given coins to the town |
+| **Perks** | Tea for voting, and things to wear |
+| **You** | Your level, skills, looks and record |
+
+The same words work after a mention, like `@cure city work`. Slash replies are only shown to you. A town opened with a mention can be seen by everyone in the channel, but only you can press its buttons. In a DM with cure, send `@cure city`: the slash command only works in servers.
+
+## Energy and being away
+
+You have 10 energy, and it comes back by itself at one every 18 minutes. Food, coffee and sleeping at home give some back sooner.
+
+- **To eat**, press the street button and pick a shop or café from **Step inside somewhere**. The menu says what each one gives you.
+- **To sleep**, press the home button, then **Sleep**. You need to be at home, and **Go there** takes you.
+
+**Being away never costs anything.** Rent is only taken on days you work, nobody gets thrown out, and your mood and health drift back to normal while you're gone.
+
+## Work
+
+<Discord>
+  <Cure only used="/economy city">
+    <Box>
+      <Picture src="/images/city/work.gif" alt="Somebody at work in the delivery depot" />
+      <Text>{`## <:city_delivery:>Bike courier
+        Delivery depot, in Rust Yard`}</Text>
+      <Section button="Start"><Text>{`**Work a shift**
+        -# One question from the job. 90 coins if you get it right, 60 coins if not`}</Text></Section>
+      <Section button="Go"><Text>{`**Quick shift**
+        -# No question, 60 coins`}</Text></Section>
+      <Rule />
+      <Text>{`<:city_energy:>**10** <:city_mood_good:>Good <:city_health:>Healthy <:city_wallet:>**10,000**`}</Text>
+      <Buttons items={["<:city_street:>", "<:city_travel:>", "<:city_work:>", "<:city_home:>", "<:city_profile:>"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+Take a job at the town hall. Every career starts somewhere a beginner can walk into and has four ranks. A shift takes energy and either asks one question from the job or pays a little less for a quick one. After 6 shifts in a day the pay is halved, and after 12 it's a quarter, so there's no need to stay up.
+
+| Career | Pay a shift, first rank to last | What comes with it |
+| --- | --- | --- |
+| Doctor | 70 to 240 | The hospital nurse is free for you |
+| Chef | 60 to 165 | Half price on food and coffee around town |
+| Police officer | 70 to 200 | Every shift builds 1 more reputation |
+| Software developer | 65 to 220 | Work from anywhere in town |
+| Mechanic | 60 to 175 | Customers sometimes tip |
+| Teacher | 65 to 190 | A quarter off every course |
+| Lawyer | 70 to 245 | Good work pays even more |
+| Artist | 55 to 170 | Work lifts your mood |
+| Musician | 55 to 175 | Customers sometimes tip |
+| Delivery driver | 60 to 155 | The bus is free for you |
+| Farmer | 55 to 160 | Each shift gives 1 energy back |
+| Engineer | 65 to 210 | Shifts build skills twice as fast |
+| Journalist | 55 to 175 | Work from anywhere in town |
+| Architect | 65 to 235 | Good work pays even more |
+| Fashion designer | 55 to 180 | Work lifts your mood |
+
+Better ranks ask for shifts, a level, skills and sometimes a qualification. The **Next** fold on the work page shows how far along each part is. Classes are paid for one at a time, and they're half price when you have under 1,000 coins.
+
+## Home
+
+<Frame caption="A rented flat in the Arcade, with the cat that came with the rug.">
+  <img src="/images/city/home.gif" alt="Somebody in the flat above Second Hand Rose, drawn from above" />
+</Frame>
+
+You start in an attic for 10 coins a day. Homes are rented, bought or mortgaged at Keys & Co on Ledger Lane. More comfort means a better rest.
+
+| Home | Where | Rent a day | To buy | Level to buy |
+| --- | --- | --- | --- | --- |
+| The attic flat | Attic Row | 10 | | |
+| The flat above Second Hand Rose | The Arcade | 40 | 6,000 | 3 |
+| The Patient Duck, a houseboat | The Quay | 65 | 11,000 | 4 |
+| The button loft | Rust Yard | 90 | 16,000 | 5 |
+| Ivy terrace | Campus | | 24,000 | 7 |
+| Orchard cottage | Far Fields | | 30,000 | 8 |
+| The hill house | Hillcrest | | 90,000 | 12 |
+| The lamp house | The Quay | | 220,000 | 16 |
+
+Own more than one and you can let the others. Selling gives back part of what a home cost.
+
+### Living with friends
+
+Open the menu beside your home's name and pick **Who lives here** to ask somebody. They see it on their own home page, and nothing changes until they say yes. Up to 2 people can live with you. The bills are split evenly, everyone rests as well as the home lets them, and everybody keeps their own coins. Either of you can end it whenever you like.
+
+## The bank
+
+An account on Ledger Lane is free, and coins in it can't be stolen. It also pays when your wallet is short.
+
+- **Savings** earn 0.4% a day on the first 25,000 coins.
+- **Loans** are for level 3 and up, after 10 shifts. 8% is added once, and a fifth of each shift pays it back.
+- **Send coins** to anyone in town with an account, up to 10,000 a day, from level 3.
+
+## Your cards
+
+Everyone in town carries a resident's card. More join it as you go: a bank card with your account, a work pass with your job, wallet insurance, and a trade licence once you have a business. They're drawn from your own character and colour. See them under **Your cards** on your profile.
+
+## A business of your own
+
+From level 3 you can open one at the market hall, from 3,000 coins: a café, a corner grocer, a clothes shop, a restaurant, a music venue, a hotel, a farm, a courier firm or a software studio. Pick its name and colours, set your prices and keep the shelves full.
+
+It trades while you're away. When the stock runs out it closes by itself, and that costs nothing. You can hire friends, sell to other owners, do the place up and open more of them.
+
+## People, errands and festivals
+
+<Frame caption="Chat once a day, and bring the right present, and they'll start telling you things.">
+  <img src="/images/city/meet.gif" alt="Somebody talking to a neighbour in Old Town" />
+</Frame>
+
+- **Errands:** three small things to do each day. New ones come at midnight UTC, and finished ones are paid even if you forget to collect.
+- **People:** one in each part of town. As you get closer they tell you their story, in three parts.
+- **The town's job:** everyone works on the same thing each week. If it gets done, everybody has something nice the week after, like a free bus.
+- **Festivals:** they come and go through the year. Join in on 3 days for a keepsake.
+- **Your shelf:** 47 keepsakes to find. What's missing says how to get it.
+
+<Frame caption="A shelf with its first few keepsakes.">
+  <img src="/images/city/shelf.gif" alt="A wooden shelf with nine keepsakes on it" />
+</Frame>
+
+**Patrons** give coins to the town. It buys nothing except your name on the wall at the town hall and a title on your profile.
+
+## Crime and the police
+
+Crime is there if you want it, and it pays less than a job. The chance of getting away with something is always shown before you try.
+
+| Robbing other players | The limit |
+| --- | --- |
+| How much | Up to 10% of what's in their wallet, never over 2,000. Coins in the bank are safe |
+| How often | 3 tries a day, and each person once a day |
+| Who can't be robbed | Anyone in their first 3 days, and anyone robbed in the last 12 hours |
+| Insurance | 150 coins for a week. A robber gets a quarter of what they would have |
+
+Getting noticed raises your wanted level, which cools down by itself. If an officer stops you, you can talk your way out, run, pay or sit it out. None of it can leave you in debt. Join the **police** to work cases and go after people on the wanted wall, for a reward.
+
+`/economy steal` has the same limits, and works on members who have never been to town. If you both live there and you're level 3 or more, it happens in town, officer and all.
+
+## Share your page
+
+On **You**, open the menu beside how you look and pick **Share your page**. It gives you a page on curebot.site with your name, job, home, skills, friends in town and shelf. It's off until you turn it on, and it never shows your coins or your record.
+
+## For admins
+
+The town is on wherever the economy is. Turn it off, or choose where it opens, in **Dashboard → Economy**, or with a command.
+
+| Run | What it does |
+| --- | --- |
+| `@cure settings city off` | Closes the town in this server. Members keep their life and can open it elsewhere |
+| `@cure settings citychannels #saint-wrens` | Only opens it in that channel and its threads |
+
+Prices and pay are the same everywhere and can't be changed, so no server is a better place to play than another. For the same reason, one person can be given up to **2,500 cure coins a day** by servers, added up over all of them: shop items, workflows, custom commands and game rewards. Your server's own points aren't limited.
+
+`@cure daily`, `@cure work` and `@cure crime` open the town in servers that haven't set up their own.
+
+## Premium
+
+[Donators, Supporters](/start/perks) and everyone playing in a Premium server get 10% more pay and 1 more energy. Having more than one of them doesn't add up. The rest is for fun, and none of it makes coins or helps with crime.
+
+| | What you get in town |
+| --- | --- |
+| **Voting** | A flask of tea for 3 energy, once a day, and a paper crown after 7 of them |
+| **Donator** | Round glasses, a striped scarf and headphones to wear |
+| **Supporter** | All of that, with cat ears, a flower crown and a wren that sits on your head, and 3 outfits kept to change into |
+| **Premium server** | Free buses for everyone playing there, and one errand a day swapped for another |
+
+Pick **Perks** in **open** to drink your tea and get dressed. [Vote for cure](https://curebot.site/dashboard/votes) first: the flask waits a day for you. If a tier ends, what came with it goes back in the wardrobe, and your outfits are kept in case you come back. A hat from work covers anything else on your head, except the wren.

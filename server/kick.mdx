@@ -4,7 +4,7 @@ description: "Announce Kick streams, sum each one up when it ends, and celebrate
 icon: "signal-stream"
 ---
 
-import { Discord, Cure, Box, Line, Facts, Small, Buttons } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Section, Text, Buttons } from "/snippets/discord.jsx";
 
 Add the Kick channels your community watches, and cure posts in your server when they go live. The alert keeps up with the stream (title, category, viewers), and when it ends it can turn into a recap of how it went.
 
@@ -23,11 +23,13 @@ Add the Kick channels your community watches, and cure posts in your server when
 
 <Discord>
   <Cure>
-    <Box>
-      <Line bold>sweetily is live on Kick</Line>
-      <Line>ranked grind until diamond</Line>
-      <Facts items={[["Streaming", "VALORANT"], ["Watching", "312"]]} />
-      <Small>Started 14 minutes ago</Small>
+    <Text>{`<@&tvroom>`}</Text>
+    <Box accent="#53fc18">
+      <Section thumb="/images/members/suki.webp">
+        <Text>{`**slowestsuki** is live on Kick
+          ranked grind until diamond
+          -# VALORANT, 312 watching, started <t:14 minutes ago>`}</Text>
+      </Section>
     </Box>
     <Buttons items={["Watch stream ↗"]} />
   </Cure>
@@ -39,9 +41,15 @@ With **Stream recap** on, the alert changes when the stream ends to show how lon
 
 <Discord>
   <Cure>
-    <Box>
-      <Line bold>sweetily was live on Kick</Line>
-      <Facts items={[["Streamed for", "3h 12m"], ["Peak viewers", "1,284"], ["Played", "VALORANT, Just Chatting"], ["New followers", "214"], ["Subs", "37 (25 gifted)"], ["KICKs", "1,500"]]} />
+    <Box accent="#53fc18">
+      <Section thumb="/images/members/suki.webp">
+        <Text>{`**slowestsuki** was live on Kick
+          ranked grind until diamond
+          -# Streamed for 3h 12m
+          -# Peak of 1,284 watching
+          -# Played, in order: VALORANT, Just Chatting
+          -# 214 new followers, 12 new subs, 25 gifted subs, 1,500 KICKs`}</Text>
+      </Section>
     </Box>
     <Buttons items={["Open channel ↗"]} />
   </Cure>
@@ -62,7 +70,7 @@ Turn on **Extras → Community alerts** to post when someone follows, subs, rene
 
 ## Sub roles
 
-On the **Roles** tab, pick your Kick channel, a subscriber role and a linked role. Members link their Kick once from **Me → Connections**, and cure gives the subscriber role while their sub runs, gifted subs included, then takes it back when it runs out. The linked role goes to everyone who linked, sub or not.
+On the **Roles** tab, pick your Kick channel, a subscriber role and a linked role. Members link their Kick once from **Me → Linked accounts**, and cure gives the subscriber role while their sub runs, gifted subs included, then takes it back when it runs out. The linked role goes to everyone who linked, sub or not.
 
 Kick doesn't share a list of existing subs, so cure learns about subs as they happen. Someone who subbed before you set this up gets the role when their sub renews. cure only keeps your Kick name, never your Kick sign-in.
 

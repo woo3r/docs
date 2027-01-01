@@ -4,9 +4,9 @@ description: "Design messages once (embeds, containers, buttons) and use them an
 icon: "pen-ruler"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text, Rule } from "/snippets/discord.jsx";
 
-Plain text is fine for most replies. For a rules panel, a welcome with buttons, or a giveaway that looks like your server, you'll want a **design**. Make it once, save it with a name, and use it in welcomes, auto-replies, workflows, tickets, giveaways and more.
+Plain text is fine for most replies. For anything with pictures, columns or buttons, like a treasure map, a menu or a missing poster, you'll want a **design**. Make it once, save it with a name, and use it in welcomes, auto-replies, workflows, tickets, giveaways and more.
 
 ## Two kinds of design
 
@@ -15,22 +15,68 @@ Plain text is fine for most replies. For a rules panel, a welcome with buttons, 
 | Looks like | The classic box with a coloured edge, title, fields and footer | A modern card: text, pictures, dividers and buttons laid out freely |
 | Best for | Announcements, info cards | Panels, menus, anything with buttons |
 
-{/* screenshot: designs-builder — Dashboard → Content → Designs with a container being built and its preview */}
+<Frame caption="Building a container. Click any part to change it, and add blocks from the row under the last one.">
+  <img src="/images/screenshots/designs-builder.png" alt="The Designs builder with a container being built" />
+</Frame>
 
 ## Build one in the dashboard
 
-**Dashboard → Content → Designs → New design**. Add blocks (text, picture, button, divider), fill them in, and watch the preview: it's drawn by cure, so it's exactly what Discord will show. Save it with a name like `rules-panel`.
+**Dashboard → Content & tools → Designs → New design**. Add blocks (text, picture, button, divider), fill them in, and watch the preview: it's drawn by cure, so it's exactly what Discord will show. Save it with a name like `missing-goose`.
+
+Everything is changed on the message itself:
+
+| To | Do this |
+| --- | --- |
+| Change text | Click it and type |
+| Move a block | Drag its handle, or use its arrows |
+| Move it to another group, or add a block below it | Click the block's name |
+| Turn text or a picture into a section | Click the block's name, then **Turn into a section** |
+| Put a picture, a button or a ⋯ menu beside a section's text | Click **Section**, then pick under **On the right** |
+| Put blocks inside a panel | Open the panel with its arrow, then add them, or drag them in |
+| Add a ⋯ menu beside buttons | Click **⋯ menu** after the last button |
+| See it as members will | Click **Preview**, or **On a phone** |
+| Shorten a long message | Use the suggestions under **Make it shorter** |
+| Hide a picture as a spoiler | Click the picture |
+| Hide a whole container, or colour its edge | Use the colour dot and the ⋯ at the group's top right |
+| See fewer settings, or all of them | Switch between **Simple** and **Full** |
+| Set what a button does, who sees its reply, or turn it off | Click the cog on the button |
 
 There's also a free builder anyone signed in can use at [curebot.site/dashboard/design](https://curebot.site/dashboard/design), and a gallery of shared designs at [curebot.site/gallery](https://curebot.site/gallery).
+
+To put a picture cure draws in a design, like a certificate with the member's name on it, make a [server image](/studio/images).
+
+## Build one in Discord
+
+Run `/customize message`, or type `@cure createmessage` with nothing after it. cure posts a preview with the controls under it, and the preview changes as you go.
+
+| To | Do this |
+| --- | --- |
+| Add something | Pick it under **Add a part**. It goes after the part you have picked |
+| Change, move or remove a part | Pick it in the first list, then use the buttons and the ⋯ menu beside them |
+| Keep a long message short | Press ⋯, then **Fold into a panel**. On a button it's **Move into a ⋯ menu** |
+| Change the channel, edge colour or box | Use the ⋯ menu beside **Post** |
+| Keep it for later | Press ⋯, then **Save as a design** |
+
+To change a message cure already sent, give `/customize message` its link under `edit`. You need **Manage Messages**. The builder closes after 30 minutes without a press, and leaves you what you had as a file.
+
+## Keep long messages short
+
+| Use | For | Not for |
+| --- | --- | --- |
+| A **panel** people open | Long rules, questions and answers, lists | Anything everyone has to read |
+| A **⋯ menu** | Actions people rarely need, and ones that can't be undone | The one button you want pressed |
+| A **small picture** | An icon or avatar beside text | A picture people should look at |
+
+Opening a panel only changes it for the person who pressed it. A message holds 4,000 characters, closed panels included.
 
 ## Send it from Discord
 
 | Run | To |
 | --- | --- |
-| `/customize container send script:rules-panel` | Post a saved design here |
+| `/customize container send script:missing-goose` | Post a saved design here |
 | `/customize container list` | See your saved designs |
-| `/customize container export name:rules-panel` | Download its script |
-| `/customize container delete name:rules-panel` | Delete it |
+| `/customize container export name:missing-goose` | Download its script |
+| `/customize container delete name:missing-goose` | Delete it |
 
 `/customize embed …` does the same for embeds.
 
@@ -39,22 +85,72 @@ There's also a free builder anyone signed in can use at [curebot.site/dashboard/
 Every design is also a short text **script**, which is what `export` gives you and what you can paste anywhere cure takes a message. Blocks go in curly brackets, separated by `$v`:
 
 ```text
-{components}$v{container:#5865f2}$v{text:## Welcome to {server.name}}$v{text:Read the rules, then grab your roles.}$v{/container}
+{components}$v{container}$v{text: ## Lost: one goose}$v{text: Last seen by {user.name}, leaving a conversation it started.}$v{separator}$v{text: -# Reward: it comes home}$v{/container}
 ```
 
-Paste that into a welcome message, an auto-reply or a punishment message, and it becomes a container:
+Paste that into an auto-reply, a custom command or a workflow, and it becomes a container:
 
 <Discord>
   <Cure>
     <Box>
-      <Line big>Welcome to my Ailment</Line>
-      <Line>Read the rules, then grab your roles.</Line>
+      <Text>{`## Lost: one goose`}</Text>
+      <Text>{`Last seen by slowestsuki, leaving a conversation it started.`}</Text>
+      <Rule />
+      <Text>{`-# Reward: it comes home`}</Text>
     </Box>
   </Cure>
 </Discord>
 
 The [script reference](/studio/scripts) lists every block.
 
+## Make them harder to copy
+
+Stop other servers lifting your designs. Turn on **Copy protection** under **Dashboard → Content & tools → Designs → Library**, or run `/customize embed protect on:True`. It covers every embed and container cure sends in your server, and comes with [Premium](https://curebot.site/premium). If Premium ends, new messages go out unprotected. The ones already posted stay protected, and their buttons keep working.
+
+| Someone tries to | What happens |
+| --- | --- |
+| Use **Apps → Copy Script** on it, a Supporter perk | cure refuses, unless they have Manage Messages in your server |
+| Copy it with another bot | Their copy comes out spoiled |
+| Use that copy with cure in another server | cure refuses it |
+| Read what a button does | What's behind it stays hidden |
+
+<Tip>
+  Post your older panels again after turning it on, so they're protected too.
+</Tip>
+
 ## Variables
 
 Variables like `{user.mention}` and `{server.name}` fill in when the message is sent. `/customize variables list` shows every one, and `/customize variables test text:Hi {user.name}` previews them. You can make your own with `/customize variables set`, like a `{rules}` that holds your rules channel link.
+
+## Build without a server
+
+[The Design page](https://curebot.site/dashboard/design) is for anyone signed in, even in servers they don't manage.
+
+| Tab | What it's for |
+| --- | --- |
+| **Messages** | Build a message from an example or from nothing, then copy its script into Discord |
+| **Images** | Draw a picture with names and avatars in it, then keep, download or share it |
+| **Your messages** | Everything you saved |
+| **Gallery** | Messages and images other people shared |
+
+To share a message, turn on **Show it in the gallery** when you save it. For an image, press **Share** and send the link or code.
+
+<Frame caption="The Design page. Click any part of the message to change it.">
+  <img src="/images/screenshots/design-studio.png" alt="The Design page with an empty embed" />
+</Frame>
+
+<Frame caption="Your messages: edit a design, or publish it to the gallery.">
+  <img src="/images/screenshots/design-yours.png" alt="Three saved designs" />
+</Frame>
+
+<Frame caption="Images: start with an empty canvas, or open one you saved.">
+  <img src="/images/screenshots/design-images.png" alt="The Images tab with a New image tile and three saved images" />
+</Frame>
+
+## Look through the gallery
+
+[The gallery](https://curebot.site/gallery) shows shared messages and images filled in with made-up names. Turn on **Show variables instead** in the filters to see which parts change, like `{user.name}`.
+
+<Frame caption="The gallery. Open a message to see all of it, copy its script or put it in the builder.">
+  <img src="/images/screenshots/gallery.png" alt="The gallery with shared messages in columns and the filters on the left" />
+</Frame>

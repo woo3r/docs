@@ -20,7 +20,7 @@ Customise moderation responses and DMs.
 
 Nuke this channel and remove all of its messages.
 
-- `confirm`: Confirm that this channel and its messages will be deleted. True or false.
+- `confirm`: Open the final Yes/No confirmation before deleting this channel. True or false.
 
 ## /mod ban
 
@@ -126,6 +126,13 @@ Toggle whether a member is jailed.
 
 - `user`: Member ID, mention, username, display name, or partial name.
 - `reason` (optional): Why. Saved to the case and sent in their DM.
+
+## /mod unjail
+
+Release a jailed member and restore their saved roles.
+
+- `user`: Member ID, mention, username, display name, or partial name.
+- `reason` (optional): Why they are being released. Saved to the case.
 
 ## /mod cases
 

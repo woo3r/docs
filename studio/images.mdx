@@ -1,0 +1,104 @@
+---
+title: "Server images"
+description: "Design a picture once, then put it in any message. cure fills in the names and numbers each time."
+icon: "image"
+---
+
+import { Discord, Cure, Picture, Text } from "/snippets/discord.jsx";
+
+A server image is a picture cure draws when it's needed. The certificate below has one design, but everyone who gets it sees their own name.
+
+<Discord>
+  <Cure>
+    <Text>{`Congratulations. This cannot be taken back.`}</Text>
+    <Picture src="/images/cards/image-award.webp" alt="A certificate made out to the member, for outstanding commitment to the bit" />
+  </Cure>
+</Discord>
+
+## Make one
+
+<Tip>New to the editor? [The image editor](/studio/image-editor) teaches it one step at a time, with a picture of each.</Tip>
+
+<Steps>
+  <Step title="Open the Images tab">
+    Go to **Dashboard → Designs → Images**.
+  </Step>
+  <Step title="Pick a start">
+    Choose a template or **Blank**. It opens in the same image editor as [welcome cards](/server/greetings#welcome-cards).
+  </Step>
+  <Step title="Add the parts that change">
+    Type a variable like `{user.display_name}` in any text, or use the member's avatar as a picture.
+  </Step>
+  <Step title="Name it and save">
+    The name is how messages find it. An image called `award` is `{card.award}`.
+  </Step>
+</Steps>
+
+## Put it in a message
+
+Write `{card.award}` in the message, wherever the message is set.
+
+| Where you put it | What members see |
+| --- | --- |
+| In plain text | The picture, attached under the text |
+| As the image of an embed or container | The picture in that spot |
+| On its own in a container's text block | The picture, in place of the text |
+
+It works in greetings, auto-replies, custom commands, workflows, tickets, giveaways, feeds, webhooks and saved [designs](/studio/messages). In the design builder, click an image slot to pick one by name.
+
+<Note>A message can have up to four different images.</Note>
+
+<Tip>Donators can make a server image [move](/you/cards#make-it-move). Anyone can [share one](/you/cards#share-a-card) with another server.</Tip>
+
+## Use your own images anywhere
+
+Images you save on [Design → Images](https://curebot.site/dashboard/design?tab=images) belong to you, not to a server. Each has a variable, such as `{card.fridge-note-1a2b3c4d}`, which works in any message in any server, your [AFK reply](/you/me-page#afk) included.
+
+- Copy the variable under the image, or type `{card` in a message and pick it
+- Renaming the image doesn't break messages that already use it
+- To let other staff edit it, open **Designs → Yours** in the server and press **Add to this server**
+
+<Note>Anyone who has the variable can use it, and always gets your latest version. If you delete the image, those messages are sent without it.</Note>
+
+<Tip>[Ask cure](/start/ask-cure#images-and-cards) can draw one for you.</Tip>
+
+## Start from a template
+
+<Tabs>
+  <Tab title="Front page">
+    <Picture src="/images/cards/image-front-page.webp" alt="A newspaper front page with the member as the headline" width={340} />
+  </Tab>
+  <Tab title="Boarding pass">
+    <Picture src="/images/cards/image-boarding.webp" alt="A boarding pass from bed to voice chat" />
+  </Tab>
+  <Tab title="Chalkboard menu">
+    <Picture src="/images/cards/image-chalk.webp" alt="A café chalkboard listing tonight's events" width={380} />
+  </Tab>
+  <Tab title="Postcard">
+    <Picture src="/images/cards/image-postcard.webp" alt="A postcard with a sailing boat and a handwritten message" />
+  </Tab>
+  <Tab title="Match score">
+    <Picture src="/images/cards/image-score.webp" alt="A scoreboard for two teams" />
+  </Tab>
+</Tabs>
+
+## Change or remove one
+
+<AccordionGroup>
+  <Accordion title="Editing">
+    Every message that uses the image changes with it. **Used in** on each image lists the settings that name it.
+  </Accordion>
+  <Accordion title="Renaming">
+    Messages with the old name keep working, unless you give that name to another image.
+  </Accordion>
+  <Accordion title="Deleting">
+    Messages that name it are still sent, without the picture. One that was only the picture has nothing left to send.
+  </Accordion>
+  <Accordion title="Two people at once">
+    If someone else saved it while you were editing, cure doesn't overwrite theirs. Press **Make this a copy** to keep both.
+  </Accordion>
+</AccordionGroup>
+
+A server can keep 25 images, or 100 with [Premium](https://curebot.site/premium).
+
+<Tip>Give each image a note, like "for the monthly awards". Other staff see it in the list, and members never do.</Tip>

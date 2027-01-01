@@ -1,6 +1,6 @@
 ---
 title: "/server"
-description: "Server information, analytics, invites, counters, logs, backups and events."
+description: "Server information, analytics and your own stats, invites, counters, logs, backups and events."
 icon: "server"
 ---
 
@@ -8,88 +8,110 @@ icon: "server"
 
 <Tip>Type the command in Discord and pick from the list. Discord asks for each option in turn, so you don't need to remember the order. Options marked optional can be left out.</Tip>
 
-## Main commands
+## /stats
 
-### /server info
+Your activity here: messages, voice, duos, streaks and ratios.
+
+- `view` (optional): What to see first. One of `overview`, `days`, `channels`, `times`, `duos`, `streaks`, `ratios`.
+- `member` (optional): Someone else's stats (staff with Analytics access). Pick a member.
+- `server` (optional): The server's numbers, or its duos, streaks and ratios leaderboards. True or false.
+- `days` (optional): How many days back, 1 to 90 (30 by default). A whole number.
+- `period` (optional): For duos and ratios. One of `day`, `week`, `month`, `all`.
+
+## /server
+
+Server information, analytics, logs, events, and backups.
+
+### Main commands
+
+#### /server info
 
 Show members, boosts, channels and roles for this server, or another by ID or invite.
 
 - `server` (optional): A server ID, Discord invite link or invite code.
 
-### /server icon
+#### /server icon
 
 Show the server icon.
 
 No options.
 
-### /server banner
+#### /server banner
 
 Show the server banner.
 
 No options.
 
-### /server membercount
+#### /server membercount
 
 Show server member statistics.
 
 No options.
 
-### /server boosts
+#### /server boosts
 
 Show server boost information.
 
 No options.
 
-### /server boosters
+#### /server boosters
 
 List members boosting the server.
 
 No options.
 
-### /server audit
+#### /server audit
 
 Audit server security and configuration.
 
 No options.
 
-### /server analytics
+#### /server analytics
 
 View server analytics.
 
 No options.
 
-### /server botstats
+#### /server botstats
 
-View cure usage statistics.
+View cure's live overview, codebase and command usage.
 
-No options.
+- `days` (optional): Usage period in days (default: 30). A whole number.
 
-### /server invites
+#### /server invites
 
 Your invites and who you invited, or the server's joins, leaves and top inviters.
 
 - `view` (optional): What to show. One of `overview`, `day`, `week`, `month`, `all`, `left`, `graph`, `inviter`.
 - `user` (optional): See one member's invites. Pick a member.
 
-### /server backup
+#### /server backup
 
 Create or list server snapshots.
 
 - `action`: Create, list, or restore.
 - `value` (optional): Snapshot label or ID.
 
-### /server event
+#### /server logs
+
+Configure webhook event logs.
+
+- `action` (optional): Add, remove, list, or events.
+- `channel` (optional): Logging destination. Pick a channel.
+- `event` (optional): Event, event group, or all.
+
+#### /server event
 
 Create or list scheduled events.
 
 - `action`: List or create.
 - `value` (optional): Name | ISO date | location.
 
-## /server counter
+### /server counter
 
 Create and manage server statistic counters.
 
-### /server counter add
+#### /server counter add
 
 Create a counter channel.
 
@@ -97,14 +119,14 @@ Create a counter channel.
 - `type`: Channel type. One of `voice`, `text`, `category`, `announce`, `stage`.
 - `name` (optional): Channel name, with &#123;count&#125; for the number, like 👥 Members: &#123;count&#125;.
 
-### /server counter rename
+#### /server counter rename
 
 Change a counter channel's name.
 
 - `channel`: Counter channel. Pick a channel.
 - `name` (optional): Name with &#123;count&#125; for the number. Leave empty for the default.
 
-### /server counter remove
+#### /server counter remove
 
 Remove a counter and its channel.
 

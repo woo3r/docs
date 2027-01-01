@@ -317,66 +317,117 @@ kbd {
 }
 
 /* ---------- Discord showcases (snippets/discord.jsx) ---------- */
-/* Discord's own dark theme in both docs themes, like the website's Discord recreations. */
+/*
+ * Measured from Discord's own stylesheet, in both docs themes. The background is its Sunset theme:
+ * the gradient, under the black Discord lays over a chat (0.65 to 0.9 there, a touch lighter here
+ * so a small window still reads as Sunset).
+ */
 .cure-discord {
+  --dc-text: #f3f3f4;
+  --dc-strong: #fff;
+  --dc-subtle: #c5c6ca;
+  --dc-muted: #abacb2;
+  --dc-link: #76aff6;
+  --dc-line: rgb(151 151 159 / 0.2);
+  --dc-fill: rgb(151 151 159 / 0.12);
   margin: 20px 0 28px;
   overflow: hidden;
   border: 1px solid var(--cure-line);
-  border-radius: 14px;
-  color: #dbdee1;
-  background: #313338;
-  font-family: "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 15px;
+  border-radius: 12px;
+  color: var(--dc-text);
+  background: linear-gradient(rgb(0 0 0 / 0.62), rgb(0 0 0 / 0.62)), linear-gradient(141.68deg, #48288c 27.57%, #db7f4b 71.25%);
+  font-family: "gg sans", var(--font-discord, "Noto Sans"), "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
   line-height: 1.375;
 }
-.cure-discord-body { display: grid; gap: 14px; padding: 14px 16px 16px; }
-.cure-msg { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; }
-.cure-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-.cure-avatar-you { display: grid; place-items: center; color: #fff; background: #5865f2; font-weight: 700; }
+.cure-discord-body { display: grid; gap: 17px; padding: 16px 16px 20px; }
+.cure-discord img, .cure-discord svg { margin: 0; }
+.cure-discord strong { color: inherit; font-weight: 700; }
+
+/* A message: a 40px avatar, then the text 72px in. */
+.cure-msg { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
+.cure-avatar { width: 40px; height: 40px; margin-top: 2px !important; border-radius: 50%; object-fit: cover; }
+.cure-avatar-you { display: grid; place-items: center; color: #fff; background: #5865f2; font-weight: 600; }
 .cure-msg-main { min-width: 0; }
-/* A slash command's reply: "in the pool used /wrapped" above it, joined to the avatar by a spine. */
+.cure-msg-head { display: flex; align-items: center; min-height: 22px; line-height: 22px; }
+.cure-name { color: var(--dc-strong); font-weight: 500; }
+.cure-app { display: inline-flex; align-items: center; height: 15px; margin-left: 4px; padding: 0 4.4px; border-radius: 4px; color: #fff; background: #5865f2; font-size: 10px; font-weight: 600; line-height: 15px; }
+.cure-app svg { width: 15px; height: 15px; margin-left: -4.4px; }
+.cure-time { margin-left: 8px; color: var(--dc-muted); font-size: 12px; font-weight: 500; }
+.cure-msg-text { overflow-wrap: anywhere; }
+.cure-msg-parts { display: grid; gap: 8px; justify-items: start; }
+.cure-msg-parts > .cure-box:first-child, .cure-msg-parts > .cure-picture:first-child { margin-top: 2px; }
+.cure-msg-only { margin: -4px -16px; padding: 4px 16px; background: rgb(88 101 242 / 0.08); }
+
+/* What a message answers: a reply, or "used /wrapped", joined to the avatar by a spine. */
 .cure-msg-used { row-gap: 4px; }
-.cure-used { position: relative; grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; min-width: 0; margin-left: 20px; padding-left: 34px; color: #949ba4; font-size: 13px; line-height: 18px; white-space: nowrap; }
-.cure-spine { position: absolute; top: 9px; bottom: -4px; left: -1px; width: 28px; border-top: 2px solid #4e5058; border-left: 2px solid #4e5058; border-top-left-radius: 6px; }
+.cure-used { position: relative; grid-column: 1 / -1; display: flex; align-items: center; gap: 4px; min-width: 0; padding-left: 56px; color: var(--dc-subtle); font-size: 14px; line-height: 18px; white-space: nowrap; }
+.cure-spine { position: absolute; top: 8px; bottom: -4px; left: 19px; width: 33px; border: solid rgb(151 151 159 / 0.4); border-width: 2px 0 0 2px; border-top-left-radius: 6px; }
 .cure-used-avatar { flex: none; width: 16px; height: 16px; border-radius: 50%; object-fit: cover; }
-.cure-used-name { color: #dbdee1; font-weight: 600; }
-.cure-used-command { display: inline-flex; align-items: center; gap: 3px; overflow: hidden; color: #00a8fc; font-weight: 500; text-overflow: ellipsis; }
+.cure-used-name { flex: none; color: var(--dc-text); font-weight: 500; }
+.cure-used-text { overflow: hidden; text-overflow: ellipsis; }
+.cure-used-command { display: inline-flex; align-items: center; gap: 3px; overflow: hidden; color: var(--dc-link); font-weight: 500; text-overflow: ellipsis; }
 .cure-used-icon { flex: none; width: 14px; height: 14px; }
-.cure-msg-head { display: flex; align-items: center; gap: 6px; }
-.cure-name { color: #f2f3f5; font-weight: 600; }
-.cure-app { display: inline-flex; align-items: center; gap: 1px; padding: 0 5px 0 3px; border-radius: 4px; color: #fff; background: #5865f2; font-size: 10.5px; font-weight: 700; line-height: 16px; }
-.cure-app svg { width: 14px; height: 14px; }
-.cure-time { color: #949ba4; font-size: 12px; }
-.cure-msg-text { color: #dbdee1; overflow-wrap: anywhere; }
-.cure-box { max-width: 520px; margin-top: 4px; overflow: hidden; border: 1px solid #3f4147; border-radius: 8px; background: #393a41; }
-.cure-box-image { display: block; width: 100%; max-height: 260px; object-fit: cover; }
-.cure-box-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 12px 14px; }
-.cure-box-main { display: grid; gap: 4px; min-width: 0; }
-.cure-box-thumb { width: 72px; height: 72px; border-radius: 8px; object-fit: cover; }
-.cure-line { color: #dbdee1; overflow-wrap: anywhere; }
-.cure-bold { color: #f2f3f5; font-weight: 700; }
-.cure-big { color: #f2f3f5; font-size: 20px; font-weight: 700; line-height: 1.25; }
-.cure-facts { display: grid; gap: 2px; }
-.cure-facts-row { display: flex; flex-wrap: wrap; gap: 2px 28px; }
-.cure-facts b { color: #f2f3f5; }
-.cure-small { color: #949ba4; font-size: 13px; }
-.cure-rule { margin: 6px 0; border: 0; border-top: 1px solid #4e5058; }
-.cure-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-.cure-button { display: inline-flex; align-items: center; height: 32px; padding: 0 16px; border-radius: 8px; color: #fff; background: #4e5058; font-size: 14px; font-weight: 500; }
-.cure-link { gap: 8px; background: #4e5058; }
+
+/* Containers, and the old embeds. */
+.cure-box { position: relative; display: grid; gap: 8px; box-sizing: border-box; width: fit-content; min-width: min(100%, 260px); max-width: min(100%, 600px); padding: 16px; overflow: hidden; border: 1px solid rgb(151 151 159 / 0.12); border-radius: 8px; background: var(--dc-fill); }
+.cure-box-accent::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--cure-box-accent); }
+.cure-embed { max-width: min(100%, 432px); padding: 12px 16px 16px 12px; border-left: 4px solid rgb(151 151 159 / 0.2); border-radius: 4px; }
+.cure-embed .cure-line { font-size: 14px; line-height: 18px; }
+.cure-section { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 12px; }
+.cure-section-main { min-width: 0; }
+.cure-thumb { width: 85px; height: 85px; border-radius: 8px; object-fit: cover; }
+.cure-embed .cure-thumb { width: 80px; height: 80px; border-radius: 4px; }
+.cure-picture { display: block; box-sizing: border-box; width: 100%; max-width: 550px; height: auto; border-radius: 8px; }
+.cure-rule { width: 100%; height: 1px; background: var(--dc-line); }
+.cure-rule-big { margin: 8px 0; }
+.cure-rule-blank { background: none; }
+
+/* Discord's Markdown. */
+.cure-text { display: grid; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.cure-h { color: var(--dc-strong); font-weight: 600; line-height: 1.375; margin: 16px 0 8px; }
+.cure-h:first-child { margin-top: 4px; }
+.cure-h:last-child { margin-bottom: 0; }
+.cure-h1 { font-size: 24px; }
+.cure-h2 { font-size: 20px; }
+.cure-h3 { font-size: 16px; }
+.cure-small { color: var(--dc-subtle); font-size: 14px; line-height: 19.25px; }
+.cure-item { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px; margin-bottom: 4px; padding-left: 4px; }
+.cure-quote { position: relative; margin: 1px 0; padding: 0 8px 0 16px; }
+.cure-quote::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; border-radius: 4px; background: rgb(151 151 159 / 0.45); }
+.cure-mention { padding: 0 2px; border-radius: 3px; color: #cdd7ff; background: rgb(88 101 242 / 0.3); font-weight: 500; white-space: nowrap; }
+.cure-hash { display: inline-block; width: 1em; height: 1em; margin-right: 2px !important; vertical-align: -0.14em; }
+.cure-stamp { padding: 0 2px; border-radius: 3px; background: rgb(151 151 159 / 0.16); }
+.cure-text-link { color: var(--dc-link); }
+.cure-emoji { display: inline-block !important; width: 1.375em; height: 1.375em; vertical-align: bottom; object-fit: contain; }
+.cure-discord code { padding: 0 0.2em; border: 1px solid var(--dc-line); border-radius: 4px; color: inherit; background: rgb(88 101 242 / 0.12); font-family: "gg mono", "Source Code Pro", Consolas, "Andale Mono", monospace; font-size: 85%; font-weight: 400; }
+.cure-discord code.cure-bar { display: inline-block; height: 16px; overflow: hidden; line-height: 14px; vertical-align: -2px; }
+.cure-discord code::before, .cure-discord code::after { content: none; }
+.cure-discord pre { box-sizing: border-box; width: 100%; margin: 6px 0 0; padding: 8px; overflow-x: auto; border: 1px solid var(--dc-line); border-radius: 4px; color: inherit; background: rgb(88 101 242 / 0.08); font-family: "gg mono", "Source Code Pro", Consolas, "Andale Mono", monospace; font-size: 14px; line-height: 18px; white-space: pre-wrap; }
+
+/* Buttons, menus and reactions. */
+.cure-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.cure-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-width: 60px; height: 32px; padding: 0 15px; border: 1px solid rgb(151 151 159 / 0.08); border-radius: 8px; color: #fff; background: rgb(151 151 159 / 0.2); font-size: 14px; font-weight: 500; line-height: 18px; white-space: nowrap; }
+.cure-button-blue { background: #5865f2; }
+.cure-button-green { background: #00863a; }
+.cure-button-red { background: #d22d39; }
+.cure-button-off { opacity: 0.5; }
+.cure-button-emoji { width: 18px; height: 18px; object-fit: contain; }
 .cure-link-icon { flex: none; }
-.cure-reactions { display: flex; gap: 4px; margin-top: 6px; }
-.cure-reaction { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 7px; border-radius: 8px; color: #dbdee1; background: rgba(88, 101, 242, 0.15); box-shadow: inset 0 0 0 1px rgba(88, 101, 242, 0.55); font-size: 13px; font-weight: 600; }
-.cure-mention { padding: 0 2px; border-radius: 3px; color: #c9cdfb; background: rgba(88, 101, 242, 0.3); font-weight: 500; }
-.cure-only { margin-top: 6px; color: #949ba4; font-size: 12px; }
-.cure-discord :not(pre) > code { padding: 1px 4px; border: 0; border-radius: 4px; color: #dbdee1; background: #2b2d31; font-size: 0.85em; }
+.cure-select { display: flex; align-items: center; justify-content: space-between; box-sizing: border-box; width: 100%; max-width: 400px; height: 44px; padding: 0 12px; border: 1px solid var(--dc-line); border-radius: 8px; color: var(--dc-muted); background: rgb(0 0 0 / 0.2); }
+.cure-reactions { display: flex; gap: 4px; margin-top: -4px; }
+.cure-reaction { display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; height: 26px; padding: 0 7px; border: 1px solid #5865f2; border-radius: 8px; color: #dee4ff; background: rgb(88 101 242 / 0.28); font-size: 14px; font-weight: 600; }
+.cure-reaction-emoji { width: 16px; height: 16px; }
+.cure-only { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--dc-muted); font-size: 12px; line-height: 16px; }
+.cure-only-link { color: var(--dc-link); }
 @media (max-width: 640px) {
-  .cure-discord-body { padding: 12px; }
-  .cure-msg { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
-  .cure-avatar { width: 32px; height: 32px; }
-  .cure-facts-row { gap: 2px 18px; }
-  .cure-msg-used { row-gap: 4px; }
-  .cure-used { margin-left: 16px; padding-left: 26px; }
-  .cure-spine { width: 22px; }
+  .cure-discord-body { padding: 12px 12px 16px; }
+  .cure-msg { column-gap: 12px; }
+  .cure-msg-only { margin-inline: -12px; padding-inline: 12px; }
+  .cure-used { padding-left: 52px; }
+  .cure-spine { width: 29px; }
+  .cure-box { padding: 12px; }
+  .cure-thumb { width: 64px; height: 64px; }
+  .cure-button { padding: 0 12px; }
 }
-.cure-quote { padding-left: 10px; border-left: 4px solid #4e5058; color: #dbdee1; }

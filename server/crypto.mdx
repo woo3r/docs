@@ -1,0 +1,52 @@
+---
+title: "Crypto prices"
+description: "Price moves, targets and a live price board for the coins you follow."
+icon: "coins"
+---
+
+import { Discord, Cure, Box, Text, Buttons } from "/snippets/discord.jsx";
+
+Follow coins in a channel, or look up a price any time. Prices come from CoinGecko, checked every two minutes.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Text>{`## Bitcoin is up 5.4% in the last hour
+        Now **$97,412.00**
+        24 hours: up 7.1%
+        -# BTC
+        -# Prices from CoinGecko`}</Text>
+    </Box>
+    <Buttons items={["Bitcoin on CoinGecko ↗"]} />
+  </Cure>
+</Discord>
+
+## Follow coins
+
+**Dashboard → Feeds → Crypto**. Each watch is a set of up to 10 coins and one channel, and a server can have 10 watches.
+
+<Frame caption="A new watch with Bitcoin and Ethereum. The preview uses today's prices.">
+  <img src="/images/screenshots/crypto.png" alt="The Crypto page with a watch open" />
+</Frame>
+
+Turn on any of these:
+
+| Post | When |
+| --- | --- |
+| **Big moves** | A coin moves by your percentage, 1 to 50, within an hour or a day |
+| **Targets** | A price goes above or below a number you set. Up to 10 a watch |
+| **Daily summary** | Every day, at the time you pick |
+| **Live prices** | One message that updates every 5 to 60 minutes. It never pings |
+
+A big move is announced once for each coin in that window, so a wild day doesn't fill the channel. A target posts once, then waits for you to set it again.
+
+## Look up a price
+
+| Run | Shows |
+| --- | --- |
+| `/crypto price coins:btc eth currency:GBP` | Up to six coins, in your currency |
+| `/crypto chart coins:ethereum range:30D` | A chart. Add up to three more coins to compare them |
+
+Buttons and a menu under the picture change the range.
+
+<Note>Prices can be a few minutes behind. This isn't financial advice.</Note>

@@ -1,6 +1,6 @@
 ---
 title: "More commands"
-description: "Confessions, server calls, Wrapped, the calendar, reminders and voting for cure."
+description: "Confessions, server calls, Wrapped, the calendar, reminders, Revolut, server search, the status gallery and voting for cure."
 icon: "ellipsis"
 ---
 
@@ -8,13 +8,262 @@ icon: "ellipsis"
 
 <Tip>Type the command in Discord and pick from the list. Discord asks for each option in turn, so you don't need to remember the order. Options marked optional can be left out.</Tip>
 
+## /gifs
+
+Your own GIFs, ready to send in any server or DM.
+
+### /gifs send
+
+Send one of your GIFs.
+
+- `name`: Which GIF.
+
+### /gifs add
+
+Keep a GIF, or a short video as a GIF.
+
+- `name`: What you'll type to send it.
+- `file` (optional): A GIF or a video of up to 20 seconds. Attach a file.
+- `link` (optional): A link to one, like Tenor.
+
+### /gifs list
+
+See the GIFs you keep.
+
+No options.
+
+### /gifs remove
+
+Delete one of your GIFs.
+
+- `name`: Which GIF.
+
+## /tomp3
+
+Turn a video, voice message or link into an MP3.
+
+- `file` (optional): A video or sound. Attach a file.
+- `link` (optional): A link to a video or sound.
+
+## /transcribe
+
+Write down what's said in a voice message, video or sound.
+
+- `file` (optional): A video or sound. Attach a file.
+- `link` (optional): A link to a video or sound.
+- `language` (optional): Translate it into this language.
+- `private` (optional): Show it only to you. True or false.
+
+## /removebg
+
+Cut out the subject of a picture, on a see-through background.
+
+- `file` (optional): A picture. Attach a file.
+- `link` (optional): A link to a picture.
+
+## /revolut
+
+Revolut cards, QR codes, reference currency conversion and bill splitting.
+
+### /revolut link
+
+Show someone's public Revolut card and payment link.
+
+- `revtag`: Revtag or generic Revolut.me/Revtag link.
+
+### /revolut qr
+
+Show the QR code for someone's Revolut.me link.
+
+- `revtag`: Revtag or generic Revolut.me/Revtag link.
+
+### /revolut convert
+
+Estimate a conversion using dated reference rates.
+
+- `amount`: Amount, using a dot for decimals.
+- `from`: Source currency, e.g. USD.
+- `to`: Target currency, e.g. EUR.
+
+### /revolut split
+
+Split a bill evenly with exact minor-unit rounding.
+
+- `amount`: Total bill amount.
+- `people`: Number of people. A whole number.
+- `currency`: Bill currency, e.g. EUR.
+
+## /crypto
+
+Live crypto prices and charts.
+
+### /crypto price
+
+Prices for up to six coins, with their 1h and 24h change.
+
+- `coins`: Names or tickers, like bitcoin eth sol.
+- `currency` (optional): The currency prices are shown in. US dollars if empty. One of `usd`, `eur`, `gbp`, `jpy`, `aud`, `cad`, `chf`, `cny`, `inr`, `brl`, `krw`, `mxn`, `sgd`, `hkd`, `nzd`, `sek`, `nok`, `pln`, `try`, `zar`, `idr`, `php`, `thb`, `aed`.
+
+### /crypto chart
+
+A price chart for one coin, or up to four compared.
+
+- `coins`: Names or tickers, like ethereum or btc eth.
+- `range` (optional): How far back. 24 hours if empty. One of `1h`, `24h`, `7d`, `30d`, `90d`, `1y`.
+- `currency` (optional): The currency prices are shown in. US dollars if empty. One of `usd`, `eur`, `gbp`, `jpy`, `aud`, `cad`, `chf`, `cny`, `inr`, `brl`, `krw`, `mxn`, `sgd`, `hkd`, `nzd`, `sek`, `nok`, `pln`, `try`, `zar`, `idr`, `php`, `thb`, `aed`.
+
+## /search
+
+Find servers by their server tag.
+
+### /search tag
+
+Find listed servers by their server tag.
+
+- `tag`: The server tag, like ART or VAL.
+
+### /search listing
+
+List this server in /search tag, or edit its listing.
+
+No options.
+
+### /search unlist
+
+Take this server out of /search tag.
+
+No options.
+
+## /status
+
+Browse ready-made activities for your Discord status, and apply one.
+
+No options.
+
+## /roblox
+
+Roblox profiles, inventories, outfits, items and creator tools.
+
+### /roblox profile
+
+View a Roblox profile.
+
+- `user`: Username, user ID or profile link.
+
+### /roblox avatar
+
+View a Roblox avatar.
+
+- `user`: Username, user ID or profile link.
+
+### /roblox check
+
+Check whether a public inventory contains an asset.
+
+- `user`: Username, user ID or profile link.
+- `item`: Asset ID or catalog link.
+
+### /roblox inventory
+
+Browse a public inventory.
+
+- `user`: Username, user ID or profile link.
+- `kind` (optional): Inventory category, defaults to limited collectibles. One of `collectibles`, `all`, `shirts`, `pants`, `tshirts`, `hats`.
+
+### /roblox item
+
+Search limited items or look up an asset.
+
+- `query`: Item name, asset ID or catalog link.
+
+### /roblox template
+
+Download an available public classic clothing template.
+
+- `item`: Classic T-shirt, shirt or pants ID or link.
+
+### /roblox game
+
+View an experience's public statistics.
+
+- `game`: Place ID or experience link.
+
+### /roblox group
+
+View a Roblox community.
+
+- `group`: Community ID or link.
+
+### /roblox bundle
+
+View an avatar bundle and its included items.
+
+- `bundle`: Bundle ID or link.
+
+### /roblox search
+
+Search public Roblox players.
+
+- `query`: Username or display name.
+
+### /roblox devex
+
+Estimate eligible Earned Robux in USD.
+
+- `amount`: Earned Robux, for example 30k.
+- `rate` (optional): Earnings rate. One of `standard`, `legacy`, `enhanced`.
+
+### /roblox tax
+
+Calculate Robux after fees and reverse pricing.
+
+- `amount`: Robux, for example 1.5k.
+- `tax` (optional): Fee percentage, defaults to 30. A whole number.
+
+### /roblox outfits
+
+Browse a Roblox user's outfits.
+
+- `user`: Username, user ID or profile link.
+
+### /roblox games
+
+Browse a Roblox user's experiences.
+
+- `user`: Username, user ID or profile link.
+
+### /roblox groups
+
+Browse a Roblox user's communities.
+
+- `user`: Username, user ID or profile link.
+
+### /roblox badges
+
+Browse a Roblox user's badges.
+
+- `user`: Username, user ID or profile link.
+
+### /roblox usernames
+
+Browse a Roblox user's previous usernames.
+
+- `user`: Username, user ID or profile link.
+
+### /roblox wearing
+
+Browse a Roblox user's wearing.
+
+- `user`: Username, user ID or profile link.
+
 ## /confess
 
 Post an anonymous confession.
 
 - `text` (optional): What you want to confess. Leave empty to write it in a form.
-- `image` (optional): An image to include. Attach a file.
+- `file` (optional): A picture, video or sound. cure removes the details in it that could say who sent it. Attach a file.
 - `content_warning` (optional): Hide it behind a spoiler with this warning.
+- `topic` (optional): What it's about, in servers with topics.
 
 ## /call
 

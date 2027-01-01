@@ -1,28 +1,77 @@
 ---
-title: "Memes"
-description: "Make memes from 15 built-in templates with your own captions."
+title: "Memes, wheels and uwu"
+description: "Make memes with your own captions, spin a wheel, and uwu-ify people."
 icon: "image"
 ---
 
-import { Discord, You, Cure, Box, Small } from "/snippets/discord.jsx";
+import { Discord, You, Cure, Text, Picture, Mention } from "/snippets/discord.jsx";
 
-## Making memes
+## Memes
 
-Use `,meme` to browse the 15 templates, ten per page, or name a template and give its captions:
+Run `/fun meme`, pick a template and give its captions, separated with `|` or in double quotes:
 
 <Discord>
-  <You>,drake fixing the bug | calling it a feature</You>
-  <Cure>
-    <Box>
-      <Small>[the Drake meme with your two captions]</Small>
-    </Box>
+  <Cure who="kenn" used="/fun meme">
+    <Picture src="/images/cards/meme-drake.webp" alt="The Drake meme: no to reading the rules, yes to asking in general" width={380} />
   </Cure>
 </Discord>
 
-The templates are `,pooh` (or `,poo`), `,drake`, `,twobuttons`, `,gru`, `,distracted`, `,brain`, `,changemymind`, `,disastergirl`, `,doge`, `,stonks`, `,successkid`, `,thisisfine`, `,alwayshasbeen`, `,rollsafe` and `,both`.
+<Discord>
+  <Cure who="em" used="/fun meme">
+    <Picture src="/images/cards/meme-twobuttons.webp" alt="The two buttons meme: sleep, or one more episode" width={280} />
+  </Cure>
+</Discord>
 
-Separate captions with `|` or put each caption in double quotes, such as `,pooh "coding" "software engineering"`. You can mix both styles. Pipes inside a quoted caption stay literal. Use `_` or `""` to leave a panel blank; write `\|` for a literal pipe in unquoted text and `\"` for a quote inside a quoted caption. Each caption can contain up to 220 characters. Gru repeats its third caption in panel four when you supply only three. A command without captions shows its blank template and an example, including the correct caption order.
+On its own, `/fun meme` browses all 15 templates. Pick one and leave out the captions to see it blank, with an example.
 
-The slash version is `/fun meme`, with **template** and **text** options. `,meme pooh coding | software engineering` works too. These commands follow the server's command access, channel restrictions and disabled-command settings.
+<Accordion title="Every template">
+Tuxedo Pooh, Drake, Two buttons, Gru's plan, Distracted boyfriend, Galaxy brain, Change my mind, Disaster girl, Doge, Stonks, Success kid, This is fine, Always has been, Roll safe and Why not both?
+</Accordion>
 
-Templates ship with cure and PNGs are rendered locally. Caption text is not sent to an external meme service. Source credits are recorded in `assets/memes/sources.json`.
+| To | Do |
+| --- | --- |
+| Leave a panel blank | Write `_` or `""` |
+| Use a quote or pipe in a caption | Write `\"` or `\|` |
+| Fill Gru's four panels | Give three captions, and the third is used twice |
+
+Captions can have up to 220 characters. cure draws memes itself, so your captions aren't sent anywhere else.
+
+## Spin a wheel
+
+<Discord>
+  <You><Mention>@cure</Mention> wheel Karaoke, Bad film club, Jackbox, Minecraft</You>
+  <Cure reply="@cure wheel Karaoke, Bad film club, Jackbox, Minecraft">
+    <Picture src="/images/cards/wheel.webp" alt="A colourful wheel stopped on an option" width={260} />
+    <Text>{`Landed on **Karaoke**`}</Text>
+  </Cure>
+</Discord>
+
+Make wheels on [the Wheel page](https://curebot.site/dashboard/wheel) and save up to 12, then spin one in Discord by its name. The page has the command to copy.
+
+- **Add options** one at a time, or paste a list with commas or new lines. Add one twice to double its chance.
+- **Take out each winner** removes whoever wins, for drawing an order or picking several people. Put anyone back from the list under the wheel.
+
+<Frame caption="Press Spin in the middle of the wheel.">
+  <img src="/images/screenshots/wheel.png" alt="The Wheel page with a wheel, its options and the saved wheels" />
+</Frame>
+
+## UwU
+
+`/fun uwu` rewrites your text, and `/fun uwulock user:@member` does it to everything someone says until you run it again. The lock needs **Manage Messages**.
+
+In **Dashboard → Activities → UwU**, choose how it sounds:
+
+| Setting | Choices |
+| --- | --- |
+| **Personality** | Classic, Neko, Cozy or Gremlin |
+| **How strong** | 0 leaves text alone, 100 changes everything |
+| **Replacements** | Your own word swaps, up to 100 |
+| **Protected terms** | Names and words left exactly as they are |
+
+## Quick ones
+
+| Run | Get |
+| --- | --- |
+| `/games catsay text:I live here now gif:True` | Your words on a cat |
+| `@cure yesno should I order pizza?` | A yes or no GIF |
+| `@cure animequote Naruto` | A quote from an anime |

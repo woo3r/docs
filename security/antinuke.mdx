@@ -10,7 +10,11 @@ A "nuke" is someone with staff permissions deleting channels, banning members or
 
 Each kind of action is a **module** with a **threshold**: a number of actions within a time. For example, *3 bans in 30 seconds*. Cross it, and cure applies the module's **punishment** to whoever did it, then tries to put things back (recreating deleted channels and roles, removing new ones).
 
-{/* screenshot: antinuke-modules — Dashboard → Security → Antinuke with a few modules switched on */}
+<Frame caption="Each protection has a limit, a time and a response.">
+  <img src="/images/screenshots/antinuke-modules.png" alt="The Antinuke page with Mass bans and Mass kicks on" />
+</Frame>
+
+Once someone is caught, cure undoes everything they did, not only what crossed the limit. That covers what they did under other modules just before, and whatever Discord still let through while they were being stopped. Rebuilt channels go back into their category, and rebuilt roles get their channel permissions back.
 
 ## Modules
 
@@ -36,10 +40,22 @@ Each kind of action is a **module** with a **threshold**: a number of actions wi
 
 **Dashboard → Security → Antinuke**. Start with Ban, Kick, Channel and Role at their suggested thresholds, with *strip staff*. Then add Webhook and Bot add.
 
+## Incidents
+
+The **Incidents** tab shows each time antinuke stopped someone, moment by moment, for 90 days. If **Undo the damage** was off, or something couldn't be put back at the time, you can undo it from here later. Deleted channels and roles come back with their settings, but not their messages.
+
+If antinuke stopped the wrong person, **Take back** unbans them, releases them or returns their roles. Someone else has to press it: nobody can undo their own punishment.
+
+## Test drill
+
+Pick what a made-up staff account does, and see how fast cure would stop it. The drill also names any staff cure couldn't stop because their role is above its own. Nothing in the server changes.
+
+Only the owner and antinuke admins can undo things or run a drill.
+
 ## Trusted people
 
 Only the **server owner** can add antinuke admins: people antinuke never acts on. Keep that list short. Every staff member on it is a staff member a hacker could use.
 
 <Warning>Antinuke can only act on people below cure's role. Put cure's role near the top, above every staff role.</Warning>
 
-From chat (owner or antinuke admins): `,antinuke config` shows everything, `,antinuke ban on` switches a module on. There's no slash version yet.
+From chat (owner or antinuke admins): `@cure antinuke config` shows everything, `@cure antinuke ban on` switches a module on. There's no slash version yet.

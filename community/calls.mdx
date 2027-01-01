@@ -4,38 +4,44 @@ description: "Chat live with a random other server from a channel of your own."
 icon: "phone"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text, Buttons } from "/snippets/discord.jsx";
 
 Calls connect one channel in your server to a channel in another server, picked at random. Everything said on one side shows up on the other, with the person's name and picture, until someone hangs up. It's a fun way to meet other communities without leaving your own.
 
 <Discord>
-  <You>,call</You>
-  <Cure>
+  <Cure used="/call start">
     <Box>
-      <Line bold>Connected to my Ailment</Line>
-      <Small>Say hi. Everything here goes to the other server until someone hangs up.</Small>
+      <Text>{`### <:voicecall:> Connected to another server
+        Say hi. Everything sent in this channel now goes to them, and their messages show up here.
+        -# Be kind. Calls can be reported to cure's team.`}</Text>
+      <Buttons items={[["<:vc_disconnect:> Hang up", "red"], "<:next:> Next server", "<:warn:> Report"]} />
     </Box>
-    <Buttons items={["Hang up", "Next server", "Report"]} />
   </Cure>
-  <You name="Caller 1">hiii where are you all from</You>
+  <Cure name="Caller 1">
+    <Text>hiii where are you all from</Text>
+  </Cure>
 </Discord>
 
 ## Set it up
 
-**Dashboard → Engagement → Calls**:
+**Dashboard → Activities → Calls**:
 
 1. Turn **Calls** on.
 2. Pick a **call channel**. A channel of its own works best, since everything said there goes to the other server.
 3. If your server is for adults, turn on **This is an 18+ server**. 18+ servers only ever meet other 18+ servers.
 
+<Frame caption="The Calls page, ready to take calls.">
+  <img src="/images/screenshots/calls-dashboard.png" alt="The Calls page" />
+</Frame>
+
 ## Making a call
 
-In the call channel, run `/call start` (or `,call`). cure looks for a server with calls on that isn't busy. Servers already waiting for a call get through first. You never get the same server twice in a row.
+In the call channel, run `/call start`. cure looks for a server with calls on that isn't busy. Servers already waiting for a call get through first. You never get the same server twice in a row.
 
 | Command | What it does |
 | --- | --- |
 | `/call start` | Call a random server |
-| `/call end` | Hang up (or `,hangup`) |
+| `/call end` | Hang up |
 | `/call next` | Hang up and call someone else |
 | `/call report` | Report the call to cure's team |
 | `/call block` | Never be matched with this server again (staff) |
@@ -44,6 +50,15 @@ In the call channel, run `/call start` (or `,call`). cure looks for a server wit
 The card at the start of a call has **Hang up**, **Next server** and **Report** buttons too.
 
 If no server is free, cure keeps looking for two minutes, and anyone who calls in that time is put straight through.
+
+## Who you meet
+
+The **Matching** tab decides who cure tries first.
+
+- **Interests**: up to 5, like gaming, music or art.
+- **Languages**: up to 3. Turn on **Only servers that share a language** to wait for one instead of meeting anyone.
+
+Servers that share something with you come first, then everyone else, so calls still connect when nobody matches.
 
 ## Settings
 
@@ -66,7 +81,8 @@ When a message breaks a rule on either side, it isn't sent and gets a 🚫. A �
 ## Staying safe
 
 - **Anyone** can hang up or move on to another server at any time.
-- **Staff** with Manage Server can run `/call block` to never be matched with that server again. Unblock them all from the dashboard.
-- **Reports** go to cure's team with the last messages of the call. They can end the call and ban people or whole servers from calls everywhere.
+- **Staff** with Manage Server can run `/call block` to never be matched with that server again. You can also block one afterwards, under **Past calls**, and unblock servers one by one in the **Safety** tab.
+- **Reports** go to cure's team with the last messages of the call. They can end the call and ban people or whole servers from calls everywhere. See whether yours were answered under **Past calls**.
+- **Past calls** are kept for 90 days as counts only: when, how long, and how many messages and people. Never what was said.
 
 <Note>cure needs **Manage Webhooks** in the call channel to show people's names and pictures. Without it, messages still arrive, posted by cure with the name in front.</Note>

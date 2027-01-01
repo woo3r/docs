@@ -4,7 +4,7 @@ description: "Add cure to your server, give it the right place, and switch on th
 icon: "rocket"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text, Buttons } from "/snippets/discord.jsx";
 
 This page takes a new server from nothing to protected and welcoming. You need **Manage Server** in the server you're setting up.
 
@@ -17,8 +17,6 @@ This page takes a new server from nothing to protected and welcoming. You need *
   <Step title="Move cure's role up">
     Open **Server Settings → Roles** and drag the **cure** role above every role it should manage: member roles, level rewards, the roles it gives on verification. Discord never lets a bot manage a role above its own.
 
-    {/* screenshot: role-order — Server Settings → Roles in Discord, with the cure role dragged high in the list */}
-
     <Tip>Run `/server audit` afterwards. It checks cure's position and permissions and tells you what to fix.</Tip>
   </Step>
   <Step title="Open the dashboard">
@@ -30,19 +28,21 @@ This page takes a new server from nothing to protected and welcoming. You need *
     In **Security**, switch on [anti-spam](/security/anti-spam) with the *Normal* preset, and [antinuke](/security/antinuke) for bans, kicks and role changes. If your server gets bot raids, add [verification](/security/verification).
   </Step>
   <Step title="Say hello to new members">
-    In **Members → Welcome & goodbye**, pick a channel and write a welcome. Add an image card if you like. Use `/automation welcome test` to see it.
+    In **Members → Greetings**, pick a channel and write a welcome. Add an image card if you like. Use `/automation welcome test` to see it.
   </Step>
   <Step title="Try a command">
-    Type `,help` (or `/general help`) in any channel. It links the full command list, and `,help ban` explains one command:
+    Run `/general help` in any channel. It links the full command list, and `/general help command:ban` explains one command:
 
     <Discord>
-      <You>,help</You>
-      <Cure>
+      <Cure used="/general help">
         <Box>
-          <Line>cure has <b>779</b> commands available.</Line>
-          <Small>Use <code>,help command</code> for one command.</Small>
+          <Text>{`### Help
+            \`\`\`
+            /general help command
+            \`\`\`
+            -# 1,084 commands. Search them all on the website.`}</Text>
         </Box>
-        <Buttons items={["Commands ↗", "Docs ↗", "Support ↗"]} />
+        <Buttons items={["Commands ↗", "Support ↗"]} />
       </Cure>
     </Discord>
   </Step>

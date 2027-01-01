@@ -14,7 +14,9 @@ It's the gentlest firm action: right for "let's talk about this" moments, and a 
   <Step title="Set it up once">
     Run `/mod jailsetup`, or use **Moderation → Jail & honeypots** in the dashboard. cure creates (or repairs) a jail role, a jail category and channel, and hides everything else from that role.
 
-    {/* screenshot: jailsetup — the reply after running /mod jailsetup in a test server */}
+    <Frame caption="Jailed members, who jailed them and why. Release gives their roles back.">
+      <img src="/images/screenshots/jail.png" alt="The Jailed members tab with one member in jail" />
+    </Frame>
   </Step>
   <Step title="Jail someone">
     `/mod jail user:@them`. Run it again to release them.
@@ -25,7 +27,7 @@ You can edit the message jailed members see in the dashboard. cure's role needs 
 
 ## Honeypots
 
-Honeypots are bait channels that catch spam and compromised accounts. Set them up in **Moderation → Jail & honeypots → Honeypots**. Up to 25 traps can run in a server. Administrator is required to change them.
+Honeypots are bait channels that catch spam and compromised accounts. Set them up in **Moderation → Jail & honeypots → Honeypots**. A server can have up to 25. You need **Administrator** to change them.
 
 From Discord:
 
@@ -36,7 +38,7 @@ From Discord:
 | `/security honeypot preview` | See the warning card without posting it |
 | `/security honeypot warning` | Post or update the warning card in the trap |
 
-The warning is a card with a big heading, what happens to anyone who posts, a honey pot picture and a counter button showing how many have been caught. Pressing the counter tells only that person. Previewing does not post in the trap; publishing updates cure's existing warning when possible.
+The warning is a card with a big heading, what happens to anyone who posts, a honey pot picture and a counter button showing how many have been caught. Pressing the counter tells only that person. A preview doesn't post in the trap, and publishing updates the warning that's already there when it can.
 
 #### Change the warning
 
@@ -57,27 +59,27 @@ Saving updates a card that's already posted. A paused or test-mode trap still sa
 | Action | What happens |
 | --- | --- |
 | Ban | Bans the member. |
-| Temporary ban (`softban`) | Bans for the configured duration, then releases them. Existing traps keep their one-hour duration. |
-| Soft kick (`softkick`) | Bans and immediately releases the member to clear recent messages. They can rejoin. |
+| Temporary ban (`softban`) | Bans for the time you set, then unbans them. Older traps keep their one hour. |
+| Soft kick (`softkick`) | Bans and unbans straight away, which clears their recent messages. They can rejoin. |
 | Kick | Removes the member without clearing their message history. |
-| Timeout | Prevents participation for the configured duration, up to 28 days. |
-| Jail | Uses the server's configured jail. Set up jail first. |
+| Timeout | Stops them talking for the time you set, up to 28 days. |
+| Jail | Puts them in your jail. Set up jail first. |
 
-Ban and soft-kick cleanup can cover up to seven days. Set cleanup to 0 to delete only the triggering message. Existing traps retain their one-day cleanup window.
+A ban or soft kick can clear up to seven days of their messages. Set it to 0 to delete only the message that set off the trap. Older traps keep clearing one day.
 
 ### Controls and evidence
 
-- **Pause** stops monitoring without deleting the configuration.
-- **Test mode** logs catches without deleting messages, sending DMs or applying punishment.
-- **DM notice** explains the trigger to the member. Closed DMs do not block moderation.
-- **Timeout first** optionally applies a one-hour timeout before removal.
-- **Include threads** also monitors threads under the bait channel.
+- **Pause** stops the trap and keeps its settings.
+- **Test mode** logs who it would catch, without deleting, DMing or punishing anyone.
+- **DM notice** tells the member why they were caught. If their DMs are closed, the action still happens.
+- **Timeout first** gives a one-hour timeout before removing them.
+- **Include threads** watches the channel's threads too.
 - **Keep active** says something in the trap once a day, then deletes it. It's on by default; see below.
-- **Safe roles** exempt trusted members. Server managers and members protected by moderation settings are always exempt. Bots, webhooks and system messages are ignored.
-- **Staff log channel** overrides the shared honeypot log destination for this trap.
-- **Evidence** includes message text and attachment links in staff logs. Message content is not stored in cure's event history.
+- **Safe roles** are never caught. Neither are server managers, protected members, bots or webhooks.
+- **Staff log channel** sends this trap's logs to a channel of its own.
+- **Evidence** puts the message and its attachment links in the staff log. cure doesn't keep the message in its own history.
 
-Catches use cure's automod cards, with undo and false-alarm controls. If a soft kick cannot release the member, the log records the remaining ban and offers **Unban**. A burst from one member produces one punishment and one moderation case.
+Each catch is logged with buttons to undo it or mark a false alarm. If a soft kick can't unban someone, the log says so and offers **Unban**. Several messages at once from one member count as one catch, with one case.
 
 ### Keep active
 
@@ -89,7 +91,7 @@ cure needs **View Channel** and **Send Messages** in the trap to post the note. 
 
 To turn it off, set **Keep active** off in the dashboard, or run `/security honeypot configure` with `keep_active` set to false.
 
-The prefix version is `,honeypot`, followed by what to do and the trap's channel: `configure` (test mode, cleanup history, DM notice, keep active), `warning`, `pause` and `resume`.
+To stop a trap for a while, type `@cure honeypot pause` and its channel. `resume` starts it again. These two have no slash version yet.
 
 Removing a trap stops monitoring and marks its published warning as paused. The channel itself stays.
 

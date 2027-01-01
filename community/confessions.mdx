@@ -1,0 +1,103 @@
+---
+title: "Confessions"
+description: "Anonymous posts and replies, with an optional staff review."
+icon: "user-secret"
+---
+
+import { Discord, Cure, Box, Text, Buttons } from "/snippets/discord.jsx";
+
+Members can post without showing their name in the channel. Run `/confess` or press **Submit** under a confession. The server's settings determine whether administrators can see authors.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Text>{`### Confession #42
+        I still sleep with a night light`}</Text>
+      <Text>{`-# <t:4 minutes ago>`}</Text>
+      <Buttons items={["Reply anonymously", "Report", ["💬 Submit a confession", "blue"]]} />
+    </Box>
+  </Cure>
+</Discord>
+
+## Set it up
+
+**Dashboard → Engagement → Confessions**.
+
+<Steps>
+  <Step title="Pick a channel">
+    Choose where confessions are posted, then turn on **Confessions**.
+  </Step>
+  <Step title="Choose review or not">
+    **Post right away** sends them straight up. **Staff review** sends each one to a private channel with **Approve** and **Reject** buttons first.
+  </Step>
+  <Step title="Decide who can see authors">
+    Administrators, or nobody at all. With nobody, blocking someone still works: staff just never see who it was.
+  </Step>
+  <Step title="Post the button">
+    **Post the button** puts a message with **Submit** in the channel, so people can start.
+  </Step>
+</Steps>
+
+<Frame caption="The Setup tab. One confession is waiting for review.">
+  <img src="/images/screenshots/confessions.png" alt="The Confessions page on the Setup tab" />
+</Frame>
+
+## What members can do
+
+- Attach a picture, video or audio clip with the `file` option on `/confess`. To add several files, use the submission form if the server allows it.
+- Add a **content warning** to hide the text and files behind a spoiler.
+- **Reply anonymously**. Replies go in a thread, and each has its own **Reply** button.
+- Pick a **topic**, if the server has any.
+- **Report** a confession or a reply. Staff see the reason, never who reported it.
+- Get a **DM when someone answers**, and turn that off under **Me → Privacy → Confession replies**:
+
+| Setting | You get a DM for |
+| --- | --- |
+| **Confessions and replies** (default) | Replies to your confessions, and to your replies |
+| **Only my confessions** | Replies to your own confessions |
+| **Off** | Nothing. cure stops keeping what it needs to DM you |
+
+## File uploads
+
+In **Content → Files**, turn on **Let members add files**. Choose the accepted types, the number of files per confession (up to five) and the size limit per file (up to 25 MB, subject to Discord's upload limits).
+
+To check attachments before they go public, set a review channel and turn on **Staff look at files first**. Text-only posts still follow the usual review setting.
+
+If the text is fine but a file gives away the author's identity, choose **Remove the file** or **Remove the files** on the review card before approving the post.
+
+<Warning>
+  cure renames files and removes identifying metadata. Check the content yourself before sending. A face, a voice or a username in a screenshot can still identify you.
+</Warning>
+
+## Topics
+
+Add up to 25 in the **Topics** tab, each with an emoji and its own channel if you like. Members pick one when they confess, and you can make picking one a must.
+
+## Reports
+
+Every confession and reply has a **Report** button. Reports go to your review channel, or to the log channel if there isn't one, and to the top of the Confessions page. Staff can keep it, delete it, or delete it and block its author, still without seeing who that is.
+
+After 3 different people report the same thing, it's hidden until staff answer. Change that number, or turn reports off, in the **Safety** tab.
+
+## Settings worth knowing
+
+| Tab | What's there |
+| --- | --- |
+| **Look** | Title, colour, footer, button text, and up to five reactions for voting |
+| **Setup** | The channel, staff review, who sees authors, and anonymous replies |
+| **Content** | Text length, file limits and review, content warnings and blocked words |
+| **Safety** | Reports, who can confess, the wait between confessions, and a private log channel |
+
+<AccordionGroup>
+  <Accordion title="How anonymous is it?">
+    Members never see who wrote a confession.
+
+    If administrators can see authors, cure saves who wrote each one. If nobody can, it keeps only a scrambled code, so blocking still works. For reply DMs, it also keeps an encrypted copy that staff can't read.
+  </Accordion>
+  <Accordion title="Someone's posting nasty things">
+    Open the **Confessions** tab, find the post and press **Block author**. They stay anonymous, and can't confess here again until you unblock them.
+  </Accordion>
+  <Accordion title="A confession was refused">
+    It was too short or too long, had a blocked word, or came too soon after their last one. To look at ones with blocked words yourself, set **When one comes up** to **Ask staff** in the **Content** tab.
+  </Accordion>
+</AccordionGroup>

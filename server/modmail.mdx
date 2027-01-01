@@ -25,17 +25,27 @@ Unlike [tickets](/server/tickets), modmail uses **your own bot account**, with y
   </Step>
 </Steps>
 
-{/* screenshot: modmail-dashboard — Dashboard → Support → Modmail after a bot is connected */}
+<Frame caption="A connected modmail bot, with everything set up.">
+  <img src="/images/screenshots/modmail-dashboard.png" alt="The Modmail page with its bot online and a setup checklist" />
+</Frame>
 
 <Warning>A bot token is a password. Never paste it in a channel, a DM or a support ticket. If it's ever exposed, reset it in the Developer Portal and connect the new one.</Warning>
 
+## Answer from the dashboard
+
+The **Inbox** tab holds every conversation, live. Reply, leave a staff note, claim it or close it, without opening Discord.
+
+<Frame caption="A conversation in the inbox, with a staff note only the team sees.">
+  <img src="/images/screenshots/modmail-inbox.png" alt="The Modmail inbox with a conversation open" />
+</Frame>
+
 ## Saved replies
 
-Write answers you give often ("How do I verify?") once, as text or a design, and send them from the thread with one command.
+Write answers you give often ("Can I get my old role back?") once, as text or a design, and send them from the thread with one command.
 
 ## Your own commands
 
-Build staff commands of your own in **Modmail → Commands**, like `?resolve`. Each one is a list of steps that run in order. Steps can:
+Build staff commands of your own in **Modmail → Commands**, like `?statement`. Each one is a list of steps that run in order. Steps can:
 
 - message the member
 - ask them something with buttons or a form
@@ -52,7 +62,13 @@ Steps like **Wait for a reply** and **Ask the member** split into branches, so y
 
 Custom commands follow your modmail bot's command mode, so they work with its prefix, as slash commands, or both. Anything typed after the command is filled in wherever you wrote `{args}`, and `{staff}` is whoever ran it.
 
-<Tip>Start from a template. **Resolve** asks whether that's everything, moves the thread to a Resolved category, and closes it if the member doesn't reply within 12 hours. A reply moves it back.</Tip>
+Three templates to start from, each a conversation that goes somewhere:
+
+| Template | What it does |
+| --- | --- |
+| **Take a statement** | Asks what happened, one question at a time. If it's still going on, it jumps the queue |
+| **Find the fault** | Narrows a problem down with buttons and tries the matching fix. Staff are only pinged when it didn't work |
+| **Promise to check back** | Parks the conversation for a week, then asks if it stayed fixed. If it came back, it's yours again |
 
 ## Automations
 
@@ -64,6 +80,14 @@ Automations use the same steps, but run on their own. They can start when:
 - a conversation closes
 
 A member's reply stops any wait that's still counting down, so an automatic close never lands on someone who just answered. Staff replies don't stop it. Waits survive restarts.
+
+Automations have templates too:
+
+| Template | What it does |
+| --- | --- |
+| **How soon do you need us?** | Members say how urgent it is as they write in, and your inbox is sorted by the answer |
+| **A fresh pair of eyes** | After four hours without an answer, offers to pass them to somebody else |
+| **A word for the next person** | Two days after closing, asks what would have saved them writing in |
 
 The editor shows a live preview of both sides as you build: the member's DMs and the staff channel. Select a step to see the conversation at that point.
 

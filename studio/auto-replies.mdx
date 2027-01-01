@@ -4,7 +4,7 @@ description: "Answer common questions automatically, react to keywords, and make
 icon: "comments"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, You, Cure, Text } from "/snippets/discord.jsx";
 
 ## Autoresponders
 
@@ -12,21 +12,21 @@ When a message matches a phrase, cure replies. Perfect for questions people ask 
 
 | Trigger | Reply |
 | --- | --- |
-| `how do i verify` | Read #verify and press the button. |
+| `when is bad film club` | Friday at 8. This month's picks are pinned in #popcorn. |
 | `ip` | The server IP is play.example.net |
 
-Set them up in **Dashboard → Content → Autoresponders**, or with `/automation autorespond add trigger:how do i verify response:Read #verify…`. Choose how the phrase must match: *contains* (anywhere), *starts with*, *ends with*, or *exact*. The reply can be text or a saved design.
+Set them up in **Dashboard → Automation → Autoresponders**, or with `/automation autorespond add trigger:when is bad film club response:Friday at 8…`. Choose how the phrase must match: *contains* (anywhere), *starts with*, *ends with*, or *exact*. The reply can be text or a saved design.
 
 <Discord>
-  <You>how do i verify??</You>
-  <Cure>
-    <Box>
-      <Line>Read <Mention>#verify</Mention> and press the button.</Line>
-    </Box>
+  <You>wait when is bad film club again</You>
+  <Cure reply="wait when is bad film club again">
+    <Text>{`Friday at 8. This month's picks are pinned in <#popcorn>.`}</Text>
   </Cure>
 </Discord>
 
-{/* screenshot: autoresponder — a member's message and cure's automatic reply in a test channel */}
+<Frame caption="One autoresponder open: how it matches, and what it says.">
+  <img src="/images/screenshots/autoresponders.png" alt="The autoresponder editor" />
+</Frame>
 
 ### Limit who and where
 
@@ -43,7 +43,7 @@ Every autoresponder and autoreaction works for everyone, everywhere, until you l
 
 Leave a list empty to skip it. The "never" lists always win, so a role you leave out stays left out even in an allowed channel. Up to 25 of each.
 
-In Discord, use `limit` with the trigger, then `only`, `ignore` or `clear`, like `,autorespond limit how do i verify only #verify`. Mention channels, roles and members in any mix.
+In Discord, use `limit` with the trigger, then `only`, `ignore` or `clear`, like `@cure autorespond limit when is bad film club only #popcorn`. Mention channels, roles and members in any mix.
 
 ## Autoreactions
 
@@ -52,25 +52,18 @@ When a message contains a word, cure reacts with an emoji: 👋 on "good morning
 - `/automation autoreaction add emoji:👋 trigger:good morning`
 - `/automation autoreaction messages channel:#suggestions emoji_1:👍 emoji_2:👎`
 
-Keyword reactions can be limited the same way as autoresponders, like `,autoreaction limit good morning ignore #serious`. See [limit who and where](#limit-who-and-where).
+<Frame caption="Two phrases cure reacts to.">
+  <img src="/images/screenshots/autoreactions.png" alt="The Autoreactions page" />
+</Frame>
+
+To react to every message in a channel, that channel needs to be image-only or have at least a minute of slowmode, so Discord doesn't slow cure down. Each rule adds up to three reactions.
+
+Keyword reactions can be limited the same way as autoresponders, like `@cure autoreaction limit good morning ignore #serious`. See [limit who and where](#limit-who-and-where).
 
 ## Custom commands
 
-Make commands of your own in **Dashboard → Automation → Custom commands**: a name, and what it replies (text or a design). Members run them with the prefix, like `,rules`.
+Make commands of your own in **Dashboard → Automation → Custom commands**: a name, and what it replies (text or a design). Members run them by typing `@cure rules`, or as `/rules` when you turn that on.
 
 ## Aliases
 
-Give built-in commands extra names. `/customize alias add name:b command:ban` makes `,b` work like `,ban`. `/customize alias list` shows them all.
-
-An alias can also fill in arguments and flags for you, so a long command becomes a short one:
-
-| Alias | Runs | So typing | Runs |
-| --- | --- | --- | --- |
-| `,b` | `ban -delete 7` | `,b @ivan spamming` | `,ban @ivan spamming -delete 7` |
-| `,raid` | `ban {0} raiding -delete 7` | `,raid @ivan` | `,ban @ivan raiding -delete 7` |
-| `,gifsay` | `catsay --gif {}` | `,gifsay hi` | `,catsay --gif hi` |
-
-- `{}` is everything typed after the alias, `{0}` the first word, `{1}` the second. Without a placeholder, what's typed goes after the alias's own words.
-- Flags are added every time. If someone types the same flag themselves, theirs wins, so `,b @ivan -delete 1` deletes one day instead of seven.
-
-The easiest way to build one is **Dashboard → Automation → Custom commands → Aliases**. Pick the command and its usage shows up, its flags are one click away, and **Try typing** shows exactly what cure will run before you save.
+An alias gives a command a second, shorter name, like `@cure b` for `@cure ban`. They have [their own guide](/studio/aliases).

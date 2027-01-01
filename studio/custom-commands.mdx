@@ -4,40 +4,56 @@ description: "Build your own commands, buttons and small features from blocks, S
 icon: "puzzle-piece"
 ---
 
-import { Discord, Cure, You, Box, Line, Small, Buttons, Mention } from "/snippets/discord.jsx";
+import { Discord, You, Cure, Box, Text, Buttons, Mention } from "/snippets/discord.jsx";
 
-A custom command is your own feature, built from blocks you snap together, like Scratch. It can be as small as a reply to `,hello` or as big as a points game with a leaderboard, buttons and a shop.
+A custom command is your own feature, built from blocks you snap together, like Scratch. It can be as small as one reply, or as big as a game the whole server plays for weeks, with buttons, a timer and a memory.
 
 <Discord>
-  <You>,8ball will it rain tomorrow</You>
+  <You><Mention>@cure</Mention> brew nettle moonlight</You>
   <Cure>
-    <Box>
-      <Line>🎱 Signs point to yes.</Line>
-    </Box>
+    <Text>{`nettle and moonlight go in. It fizzes, then settles.
+      **A potion of hiccups.** That's a new one for you.
+      -# Potions you've found: 3 of 8`}</Text>
   </Cure>
 </Discord>
 
-<Note>Build them in **Dashboard → Automation → Custom commands**. You need **Automation** access in [dashboard access](/start/dashboard-access). Members use them with your prefix (`,` unless you changed it), and as `/name` when you turn on slash.</Note>
+<Note>Build them in **Dashboard → Automation → Custom commands**. You need **Automation** access in [dashboard access](/start/dashboard-access). Members type them after `@cure` or your prefix, and use them as `/name` when you turn on slash.</Note>
+
+<Tip>Never made one? Start with [Your first command](/studio/first-command). You build a small game in six steps, with a picture of each.</Tip>
 
 ## The page
 
-**Custom commands** lists your commands with their description, how many blocks they have and how often they're used. Open one, or press **New command**, and the editor fills the whole window. **Back** returns to the list, and asks first if you have unsaved changes. The link in your address bar (`…/custom-commands?command=hello`) opens the same command, so you can send it to another staff member.
+**Custom commands** lists your commands with their description, how many blocks they have and how often they're used. Open one, or press **New command**, and the editor fills the whole window. **Back** returns to the list, and asks first if you have unsaved changes.
+
+The link in your address bar (`…/custom-commands?command=brew`) opens the same command, so you can send it to another staff member.
 
 Name a new command with lowercase letters, numbers, `-` and `_`, up to 32 characters. It can start from a template:
 
-<Frame caption="1 New command, 2 your commands, 3 templates.">
+<Frame>
   <img src="/images/screenshots/custom-commands-list.png" alt="The custom commands list" />
 </Frame>
 
-| Template | Makes |
-| --- | --- |
-| **Say hello** | A friendly reply. The simplest place to start |
-| **Rules card** | Your rules in a container with a coloured edge |
-| **Apply for staff** | A button that opens one of your [forms](/studio/buttons-forms) |
-| **Role button** | A button that gives or takes a role |
-| **Magic 8-ball** | Answers a question at random |
-| **Suggestions** | Members send an idea; it's posted in a channel you pick |
-| **Welcome new members** | Greets everyone who joins |
+1. **New command**\
+   Name it, and the editor opens.
+2. **Your commands**\
+   What each one does, how many blocks it has and how often it's used. Click one to edit it.
+3. **Templates**\
+   Ready-made commands to start from. Change anything once one opens.
+
+The ten templates are all things cure doesn't do by itself. Open one to see how it's made, then change it:
+
+| Template | What it is | Shows you |
+| --- | --- | --- |
+| **Name my band** | A band, a sound and a first album out of nowhere. The simplest place to start | Picking at random |
+| **The server parrot** | Members teach it lines. It blurts one out when somebody says parrot | A saved list, a message start block, a chance |
+| **One plant, whole server** | Everybody waters the same plant. It grows, and wilts when you all forget | Buttons, a timer, a function that answers |
+| **Open mic line-up** | A queue for performers. Join, slip out, and a host calls the next act | One list driven by four buttons |
+| **The lending shelf** | Lend, borrow and return games or books. The shelf knows who has what | A choice argument, two lists, a loop |
+| **The potion bench** | Any two words make a potion, and the same pair always makes the same one | A function with inputs, maths on text |
+| **Crack the vault** | One code for the whole server. Every guess leaves a clue for the next person | A loop over letters, shared memory |
+| **One of you is lying** | Everyone gets a secret word except the spy | Private replies, rounds that start and end |
+| **What's below the server** | A dungeon with saved health, torches and depth for each member | Member variables, random events |
+| **The handover note** | Staff leave a note for whoever's next and see who has read it | Staff checks, timestamps |
 
 Each command has five tabs:
 
@@ -51,9 +67,18 @@ Each command has five tabs:
 
 The **On** switch turns the command on or off without deleting it.
 
-<Frame caption="1 back to the list, 2 the tabs, 3 every block, 4 the canvas.">
+<Frame>
   <img src="/images/screenshots/custom-commands-editor.png" alt="The custom command editor" />
 </Frame>
+
+1. **Back**\
+   Returns to the list, and asks first if you have unsaved changes.
+2. **The tabs**\
+   Blocks, settings, variables, testing and the guide.
+3. **Every block**\
+   Grouped by what they do, start blocks first.
+4. **The canvas**\
+   Your scripts. It says at the top whether there are any problems.
 
 ## How blocks work
 
@@ -63,7 +88,7 @@ The canvas holds **scripts**: stacks of blocks that run top to bottom. A script 
 
 | Start block | Runs |
 | --- | --- |
-| **When the command is used** | When someone types `,name` (or `/name`). Every command has exactly one. Its arguments are set right on this block |
+| **When the command is used** | When someone types `@cure name` (or `/name`). Every command has exactly one. Its arguments are set right on this block |
 | **When a message says…** | When any member's message contains, starts with, is exactly, or has the word you set. Optionally in one channel. `{var:content}` is the message |
 | **When a member joins** | For every new member. Replies go to the server's system channel |
 | **When a member leaves** | When someone leaves. Their roles can't be changed any more |
@@ -83,7 +108,9 @@ A command can have up to 20 scripts, so one command can hold a whole feature: th
 
 ### Value blocks
 
-Blocks that work something out (Do maths, Random number, Look up, Join text, True or false, Call a function and others) save their answer in a variable you name, like `{var:roll}`. You can also **drop a value block straight into another block's field**, and its answer is used right there. This is how you put a variable into a field that won't let you type, like a number box.
+Blocks that work something out (Do maths, Random number, Look up, Join text, True or false, Call a function and others) save their answer in a variable you name, like `{var:roll}`.
+
+You can also **drop a value block straight into another block's field**, and its answer is used right there. This is how you put a variable into a field that won't let you type, like a number box.
 
 ## Blocks
 
@@ -155,13 +182,20 @@ Blocks that work something out (Do maths, Random number, Look up, Join text, Tru
   <Accordion title="Rewards and games">
     | Block | Does |
     | --- | --- |
-    | **Give or take points** | Activity points, the ones members spend in `,rewards` |
-    | **Give or take coins** | The member's balance, the same as `,balance` |
-    | **Read points, coins or level** | Saves a member's stat to compare or show |
-    | **Give a title** | Unlocks a title shown in `,rewards` |
+    | **Read level** | Saves a member's level to compare or show |
     | **Flip a coin**, **Roll dice** | Heads or tails; up to 20 dice with 2 to 1,000 sides. Each roll is in `{var:rolls}` |
     | **Pick a random member** | Optionally only people with a role. For raffles and games |
     | **Leaderboard** | Ranks members by a member variable, like `{mvar:wins}`, as a numbered list |
+  </Accordion>
+  <Accordion title="Staff">
+    These work with the [staff team](/server/staff) you set up on the Staff page.
+
+    | Block | Does |
+    | --- | --- |
+    | **Change a staff metric** | Adds to, takes from, sets or resets a custom metric. The metric's own rules still apply, like who may change it and whether it needs approval |
+    | **Read a staff metric** | Saves someone's value, goal or place |
+    | **Staff metric leaderboard** | The top people for a metric, one per line |
+    | **Read staff info** | Someone's rank, department or duty status, or whether they're staff or a manager |
   </Accordion>
   <Accordion title="Functions">
     | Block | Does |
@@ -186,11 +220,16 @@ Blocks that work something out (Do maths, Random number, Look up, Join text, Tru
 | **It's used in** | A channel |
 | **A random chance** | 1% to 99% of the time |
 | **They can manage the server**, **They're in a voice channel**, **They're boosting** | The member using it |
+| **Staff checks** | They're on the staff team, a staff manager, in a department, at a rank or higher, or they outrank someone |
 | **Both are true**, **Either is true**, **It's not true that** | Combine conditions, up to 4 deep |
 
 ## Variables
 
 Type a variable into any text box and cure fills it in when the block runs. Click one in the **Variables** tab to copy it.
+
+<Frame>
+  <img src="/images/screenshots/cc-variables.png" alt="The Variables tab, with the variables this command uses and the ones cure fills in" />
+</Frame>
 
 ### Your own variables
 
@@ -203,13 +242,17 @@ Type a variable into any text box and cure fills it in when the block runs. Clic
 
 Choose which kind with **Set a variable**'s "this run's", "the server's" or "the member's". A run's variables start empty every time, including when a button is pressed, because a button press is a new run. If a button's function needs something, save it for the member.
 
-Saved variables are shared with [workflows](/studio/workflows): a workflow can count `{mvar:warnings}` and a command can show it. The **Variables** tab lists every saved value; deleting a server variable empties it, and deleting a member variable empties it for everyone. A server keeps up to 200 saved variables, each member up to 50, and each value up to 500 characters (lists 20,000).
+Saved variables are shared with [workflows](/studio/workflows): a workflow can wear down `{svar:beast_hp}` and a command can show what's left.
+
+The **Variables** tab lists every saved value; deleting a server variable empties it, and deleting a member variable empties it for everyone.
+
+A server keeps up to 200 saved variables, each member up to 50, and each value up to 500 characters (lists 20,000).
 
 ### Filled in for you
 
 | Group | Variables |
 | --- | --- |
-| **The member** | `{user.mention}`, `{user.name}`, `{user.display_name}`, `{user.id}`, `{user.avatar}`, `{user.joined_at}`, `{user.top_role}`, `{user.points}`, `{user.coins}` and more |
+| **The member** | `{user.mention}`, `{user.name}`, `{user.display_name}`, `{user.id}`, `{user.avatar}`, `{user.joined_at}`, `{user.top_role}` and more |
 | **Server** | `{guild.name}`, `{guild.member_count}`, `{guild.boost_count}`, `{guild.icon}` and more |
 | **Channel and bot** | `{channel.mention}`, `{channel.name}`, `{bot.mention}` |
 | **Date and time** | `{date.now}`, `{time.now}`, `{date.utc_timestamp}` |
@@ -222,17 +265,19 @@ The full list is in the [script reference](/studio/scripts).
 
 ### Arguments
 
-Arguments are what members type after the command: in `,give @sukii 50`, `@sukii` and `50`. Add up to 8 in **Arguments & settings**, or on the start block.
+Arguments are what members type after the command: in `@cure duel @sukii spoon`, `@sukii` and `spoon`. Add up to 8 in **Arguments & settings**, or on the start block.
 
 | Type | Takes |
 | --- | --- |
-| **Text** | One word |
-| **Number** | A number |
-| **Member** | A mention, ID or name |
-| **Channel**, **Role** | A mention, ID or name |
+| **One word** | Text without spaces |
+| **Whole number**, **Decimal number** | A number. You can set the lowest and highest allowed |
+| **Yes or no** | Yes or no |
+| **One of a few choices** | One from your list of up to 25 |
+| **Member**, **Channel**, **Role** | A mention, ID or name |
+| **File** | Something they attach |
 | **Rest of the message** | Everything left, spaces included. Must be last |
 
-Each argument can be **Required**, and an optional one can have a default. When a required one is missing or wrong, cure shows the usage instead of running, like `,give <member> <amount>`.
+Each argument can be **Required**, and an optional one can have a default. When a required one is missing or wrong, cure shows the usage instead of running, like `@cure duel <member> <weapon>`.
 
 <Frame caption="Arguments, in Arguments & settings.">
   <img src="/images/screenshots/custom-commands-settings.png" alt="Arguments in the Arguments and settings tab" />
@@ -243,9 +288,11 @@ Each argument can be **Required**, and an optional one can have a default. When 
 | Setting | What it does |
 | --- | --- |
 | **Also a slash command** | Adds `/name` in this server. Arguments become its options, so required ones must come first. Up to 25 per server |
+| **Private replies** | Only the person who used the slash command sees its replies. Typed ones always reply normally |
 | **Description** | Shown in `/` and in help |
 | **Other names** | Up to 5 more names that run it |
-| **Cooldown in seconds** | Per member. 0 means no wait |
+| **Limit uses** | How many times each member can use it a day or a week. Days and weeks follow UTC |
+| **Wait between uses** | Seconds each member waits before using it again. 0 means no wait |
 | **Only these roles can use it** | Others are told they can't. People with Manage Server always can |
 | **Only in these channels** | Elsewhere it says it doesn't work there |
 
@@ -257,26 +304,31 @@ Buttons are how a command keeps going after it's used. **Post buttons** and **Se
 
 <Steps>
   <Step title="Make the function">
-    Drag **Define a function** onto the canvas and name it, like `toggle_pings`. Put the blocks under it.
+    Drag **Define a function** onto the canvas and name it, like `peek`. Put the blocks under it.
   </Step>
   <Step title="Post the button">
-    In the command's main script, add **Post buttons** and pick `toggle_pings` for a button.
+    In the command's main script, add **Send a container** and pick `peek` for a button.
   </Step>
   <Step title="Press it">
-    Anyone who presses the button runs `toggle_pings` as themselves, so **Toggle a role** gives *them* the role.
+    Anyone who presses the button runs `peek` as themselves. That's how **One of you is lying** can show each player something different from the same message.
   </Step>
 </Steps>
 
 <Discord>
-  <You>,pings</You>
+  <You who="tae"><Mention>@cure</Mention> spy</You>
   <Cure>
     <Box>
-      <Line><b>Get notified</b></Line>
-      <Line>Press the button to get pings for announcements. Press it again to stop.</Line>
+      <Text>{`## One of you is lying
+        Join, then somebody deals. Check your word, take turns describing it in one word each, and vote on who's bluffing.`}</Text>
+      <Buttons items={["I'm in", "Deal", "My word", "Who was it?"]} />
     </Box>
-    <Buttons items={["🔔 Toggle pings"]} />
+  </Cure>
+  <Cure only>
+    <Text>{`**You're the spy.** Everyone else has a word. Work out what it is before they work you out.`}</Text>
   </Cure>
 </Discord>
+
+<Note>cure treats **Call a function**, repeats and leaderboards as heavier work, and slows down anyone who runs more than about 8 of those a minute. Keep them out of buttons people press quickly.</Note>
 
 `{var:button}` is the pressed button's text. A function called with **Call a function** gets its inputs as `{var:input1}` to `{var:input3}`, and can **Return a value**. Another command's function is `command.function`.
 
@@ -284,7 +336,9 @@ Buttons are how a command keeps going after it's used. **Post buttons** and **Se
 
 ## Testing
 
-The **Test** tab walks through the blocks as if you used the command, with the arguments you type, in the channel you pick. Nothing is sent, no roles or rewards change, and no variables are saved. It lists every step it would take, what each message would say, and why it stopped. To test another script, like a function or a trigger, pick it there.
+The **Test** tab walks through the blocks as if you used the command, with the arguments you type, in the channel you pick. Nothing is sent, no roles or rewards change, and no variables are saved.
+
+It lists every step it would take, what each message would say, and why it stopped. To test another script, like a function or a trigger, pick it there.
 
 ## Limits
 
@@ -304,7 +358,6 @@ The **Test** tab walks through the blocks as if you used the command, with the a
 | Arguments | 8 |
 | Other names | 5 |
 | Buttons per message | 5 |
-| Points or coins moved per run | 100,000 |
 | Items in a list | 100 |
 | Text in a field | 2,000 characters |
 
@@ -312,63 +365,37 @@ Roles must be below cure's highest role, and a run stops when it reaches a limit
 
 ## Recipes
 
-<AccordionGroup>
-  <Accordion title="A daily reward with a streak">
-    1. **When the command is used** (`,daily`).
-    2. **Look up**: Time, date, save as `today`.
-    3. **If** `{mvar:last_daily}` equals `{var:today}`: **Reply** "Already claimed today. Come back tomorrow." then **Stop**.
-    4. **Give or take coins**: add 100.
-    5. **Set a variable** `last_daily` to `{var:today}`, the member's.
-    6. **Change a variable by** `streak` by 1, the member's.
-    7. **Reply** `+100 coins, {user.mention}. Streak: {mvar:streak} days.`
-  </Accordion>
-  <Accordion title="A giveaway-style raffle with a button">
-    1. Main script, only for your Mods role: **Change a list**, clear `entries` (the server's), then **Post buttons** "Enter" → function `enter`.
-    2. Function `enter`: **If** a list contains: `entries` (server) has `{user.id}` → **Reply** privately "You're already in". **Else** → **Change a list** add `{user.id}` to `entries` (server), and **Reply** privately "You're in".
-    3. A second command, `,draw`, only for your Mods role: **Read from a list** random item from `entries`, save as `winner`, then **Reply** `<@{var:winner}> wins`.
-  </Accordion>
-  <Accordion title="Suggestions with a cooldown">
-    1. Arguments: `idea`, **Rest of the message**, required.
-    2. Settings: cooldown 300 seconds.
-    3. **Send an embed** as a post in #suggestions: title "New idea", description `{idea}`, footer `from {user.name}`.
-    4. **Reply** privately "Sent, thanks."
-  </Accordion>
-  <Accordion title="Rock, paper, scissors">
-    1. Argument `pick`, Text, required.
-    2. **Pick at random** rock, paper, scissors, save as `bot`.
-    3. **If** compare `{pick}` equals `{var:bot}`: **Reply** `We both picked {var:bot}. Draw.`
-    4. **Else** **If** (either is true: `{pick}` is rock and `{var:bot}` is scissors, …): **Reply** `I picked {var:bot}. You win`, **Change a variable by** `wins` 1, the member's.
-    5. **Else** **Reply** `I picked {var:bot}. I win.`
-    6. A second command `,rpstop` with **Leaderboard** by `wins` shows the best players.
-  </Accordion>
-</AccordionGroup>
-
-## Custom commands or workflows?
-
-| | Custom commands | [Workflows](/studio/workflows) |
-| --- | --- | --- |
-| **Starts from** | A command, a few events, buttons, a timer | 49 triggers: events, schedules, other bots' commands |
-| **Best for** | Things members use: commands, buttons, games | Server automation that runs by itself |
-| **Waits** | 15 seconds per run | Up to 30 days, survives restarts |
-
-Use a custom command when a member *does* something, and a workflow when something *happens*. They share saved variables, and a workflow can run a custom command's function.
-
-## Troubleshooting
+Four more to build yourself. The dashboard's **Guide** tab has these and one more.
 
 <AccordionGroup>
-  <Accordion title="The command doesn't answer">
-    - Is it **On**, and saved?
-    - Is the member in one of its roles and channels, if you set any?
-    - Is it on cooldown for them?
-    - Does another command or [alias](/reference/customize) already use the name? cure's own commands win.
+  <Accordion title="Tug of war">
+    Two buttons, and everybody pulls on the same rope.
+
+    1. Command `@cure rope`: **Set a variable** `rope` to 0, the server's. Then **Send a container** with **Pull left** → `left` and **Pull right** → `right`.
+    2. Function `left`: **Change a variable by** -1. **If** `{svar:rope}` is at most -10: **Say** "The left side takes it.", set it back to 0, **Stop**.
+    3. Function `right`: the same, with 1, 10 and the right side.
+    4. End both with a private **Reply**: `The rope is at {svar:rope}.`
   </Accordion>
-  <Accordion title="A role block fails">
-    Move cure's role above the role it gives or takes, in **Server Settings → Roles**.
+  <Accordion title="Wisdom of the crowd">
+    How many sweets are in the jar? The average guess is usually closer than anyone's.
+
+    1. Command `@cure howmany` with a **Whole number** argument `guess`: **Change a list**, add `{guess}` to the server's `guesses`. **Reply** "Sealed."
+    2. Command `@cure count`: **For each item** in `guesses`, **Change a variable by** `{var:item}`, this run's `total`.
+    3. **Read from a list**: the length of `guesses`, into `people`. **Do maths**: `total` ÷ `people`, then round it, into `average`.
+    4. **Say** `{var:people} of you guessed. Together you think it's {var:average}.` Then clear the list.
   </Accordion>
-  <Accordion title="A button's function forgets something">
-    A button press is a new run, so `{var:…}` variables from the command that posted it are empty. Save what it needs with "the member's" or "the server's", and read it with `{mvar:…}` or `{svar:…}`.
+  <Accordion title="Two keys to launch">
+    One person can't do it alone.
+
+    1. **Post buttons** with **Turn your key** → `turn_key`.
+    2. Function `turn_key`: **Look up** the time as a Unix number, into `now`. **Do maths**: `{var:now}` - `{svar:key_time}`, into `gap`.
+    3. **If** both are true, `{var:gap}` is under 20 and it's not true that `{svar:key_holder}` contains `{user.id}`: **Say** "Both keys turned. Launching."
+    4. **Else**: save `key_holder` as `{user.id}` and `key_time` as `{var:now}`, both the server's. **Say** "First key turned. Somebody else has 20 seconds."
   </Accordion>
-  <Accordion title="The slash command doesn't show up">
-    Turn on **Also a slash command** and save. Discord can take a minute to show it, and a server has room for 25. Required arguments must come before optional ones.
+  <Accordion title="A fortune teller who remembers you">
+    1. **If** `{mvar:last_fortune}` isn't empty: **Reply** `Last time I said {mvar:last_fortune} Were they right?`
+    2. **Ask and wait** "And what's worrying you now?" for 45 seconds, into `worry`.
+    3. **Pick at random** into `fate`, with lines like "it will sort itself out by a Tuesday."
+    4. **Set a variable** `last_fortune` to `{var:fate}`, the member's. **Reply** `You said {var:worry}. I see it clearly: {var:fate}`
   </Accordion>
 </AccordionGroup>

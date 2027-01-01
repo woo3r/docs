@@ -1,0 +1,52 @@
+---
+title: "Auto-threads"
+description: "Start a thread on every post in a channel, so replies stay tidy."
+icon: "comments"
+---
+
+import { Discord, You, Cure, Text, Buttons } from "/snippets/discord.jsx";
+
+Great for help, suggestions, art and clips: every post gets its own thread for replies.
+
+<Discord>
+  <You who="miss">how do I stop a role from being pinged?</You>
+  <Cure>
+    <Text>{`Thanks <@i miss you>! Someone will be with you soon.`}</Text>
+    <Buttons items={["<:archive:> Close thread"]} />
+  </Cure>
+</Discord>
+
+## Set it up
+
+**Dashboard → Automation → Auto-threads → New auto-thread**. Pick up to 10 channels, then turn it on.
+
+<Frame caption="A rule for #second-opinion that only starts threads on questions.">
+  <img src="/images/screenshots/auto-threads.png" alt="The auto-thread editor" />
+</Frame>
+
+### Which messages
+
+Leave these alone to start a thread on everything, or narrow it down:
+
+| Filter | Only messages that |
+| --- | --- |
+| **Only questions** | End with a question mark, or start like one |
+| **Only with a file** | Have a picture, video or other file |
+| **Only with a link** | Have a web link |
+| **Only with these words** | Contain a word you list |
+| **At least this long** | Have enough characters |
+
+You can also limit it by role or member, and include other bots' posts, like feeds.
+
+### The thread
+
+| Setting | What it does |
+| --- | --- |
+| **Name it with** | **Automatic title** writes a short one from the message. **A template** uses yours, like `{user.display_name}'s thread` |
+| **First message** | Posted inside. Mentioning a role adds its members |
+| **Close button** | The person it's for, or anyone with **Manage Threads**, can lock it |
+| **One open thread per person** | No new thread until their last one is closed |
+| **Archives after** | An hour, a day, 3 days or a week without messages |
+| **Slowmode** | A wait between messages in the thread |
+
+A server can have up to 25 auto-threads. cure needs **Create Public Threads** and **Send Messages in Threads** in each channel.

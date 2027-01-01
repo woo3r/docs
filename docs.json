@@ -70,6 +70,7 @@
               "moderation/members",
               "moderation/member-lookup",
               "moderation/cases",
+              "moderation/logging",
               "moderation/automod",
               "moderation/jail-honeypots",
               "moderation/punishment-messages",
@@ -80,6 +81,7 @@
           {
             "group": "Run your server",
             "pages": [
+              "server/bot-settings",
               "server/greetings",
               "server/roles",
               "server/tickets",
@@ -88,21 +90,30 @@
               "server/channels",
               "server/voice-rooms",
               "server/analytics",
-              "server/emoji-sorta",
-              "server/twitch",
-              "server/kick",
-              "server/discography"
+              "server/invites",
+              "server/emoji-sorta"
             ]
           },
           {
             "group": "Messages and automation",
             "pages": [
               "studio/messages",
+              "studio/images",
+              "studio/image-editor",
+              "studio/first-drawing",
+              "studio/drawing",
+              "studio/illustration",
+              "studio/animation",
+              "studio/brand",
               "studio/buttons-forms",
               "studio/auto-replies",
+              "studio/timers",
+              "studio/auto-threads",
               "studio/webhooks",
               "studio/workflows",
+              "studio/first-command",
               "studio/custom-commands",
+              "studio/aliases",
               "studio/scripts"
             ]
           },
@@ -110,14 +121,32 @@
             "group": "Community",
             "pages": [
               "community/levels",
+              "community/leaderboards",
               "community/giveaways",
+              "community/calendar",
+              "community/question-of-the-day",
+              "community/confessions",
+              "community/counting",
               "community/highlights",
               "community/fun",
+              "community/afk-snipe",
+              "community/city",
               "community/games",
               "community/chess",
               "community/calls",
               "community/reminders",
               "community/vanity-rewards"
+            ]
+          },
+          {
+            "group": "Feeds",
+            "pages": [
+              "server/twitch",
+              "server/kick",
+              "server/discography",
+              "server/feeds",
+              "server/crypto",
+              "server/auto-images"
             ]
           },
           {
@@ -130,7 +159,12 @@
           {
             "group": "You",
             "pages": [
-              "you/me-page"
+              "you/me-page",
+              "you/cards",
+              "you/status",
+              "you/lookups",
+              "you/media",
+              "you/time"
             ]
           },
           {
@@ -173,7 +207,7 @@
               "reference/music",
               "reference/giveaways",
               "reference/community",
-              "reference/play",
+              "reference/games",
               "reference/fun",
               "reference/discover",
               "reference/utility",
@@ -222,6 +256,10 @@
     "prompt": "Search documentation..."
   },
   "redirects": [
+    {
+      "source": "/reference/play",
+      "destination": "/reference/games"
+    },
     {
       "source": "/dashboard",
       "destination": "https://curebot.site/dashboard"

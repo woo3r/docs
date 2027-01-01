@@ -1,0 +1,306 @@
+---
+title: "The image editor"
+description: "Draw your first picture with names and avatars in it, one step at a time. Then see what every part of the editor does."
+icon: "paintbrush"
+---
+
+import { Discord, You, Cure, Picture, Text, Mention } from "/snippets/discord.jsx";
+
+<Tip>Never used a drawing program? The editor has [five short lessons](/studio/first-drawing) that show you which button to press.</Tip>
+
+You're going to make this. It goes to whoever's still talking when everyone else is asleep.
+
+<Picture src="/images/cards/last-awake-moving.webp" alt="A night-time card. A moon, an avatar, a name and three hand-drawn Zs fade in one after another" />
+
+You draw it once. cure puts in the right name and avatar each time.
+
+<Note>This guide makes a [server image](/studio/images). Welcome cards, [rank cards and every other card](/you/cards) open in the same editor, so it all works there too.</Note>
+
+## Think of stickers
+
+A picture is a pile of stickers on a piece of paper. Each sticker is a **layer**: some text, an avatar, a circle.
+
+You can move one without touching the others. Stickers near the top of the pile cover the ones below.
+
+## 1. Open the editor
+
+<Frame>
+  <img src="/images/screenshots/ie-start.png" alt="The Images tab with Start from nothing marked" />
+</Frame>
+
+1. Go to **Dashboard → Designs** and open **Images**.
+2. Choose **Blank**.
+
+The first time, it asks how you want to work. **Simple** shows what most pictures need, and **Full** shows every setting. This guide uses **Full**, and you can switch at the top whenever you like.
+
+Here is what everything does:
+
+<Frame>
+  <img src="/images/screenshots/ie-parts.png" alt="The empty image editor with its parts numbered" />
+</Frame>
+
+1. **Tools**\
+   Along the bottom: things to add, your layers, templates and the card itself.
+2. **The card**\
+   What people will see.
+3. **Settings**\
+   They open beside the card when you click something on it, and go away when you let go.
+4. **Undo**\
+   Nothing you do here can break anything. Press it as often as you like.
+5. **Done**\
+   Back to the dashboard, where you save.
+
+## 2. Paint the sky
+
+Press **Card** at the bottom. These settings are for the card itself. Under **Size**, press **Welcome card**, then **Resize**. Then go to **Background**:
+
+<Frame>
+  <img src="/images/screenshots/ie-sky.png" alt="A dark blue gradient background and its settings" />
+</Frame>
+
+1. Press **Gradient**. That's two colours melting into each other.
+2. Pick a blue for **Colour 1** and a darker one for **Colour 2**.
+
+**Round the corners**, under **Card shape**, makes the card softer. This one is at 28.
+
+## 3. Add the avatar
+
+<Frame>
+  <img src="/images/screenshots/ie-avatar.png" alt="The avatar on the left of the card, selected" />
+</Frame>
+
+1. Press **Picture**, then **Member's avatar**. It lands in the middle.
+2. Drag it to the left.
+
+Pull a corner square to make it bigger or smaller. The round handle turns it.
+
+It's your avatar for now, so you can see how it looks. Everyone else gets their own.
+
+## 4. Add the words
+
+Press **Text**, then **Member's name**. It says your name, because its text is `{user.display_name}`. The curly brackets mean "fill this in later".
+
+Then press **Text** and **Small text**, and write `was the last one awake in ` with a space at the end. Now add the server's name:
+
+<Frame>
+  <img src="/images/screenshots/ie-variables.png" alt="The Variables list open, with Server name found" />
+</Frame>
+
+1. Press **Variables** above the text box.
+2. Search for `server name` and click it.
+
+You don't need to remember any of these. The list shows what each one says right now.
+
+<Tip>Try a long name. Text shrinks to fit its box, so make the box as wide as the space you have.</Tip>
+
+## 5. Put the moon behind
+
+Press **Shape**, then the circle. Give it a pale yellow **Colour**, make it bigger than the avatar, and drag it on top.
+
+Now it covers the avatar. New stickers always go on top of the pile. Right-click the moon to move it down:
+
+<Frame>
+  <img src="/images/screenshots/ie-order.png" alt="The right-click menu with Send to back marked" />
+</Frame>
+
+**Send to back** puts it at the bottom of the pile. To see the whole pile, open **Layers**:
+
+<Frame>
+  <img src="/images/screenshots/ie-layers.png" alt="Four layers, with the moon at the bottom of the list" />
+</Frame>
+
+1. **The pile**\
+   The top of the list is the front of the card. Drag a layer up or down to move it. The padlock stops it moving, and the eye hides it.
+2. **Quick buttons**\
+   Forward, back, make a copy, delete.
+
+## 6. Draw on it
+
+Press **Draw**, then drag on the card. Three Zs is enough.
+
+<Frame>
+  <img src="/images/screenshots/ie-draw.png" alt="Three hand-drawn Zs on the card, with the pens on the right" />
+</Frame>
+
+1. Pick a pen and a **Size**. **Colour** is along the bottom, with the other drawing tools.
+2. Press **Finish drawing** when you're happy.
+
+A wobbly line is fine. **Steady hand** smooths it, and **Eraser** rubs it out. For layers, filling in and shading, see [Draw an emote](/studio/drawing).
+
+## 7. Show something only sometimes
+
+Let's give people who boost the server a gold star. Add the star shape by the avatar, then:
+
+<Frame>
+  <img src="/images/screenshots/ie-rules.png" alt="A star layer with an Is boosting rule" />
+</Frame>
+
+1. Open **Rules**.
+2. Press **Is boosting**.
+
+The star goes faint in the editor if you aren't boosting yourself. It's still there.
+
+<Tabs>
+  <Tab title="Not boosting">
+    <Picture src="/images/cards/last-awake-ditto.webp" alt="The card without a star" />
+  </Tab>
+  <Tab title="Boosting">
+    <Picture src="/images/cards/last-awake-suki.webp" alt="The same card for another member, with a gold star by the avatar" />
+  </Tab>
+</Tabs>
+
+You can also make rules for a role, the member count or any other variable.
+
+## 8. Make it move
+
+Press **Card** again and scroll down to **Motion**.
+
+<Frame>
+  <img src="/images/screenshots/ie-motion.png" alt="The Motion settings for the whole card" />
+</Frame>
+
+1. Press **Fade in one by one**.
+2. Press play, in the bottom corner, to see it again.
+
+To move a layer from place to place, or draw one frame by frame, see [Animate a card](/studio/animation). To draw your own shapes, or work on a logo and a banner together, see [Design a logo and a set](/studio/illustration).
+
+<Note>Moving pictures need [perks](/start/perks). Without them the picture is sent still, and everything else here is free.</Note>
+
+## 9. Save it and use it
+
+Press **Done**. You're back on the dashboard, with one thing left:
+
+<Frame>
+  <img src="/images/screenshots/ie-name.png" alt="The finished picture, with its name and the Save image button" />
+</Frame>
+
+1. Give it a name. This one is `last-awake`.
+2. Press **Save image**.
+
+Now write `{card.last-awake}` in any message cure sends, and the picture appears there. For example, in the **Reply** block of [your first command](/studio/first-command):
+
+<Discord>
+  <You who="suki"><Mention>@cure</Mention> goodnight</You>
+  <Cure who="suki" reply="@cure goodnight">
+    <Text>{`Lights out. Somebody has to be last.`}</Text>
+    <Picture src="/images/cards/last-awake-suki.webp" alt="The finished card for the member who used the command" />
+  </Cure>
+</Discord>
+
+[Server images](/studio/images#put-it-in-a-message) lists everywhere it works.
+
+## What every part does
+
+### Things you can add
+
+| Press | You get |
+| --- | --- |
+| **Text** | A title, small text, or words that fill themselves in, such as the member's name |
+| **Picture** | The member's avatar, a link, or something you uploaded. You can also paste a picture or drop one on the card |
+| **Shape**, **Emoji** | Click a shape, emoji or icon and it lands on the card |
+| **Decorate** | Ready-made bows, lace, pearls, stars, tape and more, in your colours |
+| **Numbers** | A bar that fills up as a number grows, or a chart |
+| **Draw** | Seventeen pens, an eraser, a fill tool and layers |
+
+### Settings for a layer
+
+Click a layer. In **Full**, its settings are in five tabs, with **Find a setting** above them. In **Simple** you get the ones people use most, and **All settings** shows the rest for that layer.
+
+| Tab | What it changes |
+| --- | --- |
+| **Look** | Its words, picture, font, size and colour |
+| **Effects** | See-through, blur, shadow and glow, edges, raised or printed looks, or clipped to the layer below |
+| **Motion** | How it arrives, what it does while it's there, and how it leaves |
+| **Place** | Exactly where it is, its size and how far it's turned |
+| **Rules** | When it shows |
+
+### Pictures
+
+| Press | What happens |
+| --- | --- |
+| **Crop and position** | Drag the picture around inside its frame, and zoom or turn it. Double-clicking a picture does the same |
+| **Remove background** | cure finds the person or thing in the picture, for Supporters and servers with Premium. Then you erase or bring back parts by hand. Painting by hand is free, and the original is always kept |
+| **Set as background** | Puts it behind everything and fills the card |
+| **Use its colours** | Puts the picture's main colours first in every colour list |
+
+If a picture changes with the member, a cut-out only applies to the one you see. Everyone else keeps their whole picture.
+
+### Outlines and effects
+
+These work on words, shapes and drawings, and on pictures you upload.
+
+<Picture src="/images/cards/picture-effects.webp" alt="One uploaded drawing of a girl six times: plain, with two edges, glossy, in printed dots, like an old film, and fading away" />
+
+<Frame>
+  <img src="/images/screenshots/ie-effects.png" alt="An avatar with a white outline, and the effects under it" />
+</Frame>
+
+1. **Outline round the picture**\
+   Follows what you can see. A see-through picture or a cut-out gets an outline in its own shape, and you can have three, one outside the other. On words and shapes it's called **Sticker edge**.
+2. **Effects**\
+   Each small picture is your own layer wearing that effect. Press one to try it, press another to swap it, or press **Take them off**.
+
+Your picture is never changed underneath. In **Full**, the **Effects** tab has each part on its own: **Finish**, **Print**, **Two colours** and **Fade away**.
+
+- **Draw on it** opens the pens on top of a picture. What you draw stays inside its edges.
+- To put one look over several layers, hold **Shift**, pick them and choose it under **One look over all of them**. For everything at once, press **Card**, then **A look for the whole card**.
+
+<Tip>If your picture has a plain white background, the outline goes round the whole rectangle. Use **Remove background** first.</Tip>
+
+### The card's size and shape
+
+**Card** has sizes for welcome cards, banners, emotes, stickers and posts. You choose what happens to what's already there, and see the result before you agree to it. **Save as a copy** keeps the old size too.
+
+Under **Card shape**, the card can be a ticket, a circle, a shield and more.
+
+### Before you send it
+
+- **Preview** shows your picture for a long name, a short name, a bright avatar and more, and points out text that gets too small. **Check bot output** has cure draw the real thing.
+- **Versions**, under the three dots, keeps copies you can go back to.
+- **Download**, also under the three dots, makes a PNG, GIF or video, an SVG for other design apps, or a project you can open again.
+
+If the page closes by accident, your work is kept in that browser. Open the same card and press **Bring it back**.
+
+### Mouse and keys
+
+You can do everything with the mouse. These are faster. On a Mac, press Cmd instead of Ctrl.
+
+| To do this | Do this |
+| --- | --- |
+| Undo | `Ctrl+Z` |
+| Copy, paste | `Ctrl+C`, `Ctrl+V` |
+| Make a copy | Hold `Alt` and drag |
+| Move in a straight line | Hold `Shift` and drag |
+| Pick several layers | Hold `Shift` and click each one |
+| Nudge it a tiny bit | The arrow keys |
+| Zoom | The mouse wheel |
+| Copy a layer's style to another | `Ctrl+Shift+C`, then `Ctrl+Shift+V` |
+| See the whole card again | Double-click outside it |
+
+**Mouse and keys**, under the three dots, shows all of them.
+
+### On a phone
+
+The tools are along the bottom. Tap a layer and they change to what you can do with it, such as **Words**, **Font** and **Colour** for text. Swipe them sideways for more. Touch and hold for the right-click menu.
+
+## If something's wrong
+
+| What you see | What to do |
+| --- | --- |
+| You can't click a layer | It's locked, or something is on top of it. Open **Layers** and pick it there |
+| A layer vanished | Check the eye in **Layers**, then its **Rules** |
+| The text is tiny | It shrank to fit. Make its box wider |
+| A picture didn't load | The link has to open the picture itself, not a page with the picture on it |
+| Everything went wrong | Press **Undo** until it hasn't |
+
+<CardGroup cols={2}>
+  <Card title="Server images" icon="image" href="/studio/images">
+    Where pictures work, limits, renaming and sharing.
+  </Card>
+  <Card title="One look" icon="palette" href="/studio/brand">
+    Change every card's colours at once, let staff fill parts in, and share art packs.
+  </Card>
+  <Card title="Your cards" icon="id-card" href="/you/cards">
+    Use the same editor on your own rank, profile and stats cards.
+  </Card>
+</CardGroup>

@@ -1,0 +1,84 @@
+---
+title: "Bot settings"
+description: "The prefix, how cure replies, where commands work, and your public page."
+icon: "gear"
+---
+
+**Dashboard → Bot → Bot settings** is about cure itself, rather than one feature.
+
+<Frame caption="The Commands tab.">
+  <img src="/images/screenshots/bot-settings.png" alt="Bot settings on the Commands tab" />
+</Frame>
+
+## Prefix and replies
+
+| Setting | What it does |
+| --- | --- |
+| **Server prefix** | What prefix commands start with, up to 8 characters |
+| **Reply to commands** | Answers as a reply. Off sends a new message |
+| **Reply to target** | Reply to someone's message with `@cure ban` or `@cure warn` to use it on them |
+| **Silent replies** | Replies don't send notifications |
+| **Delete cure's replies** | Removes them after 5 seconds to a minute |
+| **Delete the command message** | Removes what the member typed |
+| **Answer unknown commands** | Says so when a command doesn't exist |
+
+## Where commands work
+
+- **Command channels**: leave it empty for everywhere. Threads count as their channel.
+- **Turned-off groups**: every command in a group stops working.
+- For single commands, or rules by role, use [Command access](/security/permissions#command-access).
+
+## Members and roles
+
+- **New roles go above** decides where roles cure makes are placed.
+- **Whitelist only** kicks anyone who joins and isn't on `@cure whitelist`. Everyone already here is added first.
+
+<Warning>Whitelist only kicks people the moment they join. Turn it on only for private servers.</Warning>
+
+## Public page
+
+A page on curebot.site anyone can open, with your description and a join button. It's off until you turn it on. You can also show the top 10 by level, and what's coming up on the [calendar](/community/calendar).
+
+## Notifications
+
+Post dashboard changes and security alerts in a channel, as well as under the bell. Changes come as one message per person, shortly after they finish.
+
+## Change how cure looks
+
+**Dashboard → Bot → Bot profile** gives cure its own avatar, banner, name, name style and bio in your server. From Discord:
+
+| Run | Changes |
+| --- | --- |
+| `/customize branding avatar` or `banner` | The picture, from an attached image |
+| `/customize branding bio` | What the profile says |
+| `/customize branding namestyle` | The font, effect and colours of its name |
+| `/customize branding reset` | Puts one part, or everything, back |
+
+These need **Administrator**.
+
+The bio has 115 characters for your own words, with cure's links under them. Servers with Premium get 156. Put `https://curebot.site` anywhere in your text and you can write all 190.
+
+### Preview a name style
+
+Run `/customize branding namestyle` or `,customize profile`. The bot needs **Change Nickname**. Only the person who opened the panel can use its controls.
+
+1. Open **Profile** to check the current avatar, banner and bio. Choose **Edit name** to change the server nickname or clear it to restore the usual name.
+2. Choose **Fonts** and pick a typeface. The same names appear in the dashboard and Modmail editor.
+3. Open **Colour effects** to see how your name looks. Use **Edit colours** for the colour picker or **Hex codes** to enter values such as `#8BA5FF`.
+4. Choose **Apply** to save the preview in this server. **Discard** reloads the saved profile. **Reset style** previews the default lettering and colours without clearing the nickname.
+
+| Effect | Colours |
+| --- | --- |
+| Solid, Neon, Toon, Pop | One |
+| Gradient | Two |
+| Glow (legacy) | One with an optional accent in Discord |
+| Prism | Five |
+| Gummy | Four with an optional fifth accent |
+
+Discord drafts expire after 30 minutes of inactivity or a bot restart. If someone else edits the name or style first, discard your draft to load their changes before trying again.
+
+On the dashboard, open **Bot profile** and select the paintbrush beside the name. Scroll inside the picker for effects, colour presets and hex fields. **Shuffle** previews a new combination. Save your changes from the profile page.
+
+## Settings from chat
+
+`@cure settings` opens every setting with buttons and menus. `@cure settings history` lists recent changes, and `@cure settings rollback` goes back to one.

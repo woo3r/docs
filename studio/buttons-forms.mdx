@@ -4,41 +4,113 @@ description: "Add buttons that link, give roles or reply, and pop-up forms that 
 icon: "hand-pointer"
 ---
 
+import { Discord, Cure, Box, Text, Rule, Buttons } from "/snippets/discord.jsx";
+
 ## Buttons
 
 Any design can have buttons. Each button does one thing:
 
 | A button that… | Example |
 | --- | --- |
-| Opens a link | *Read the rules* → your rules page |
-| Gives or takes a role | *Ping me for events* → toggles @Events |
-| Replies with a message | *How do I verify?* → a saved answer, only the presser sees it |
-| Opens a form | *Apply for staff* → a pop-up with questions |
+| Opens a link | *See the map* → your own page |
+| Gives or takes a role | *Put on a mask* → toggles @Masked |
+| Replies with a message | *What's the password?* → an answer only the presser sees |
+| Opens a form | *Book the stage* → a pop-up with questions |
 
-Add them in the design builder (**Content → Designs**), or in a script, like `{button: label: Rules && url: https://… && style: primary}`. The [script reference](/studio/scripts#button-options) lists every option.
+Add them in the design builder (**Content & tools → Designs**), or in a script, like `{button: label: See the map && url: https://… && style: primary}`. The [script reference](/studio/scripts#button-options) lists every option.
 
-{/* screenshot: buttons-design — a posted container with two or three different buttons */}
+<Discord>
+  <Cure>
+    <Box>
+      <Text>{`**The masquerade opens at nine**
+        Three buttons, three jobs: a link, a role and a private answer.`}</Text>
+    </Box>
+    <Buttons items={["See the map ↗", ["Put on a mask", "blue"], "What's the password?"]} />
+  </Cure>
+</Discord>
 
 ## Dropdowns
 
-A dropdown is a menu of up to 25 options, under an embed or inside a container. Each option runs a saved script, opens a form or gives a role. In the builder, add a **Dropdown**, type the placeholder and each option right on it, then click an option's line to choose what it does. Under an embed, buttons and dropdowns share Discord's five rows. In a script: `{select:Pick a role|Red=role:123…|Rules=script:rules}`.
+A dropdown is a menu of up to 25 options, under an embed or inside a container. Each option runs a saved script, opens a form or gives a role.
+
+In the builder, add a **Dropdown**, type the placeholder and each option right on it, then click an option's line to choose what it does. Under an embed, buttons and dropdowns share Discord's five rows.
+
+In a script: `{select: Pick a mask|Fox=role:123…|How it works=script:masquerade}`.
 
 ## Forms
 
-A form is a Discord pop-up with questions: short answers, paragraphs, dropdowns, checkboxes. Forms are great for applications and reports.
+A form is a Discord pop-up with questions such as short answers, paragraphs, dropdowns, checkboxes and file uploads.
 
 <Steps>
   <Step title="Build the form">
-    Ticket forms are built right in the [ticket panel](/server/tickets). Any other form is saved with `/automation form save name:apply script:{modal}$v…`: the [script reference](/studio/scripts#form-fields) shows the fields.
+    Go to **Dashboard → Content & tools → Forms → New form**. Give it a name, a pop-up title and its questions. Ticket forms are built in the [ticket panel](/server/tickets) instead.
   </Step>
   <Step title="Choose what happens on submit">
-    Post the answers to a channel, give or remove roles, and reply to the person.
+    On **After sending**, post the answers to a channel, DM the person a copy, and give or remove roles.
   </Step>
   <Step title="Open it from a button">
-    In the design builder, set a button's action to **Open a form** and pick it, or write `modal: apply` in a script.
+    On **Post it**, pick a channel and cure posts a message with the button. For your own design, set a button's action to **Open a form**, or write `modal: openmic` in a script.
   </Step>
 </Steps>
 
-{/* screenshot: form-modal — a form pop-up opened from a button */}
+<Frame caption="Booking the stage: each question has a type, small print and a length.">
+  <img src="/images/screenshots/forms.png" alt="The form editor with two questions" />
+</Frame>
 
-<Tip>A form that removes an @Unverified role on submit makes a simple "agree to the rules" gate.</Tip>
+Answers arrive in the channel you picked:
+
+<Discord>
+  <Cure>
+    <Box>
+      <Text>{`**Book the stage**
+        from <@kennicklmao>`}</Text>
+      <Rule />
+      <Text>{`**What are you doing up there?**
+        Reading the worst poem I wrote at school`}</Text>
+      <Text>{`**Anything we should set up?**
+        A stool, and no recordings please`}</Text>
+    </Box>
+  </Cure>
+</Discord>
+
+### Collect files and pictures
+
+Add a question and choose **File upload**. For a bug report, for example, ask for a screenshot, allow images and set **Min files** to 0 and **Max files** to 3. Members can then submit a report without a screenshot.
+
+Each upload question accepts up to 10 files. You can allow images, videos, audio, documents, text files or archives. Set **Biggest file, MB** to limit each file, or leave it blank to use Discord's limit.
+
+For sensitive screenshots, turn on **Hide pictures behind a spoiler for staff**. Anyone who can read the answers channel can reveal them, so check its permissions before posting the form.
+
+### Lead people to another form
+
+On **Next form**, choose which form opens after this one. Each choice in a dropdown, radio question or checkbox can lead somewhere different, so medics get different questions from the night shift. People press **Continue** between forms, and staff get everything as one set of answers. Up to five forms in a row. People have 15 minutes to press **Continue**.
+
+### See the answers
+
+Turn on **Keep answers** and they show on the form's **Answers** tab: how many picked each choice, then every person's answers, with a search and a CSV download. cure deletes them after 90 days. **One answer each** stops people sending it twice.
+
+### Accept or decline
+
+On **Decisions**, turn on **Staff decide on each one**. Accept and Decline then show on the Answers tab and under the message in your answers channel. Accepting can give and take roles, and cure can DM the person either way, with a note from staff if there is one. People with **Manage Server** can decide, plus any roles you add.
+
+<Note>You can't put a role above your own on a form. Next forms and decisions are for forms opened from a button, not ticket forms.</Note>
+
+### Question types
+
+| Type | Good for |
+| --- | --- |
+| **Short answer** | Names, dates, links |
+| **Paragraph** | "Tell us about…" |
+| **Dropdown** | Picking from a list you write |
+| **Radio buttons** | Picking exactly one option |
+| **Checkboxes** | Picking several options |
+| **Single checkbox** | Confirming agreement |
+| **Member picker**, **Role picker**, **Channel picker** | Selecting members, roles or channels in Discord |
+| **Member or role** | Selecting either a person or a role |
+| **Colour** | Picking a colour, like for a custom role. The answer is a code such as `#3557d4` |
+| **File upload** | [Collecting screenshots and other attachments](#collect-files-and-pictures) |
+| **Text block** | Showing instructions without asking for an answer |
+
+Use length limits for written answers and selection limits for multiple choices. If you're writing a form in a script, see the [syntax for text inputs](/studio/scripts#form-fields).
+
+<Tip>A form can start a [workflow](/studio/workflows#start-from-a-template), and its answers come along. The **Message in a bottle** template takes a note from a form and washes it up in a channel days later.</Tip>

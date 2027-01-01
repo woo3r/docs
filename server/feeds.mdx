@@ -1,0 +1,58 @@
+---
+title: "Social feeds"
+description: "Post new videos, pins, reviews, episodes and game news from the places you follow."
+icon: "rss"
+---
+
+import { Discord, Cure, Box, Text, Rule, Buttons } from "/snippets/discord.jsx";
+
+Eight feeds that work the same way: add what you follow, pick a channel, and cure posts whatever comes next. It checks every 4 minutes, or every 2 with [Premium](https://curebot.site/premium).
+
+| Feed | What to paste | cure posts |
+| --- | --- | --- |
+| **YouTube** | A channel link or @handle | New videos |
+| **TikTok** | An @username or profile link | New videos |
+| **Pinterest** | A board's link, like `pinterest.com/name/board` | New pins on that board |
+| **Letterboxd** | A username or profile link | Films they log and review |
+| **AniList** | A username or profile link | What they watch and read |
+| **Podcasts** | A Spotify or Apple Podcasts link, a show's name, or its RSS link | New episodes |
+| **Steam** | A game's name or store link | Announcements and patch notes |
+| **Bluesky** | A handle or profile link | New posts, with their pictures |
+
+## Add one
+
+Open it under **Dashboard → Feeds**, press **Add**, then choose:
+
+| Setting | What it does |
+| --- | --- |
+| **Channel** | Where posts go |
+| **Style** | A card that looks like the app, a compact card, plain text or your own [design](/studio/messages) |
+| **Line above** | Your words over the card |
+| **Ping these roles** | Up to five. Nobody's pinged until you turn this on |
+| **Only posts with** | Skips everything without one of your words |
+| **Skip posts with** | Skips posts with a word, like *sponsored* |
+
+**Post a test** shows how it'll look, without pinging anyone.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Text>{`-# Patch notes, <t:23 December 2026>
+        ## [Balance patch 14.2](#)
+        Fixes for matchmaking, two new maps, and a slower rocket.`}</Text>
+      <Rule />
+      <Text>{`**Rocket Diner**
+        -# On Steam`}</Text>
+      <Buttons items={["Read the patch notes ↗", "Store page ↗"]} />
+    </Box>
+  </Cure>
+</Discord>
+
+## Good to know
+
+- **Adding a feed posts nothing.** cure learns what's already out, and starts with the next one.
+- **Activity** lists what was posted, and why something was skipped.
+- **Pause** keeps the settings and stops the posts.
+- A server can follow 50 things across these feeds.
+
+For live streams, use [Twitch](/server/twitch) or [Kick](/server/kick). For new music, use [Discography](/server/discography).

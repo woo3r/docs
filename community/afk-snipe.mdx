@@ -1,0 +1,60 @@
+---
+title: "AFK, pings and snipe"
+description: "Tell people you're away, see who pinged you, and bring back a deleted message."
+icon: "moon"
+---
+
+import { Discord, You, Cure, Box, Text, Rule, Buttons, Mention } from "/snippets/discord.jsx";
+
+## AFK
+
+Go AFK with `/community afk`, and add a reason if you like. When someone pings you, cure tells them you're away. Send any message to come back.
+
+<Discord>
+  <Cure used="/community afk">
+    <Box>
+      <Text>{`<@𝒟itto⁵>, you're AFK: making dinner`}</Text>
+    </Box>
+  </Cure>
+  <You>that was good</You>
+  <Cure reply="that was good">
+    <Box>
+      <Text>{`<:wave:> welcome back **𝒟itto⁵**, you were afk for **42m**`}</Text>
+    </Box>
+    <Buttons items={["View mentions"]} />
+  </Cure>
+</Discord>
+
+**View mentions** lists the pings you missed. You can have them sent another way, and set a default reason, under [Me → AFK](/you/me-page#afk).
+
+## Who pinged me?
+
+`@cure pings` shows who mentioned you in the last two hours, where, and what they said. It's the quickest way to find a ghost ping.
+
+## Snipe
+
+`@cure snipe` brings back what was just deleted in the channel. Messages are kept for **two hours**, then gone.
+
+<Discord>
+  <You who="ender"><Mention>@cure</Mention> snipe</You>
+  <Cure who="ender" reply="@cure snipe">
+    <Box>
+      <Text>{`**Deleted message**
+        **i miss you** <t:12 seconds ago>`}</Text>
+      <Rule />
+      <Text>{`ok who changed the wheel to only say ramen`}</Text>
+      <Rule />
+      <Text>{`-# Deleted message 1 of 3, expires after 2 hours`}</Text>
+    </Box>
+  </Cure>
+</Discord>
+
+| Run | Shows |
+| --- | --- |
+| `@cure snipe` | The last deleted message |
+| `@cure snipe 3` | The third most recent, up to 10 |
+| `@cure snipe edit` | What a message said before it was edited |
+| `@cure snipe reaction` | The last reaction someone took off |
+| `@cure clearsnipe` | Forgets all of it in this channel. Needs **Manage Messages** |
+
+<Note>[Donators](/start/perks) can turn on **Snipe protection**, and their messages never show up here.</Note>

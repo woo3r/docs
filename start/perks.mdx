@@ -1,26 +1,25 @@
 ---
 title: "Donator perks"
-description: "Personal extras for people who support cure. Nothing that keeps a server safe is ever behind them."
+description: "What donators and Supporters get. Nothing that keeps a server safe is ever behind them."
 icon: "gem"
 ---
 
-Donating unlocks extras for **you**, in every server. Moderation, security, tickets, backups and every server setting stay free for everyone.
+import { Discord, Cure, Picture } from "/snippets/discord.jsx";
+
+Donating any amount unlocks extras for **you**, in every server. Supporter is a paid tier with everything donators get, and more. Moderation, security, tickets, backups and the settings that keep a server safe stay free for everyone.
 
 <CardGroup cols={2}>
-  <Card title="Rank card studio" icon="id-card">
-    Your own background, every colour, twelve fonts, overlays and animated effects.
+  <Card title="Every card template" icon="images">
+    Cassette, Trophy, Terminal and all the others. See [what's free](/you/cards#whats-free).
   </Card>
-  <Card title="Profile card" icon="address-card">
-    Extra layouts (minimal, terminal, poster), every colour, custom artwork and animated effects.
+  <Card title="Cards that move" icon="play">
+    Layers slide, fade or type themselves out, and GIFs play. See [how to make one](/you/cards#make-it-move).
   </Card>
-  <Card title="Snipe protection" icon="eye-slash">
-    Your deleted and edited messages never show up in snipe.
+  <Card title="Your own pictures" icon="upload">
+    Upload pictures for your [cards](/you/cards) instead of using links.
   </Card>
-  <Card title="Your own AFK reply" icon="moon">
-    Write what cure says when someone pings you while you're away.
-  </Card>
-  <Card title="More Liked Songs" icon="heart">
-    Queue up to 500 of your Spotify Liked Songs at once instead of 100.
+  <Card title="More Ask cure" icon="comments">
+    350 points a day for Ask cure instead of 100.
   </Card>
   <Card title="Personal prefix" icon="terminal">
     A prefix only you use, in every server.
@@ -28,20 +27,68 @@ Donating unlocks extras for **you**, in every server. Moderation, security, tick
   <Card title="Ghost voice rooms" icon="ghost">
     Hide your temporary voice room from the channel list.
   </Card>
-  <Card title="Giveaway win DMs" icon="envelope">
-    Get a DM when you win, even where the server has them off.
-  </Card>
-  <Card title="Personal cards" icon="images">
-    More layouts and animated effects for your level-up, now playing and stats cards.
-  </Card>
-  <Card title="More Ask cure" icon="comments">
-    1,200 points a day for Ask cure instead of 500.
-  </Card>
-  <Card title="20 Twitch streamers" icon="twitch">
-    Servers you own can follow 20 streamers in Twitch alerts instead of 5.
-  </Card>
 </CardGroup>
 
-See every perk and how to get them at [curebot.site/premium](https://curebot.site/premium). Perks are set up on your [Me page](/you/me-page) and the **Perks** page of the dashboard.
+## Compare the tiers
+
+| | Free | Donator | Supporter |
+| --- | --- | --- | --- |
+| **Image editor for your cards** | Yes | Yes | Yes |
+| **Your own AFK reply** | Yes | Yes | Yes |
+| **Everything on [rank cards](/you/cards#rank)** | Yes | Yes | Yes |
+| **Every template for your other cards** | No | Yes | Yes |
+| **Moving cards besides rank** | No | Yes | Yes |
+| **Your own prefix** | No | Yes | Yes |
+| **Ghost voice rooms** | No | Yes | Yes |
+| **Snipe protection** | No | No | Yes |
+| **Giveaway win DMs** | No | No | Yes |
+| **[GIF gallery](/you/media#your-gif-gallery)** | No | No | 30 GIFs, up to 10 MB each |
+| **[tomp3 and transcribe](/you/media#voice-messages) in any server or DM** | No | No | Yes |
+| **[Background removal](/you/media#remove-a-background) in any server or DM** | No | No | 100 a day |
+| **Ask cure points a day** | 100 | 350 | 750 |
+| **Pictures you send Ask cure a day** | None | None | 30 |
+| **[Copy Script](/reference/personal)** | No | No | Yes |
+| **Pictures you upload for cards** | None | 50 | 100 |
+| **[Your own fonts](/you/cards#your-own-fonts)** | None | 10 | 25 |
+| **Card designs you keep** | 10 | 50 | 100 |
+| **Cards you share** | 10 | 50 | 100 |
+| **Saved designs** | 300 | 300 | 500 |
+| **[Pay and energy in Saint Wren's](/community/city#premium)** | | +10% and +1 | +10% and +1 |
+| **[Things to wear in Saint Wren's](/community/city#premium)** | | 3 | 6 |
+| **[Outfits kept in Saint Wren's](/community/city#premium)** | | | 3 |
+| **Reminders at once** | 25 | 25 | 50 |
+| **Wheels** | 12 | 12 | 30 |
+
+<Note>Supporter isn't on sale yet. If you were a donator before the tiers arrived in December 2026, you keep snipe protection and giveaway win DMs.</Note>
+
+See the tiers for you and your server at [curebot.site/premium](https://curebot.site/premium). Perks are set up on your [Me page](/you/me-page) and the **Your perks** page of the dashboard, where each tier has its own card. Pick **Premium** there to see what it gives each of your servers.
+
+## Get perks by voting
+
+[Vote for cure](https://curebot.site/dashboard/votes) and each vote gives you a credit, plus 50 more Ask cure points that day. Spend credits on a day of perks:
+
+| Perk | Credits for a day |
+| --- | --- |
+| **Donator** | 3 |
+| **Supporter** | 8 |
+| **Premium**, for one server | 12 |
+
+Days add up, to 7 at most. Voting every day also gives a bonus: 3 credits after 7 days in a row, 10 after 30 and 25 after 100.
+
+## What it looks like
+
+<Tabs>
+  <Tab title="Profile: Poster">
+    <Discord><Cure who="reki" used="/discover profile view"><Picture src="/images/cards/profile-poster.webp" alt="A profile card in the Poster layout" width={300} /></Cure></Discord>
+  </Tab>
+  <Tab title="Level-up: Trophy">
+    <Discord><Cure><Picture src="/images/cards/levelup-trophy.webp" alt="A level-up card with the level engraved on a cup" /></Cure></Discord>
+  </Tab>
+  <Tab title="Stats: Trading card">
+    <Discord><Cure used="/stats"><Picture src="/images/cards/stats-trading.webp" alt="A stats card drawn as a trading card" width={300} /></Cure></Discord>
+  </Tab>
+</Tabs>
+
+Every layout is on the [your cards](/you/cards) page.
 
 <Note>Perks belong to you, not to a server. A server owner can't use them to get around permissions.</Note>

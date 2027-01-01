@@ -17,7 +17,9 @@ It looks for things like:
 - Missing log channels, or Discord's own safety settings left off
 - Workflows and auto-replies that point at deleted channels or roles
 
-{/* screenshot: server-audit — the result of /server audit in a test server */}
+<Frame caption="The same check in Content & tools → Server tools → Health check. It runs each time you open the page.">
+  <img src="/images/screenshots/health-check.png" alt="The Health check tab listing findings by how serious they are" />
+</Frame>
 
 Each finding has a severity (*critical*, *high*, *medium*, *info*) and an explanation. Fix critical ones before handing out staff roles. Some findings offer a fix button: read what it will change first. Nothing is fixed automatically.
 
@@ -29,11 +31,32 @@ A backup is a snapshot of your server's **structure**: roles, channels, categori
 | --- | --- |
 | `/server backup action:create` | Take a snapshot now |
 | `/server backup action:list` | See your snapshots |
+| `@cure backup preview` and an ID | Compare a snapshot with the server now |
+| `@cure backup restore`, an ID and what to restore | Put back `config`, `roles`, `channels` or `all` |
+| `@cure backup schedule weekly` | Take one by itself. `daily` and `off` work too |
 
-Scheduled backups can be turned on in **Automation → Server tools**.
+<Frame caption="Backups, with one made by hand and one from the weekly schedule.">
+  <img src="/images/screenshots/backups.png" alt="The Backups tab with a schedule and two saved backups" />
+</Frame>
+
+### Restore one
+
+1. Open **Content & tools → Server tools → Backups** and press **Restore** on a snapshot.
+2. Pick what to bring back: **cure settings only**, **Roles only**, **Channels only** or everything.
+3. Check the differences, then confirm. This needs **Administrator**.
 
 <Note>Backups hold the server's layout, not messages. Discord doesn't let bots restore deleted messages.</Note>
 
 ## Incident mode
 
-`/security incident` puts the server in incident mode during an active attack: cure records everything and tightens its responses until you end it. For one switch that locks everything, see [lockdown](/security/lockdown).
+<Frame caption="Lockdown & incidents → Incident mode.">
+  <img src="/images/screenshots/incident-mode.png" alt="The Incident mode tab with a reason field and a start button" />
+</Frame>
+
+Incident mode is for an attack you want to slow down without locking your channels. Start it with `/security incident`, or in **Dashboard → Security → Lockdown & incidents → Incident mode**. It needs **Administrator**.
+
+- cure takes a backup first.
+- The verification level goes to High, and invites are paused.
+- Anyone who still joins gets a **quarantine** role.
+
+Ending it puts the verification level and invites back. To lock channels as well, use [lockdown](/security/lockdown).

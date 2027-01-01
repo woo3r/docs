@@ -4,18 +4,24 @@ description: "Post as a webhook, let other apps post into your channels, and sen
 icon: "webhook"
 ---
 
-import { Discord, Cure, Box, Line, Quote } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text, Rule } from "/snippets/discord.jsx";
 
 **Dashboard → Content & tools → Webhooks** has four tabs:
 
 | Tab | What it's for |
 | --- | --- |
-| **Server webhooks** | Make, rename and delete your server's own Discord webhooks |
-| **Send as webhook** | Post or edit a message under any name and picture |
 | **Incoming** | A link other apps (Ko-fi, GitHub, your game server) post to, and cure puts it in a channel |
 | **Outgoing** | cure tells your own app when something happens, like a member joining |
+| **Server webhooks** | Make, rename and delete your server's own Discord webhooks, and spot ones nobody remembers making |
+| **Messages** | Build messages with embeds and buttons, keep them, send them as a webhook and edit them later |
 
-<Note>cure needs the **Manage Webhooks** permission for the first two tabs. Incoming and outgoing webhooks work without it. Anyone with Automation access in [dashboard access](/start/dashboard-access) can use this page.</Note>
+<Frame caption="The Webhooks page, on the Incoming tab.">
+  <img src="/images/screenshots/webhooks.png" alt="The Webhooks page" />
+</Frame>
+
+Each list opens one webhook at a time, with its settings on the left and a live preview on the right. Incoming and outgoing webhooks also have a **Security** part and a **History** part.
+
+<Note>cure needs the **Manage Webhooks** permission for **Server webhooks** and **Messages**. Incoming and outgoing webhooks work without it. Anyone with Automation access in [dashboard access](/start/dashboard-access) can use this page.</Note>
 
 ## Server webhooks
 
@@ -23,31 +29,63 @@ These are your server's normal Discord webhooks, the same ones in **Server Setti
 
 <Steps>
   <Step title="Make one">
-    Give it a name, pick a channel and press **Make**.
+    Press **New webhook**, give it a name, pick a channel and press **Create**.
   </Step>
   <Step title="Change it">
-    Open it to change its name, picture or channel.
+    Open it to change its name, picture or channel. The preview shows how its messages look.
   </Step>
   <Step title="Use it">
-    Press **Send** to post through it here, or copy its URL from Discord for another app.
+    Press **Send as it** to post through it here, or copy its URL from Discord for another app.
   </Step>
 </Steps>
 
 <Warning>Anyone with a webhook's URL can post through it. If a URL leaks, delete the webhook and make a new one.</Warning>
 
-## Send as webhook
+cure marks a webhook with **Check it** when nobody is listed as making it, another bot made it, the person who made it has left the server, or an app made it (so its URL may be kept outside Discord). Webhooks cure made are never marked. If nobody in the server uses a marked webhook, delete it.
 
-Post a message that looks like it came from someone else: an announcer, a character, your brand. Pick the webhook, then:
+## Messages
 
-- **Name for this message** and **Picture for this message**: change how it looks just this once. Leave them empty to use the webhook's own.
-- **Message**: plain text, or a design from [Message Studio](/studio/messages) starting with `{embed}`. The preview beside it updates as you type.
-- **Edit a message instead**: paste the link to a message this webhook sent, and cure changes it rather than posting a new one. This is the easiest way to keep a rules or info post up to date.
+Build a message, keep it, and post it as one of your webhooks under any name and picture: an announcer, a character, your brand. Saved messages stay on the dashboard, so a rules or info post can be changed months later. A server can keep 50.
+
+Press **New message** and pick a starting point (a quest board, a boarding pass, a museum label, a missing poster or a newspaper front page), or start blank. Each message has three parts.
+
+### Message
+
+The [Message Studio](/studio/messages) builder, showing your webhook's name and picture. Click any part to change it.
+
+- Up to ten embeds, each with an author, title, link, description, colour, up to 25 fields (inline or full width), a thumbnail, a large image, a footer and a timestamp.
+- Buttons and dropdowns under the embeds, or a Components V2 layout with containers, sections, images and dividers instead.
+- Copy, move up and move down on every embed and field.
+- Markdown, mentions, custom emoji and [variables](/studio/scripts) work everywhere.
+
+<Note>Buttons that do something, and dropdowns, only work through webhooks cure made. Through any other webhook, every button has to be a link. cure tells you before you send.</Note>
+
+### Send
+
+- **Send as**: the webhook it goes through.
+- **Name** and **Picture**: how it looks this time. Leave them empty to use the webhook's own.
+- **Post title**: for webhooks in a forum, where every message starts a post.
+- **In a thread**: paste a thread's link to post inside it.
+- **Mentions can ping**: nobody (the default), members and roles, or everyone too. Pinging everyone needs the **Mention @everyone** permission.
+
+The preview here is drawn by cure itself, with variables filled in, and underneath it cure checks every Discord limit: 2,000 characters of text, 6,000 across all embeds, 256 for a title, 1,024 for a field, five rows of buttons and so on. **Send** stays off until the message fits.
+
+Every send is listed under **Edit a sent message**. Press **Edit this one**, change the message, and **Save the edit** changes it in Discord. To change a message cure didn't keep, paste its link into **Open any message it sent**. It opens in the builder, ready to edit.
+
+### JSON
+
+- **Export** gives the message in Discord's own JSON, as a file, or as a Discohook link.
+- **Import** takes Discord JSON, a Discohook backup or a discohook.app link, and opens it in the builder. Buttons that ran another bot's code are left out, and cure says which.
 
 <Discord>
-  <Cure name="my Ailment">
+  <Cure name="The museum">
     <Box>
-      <Line big>Movie night is back</Line>
-      <Line>Friday at 8 PM in the cinema stage. Bring snacks.</Line>
+      <Text>{`## Untitled (argument about soup)
+        -# Four members, 1,206 messages. Winter 2026.`}</Text>
+      <Rule />
+      <Text>{`What starts as a question about lunch becomes, by message 300, a study of loyalty.`}</Text>
+      <Rule />
+      <Text>{`-# On loan from #the-ward. Please don't touch the exhibit.`}</Text>
     </Box>
   </Cure>
 </Discord>
@@ -58,15 +96,26 @@ An incoming webhook is a private link. Whatever another app POSTs to it, cure po
 
 <Steps>
   <Step title="Make one">
-    In **Incoming**, give it a name (like Ko-fi) and pick the channel it posts in. Press **Make**.
+    In **Incoming**, press **New incoming webhook**. Pick a starting point under **Start from** (Ko-fi, GitHub, Patreon, Stripe, Uptime Kuma or Plain JSON), pick the channel it posts in and press **Create**.
   </Step>
   <Step title="Copy its URL">
-    It looks like `https://curebot.site/api/hooks/3f9a1c2b7d4e/…`. Paste it into the other app wherever it asks for a webhook URL.
+    Open **Security** and copy the URL. It looks like `https://curebot.site/api/hooks/3f9a1c2b7d4e/…`. Paste it into the other app wherever it asks for a webhook URL.
+  </Step>
+  <Step title="Turn on its check">
+    Still in **Security**, pick the app under **Check who sent it** and paste the secret it gave you. See [Check who sent it](#check-who-sent-it).
   </Step>
   <Step title="Choose what it posts">
-    Open the webhook and fill in **What to post**. Leave it empty to start; see the options below.
+    Back in **Message**, change **What to post**. The preview uses **Sample body**, and the fields under **From the sample** drop into the message when you press them. **Post the sample** posts it in the channel for real.
   </Step>
 </Steps>
+
+### See what the app sends
+
+Not sure which fields an app sends? Under **Sample body**, press **Listen for a test**, then use the app's own test button (Ko-fi, GitHub and Stripe all have one).
+
+For two minutes cure catches whatever reaches the URL and posts nothing. The request's JSON and headers show on the page, with secrets like tokens and signatures hidden. Press **Use as the sample** and its fields appear under **From the sample**, ready to drop into the message.
+
+It also says whether the request would pass your sender check, so you can test the check before it turns anything away. It works while the webhook is switched off, too.
 
 ### What it posts
 
@@ -75,13 +124,13 @@ An incoming webhook is a private link. Whatever another app POSTs to it, cure po
     Write the message with `{body.…}` for anything in what the app sends. If Ko-fi sends:
 
     ```json
-    { "from_name": "Ivan", "amount": "5.00", "message": "love the server!" }
+    { "from_name": "kennicklmao", "amount": "5.00", "currency": "GBP", "message": "love the server!" }
     ```
 
     then this in **What to post**:
 
     ```
-    ☕ **{body.from_name}** bought us a coffee ({body.amount})
+    **{body.from_name}** sent {body.amount} {body.currency} on Ko-fi
     > {body.message}
     ```
 
@@ -89,12 +138,12 @@ An incoming webhook is a private link. Whatever another app POSTs to it, cure po
 
     <Discord>
       <Cure name="Ko-fi">
-        <Line>☕ <b>Ivan</b> bought us a coffee (5.00)</Line>
-        <Quote>love the server!</Quote>
+        <Text>{`**kennicklmao** sent 5.00 GBP on Ko-fi
+          > love the server!`}</Text>
       </Cure>
     </Discord>
 
-    Nested fields use dots, like `{body.user.name}`. A [Message Studio](/studio/messages) design starting with `{embed}` works too, and `{hook.name}` is the webhook's name.
+    Nested fields use dots, like `{body.user.name}`, and lists use numbers, like `{body.items.0.name}`. `{header.x-github-event}` reads one of the request's headers (never signatures or tokens). A [Message Studio](/studio/messages) design starting with `{embed}` works too, and `{hook.name}` is the webhook's name.
   </Tab>
   <Tab title="Discord-shaped">
     Leave **What to post** empty. If the app already sends Discord's own shape (`content` and `embeds`), cure posts it as it is. Many apps have a "Discord" option that sends exactly this.
@@ -116,7 +165,7 @@ Copy your incoming webhook's URL from the dashboard and replace the example URL 
 ```bash
 curl -X POST "https://curebot.site/api/hooks/<id>/<secret>" \
   -H "content-type: application/json" \
-  -d '{"from_name": "Ivan", "amount": "5.00", "message": "testing"}'
+  -d '{"from_name": "kennicklmao", "amount": "5.00", "message": "testing"}'
 ```
 
     Use this version on macOS, Linux, WSL or Git Bash. Keep each `\` at the end of its line, with no spaces after it.
@@ -127,7 +176,7 @@ $request = @{
   Method = "Post"
   Uri = "https://curebot.site/api/hooks/<id>/<secret>"
   ContentType = "application/json"
-  Body = '{"from_name": "Ivan", "amount": "5.00", "message": "testing"}'
+  Body = '{"from_name": "kennicklmao", "amount": "5.00", "message": "testing"}'
 }
 Invoke-RestMethod @request
 ```
@@ -138,7 +187,7 @@ Invoke-RestMethod @request
 ```batch
 curl.exe -X POST "https://curebot.site/api/hooks/<id>/<secret>" ^
   -H "content-type: application/json" ^
-  -d "{\"from_name\": \"Ivan\", \"amount\": \"5.00\", \"message\": \"testing\"}"
+  -d "{\"from_name\": \"kennicklmao\", \"amount\": \"5.00\", \"message\": \"testing\"}"
 ```
 
     Use this version in Windows `cmd.exe`. Keep each `^` at the end of its line, with no spaces after it.
@@ -150,6 +199,7 @@ The reply says what happened:
 | Answer | Means |
 | --- | --- |
 | `200` | Posted |
+| `401` | Its check is on and the signature or token didn't match |
 | `404` | Wrong URL, or it was replaced with **New URL** |
 | `403` | The webhook is turned off |
 | `410` | Its channel was deleted. Pick another |
@@ -157,9 +207,23 @@ The reply says what happened:
 | `429` | More than 30 posts in a minute. Slow down |
 | `502` | Discord refused the message. Check cure can post in that channel |
 
-### Keep it safe
+### Check who sent it
 
-The URL is the password. If it leaks, open the webhook and press **New URL**: the old one stops working at once. A server can have 25 incoming webhooks.
+On its own, the URL is the password. Turn on a check and a leaked URL isn't enough: each request also needs the app's own signature or token, and requests without it get `401`.
+
+| Check | What cure looks at | Where the secret comes from |
+| --- | --- | --- |
+| **GitHub** | `X-Hub-Signature-256` | The webhook's **Secret** in the repository's settings. Set the content type to `application/json` |
+| **Stripe** | `Stripe-Signature`, no older than 5 minutes | The endpoint's signing secret, starting with `whsec_` |
+| **Patreon** | `X-Patreon-Signature` | The secret beside the webhook in the Patreon portal |
+| **Ko-fi** | `verification_token` in the body | **More**, then **API**, on Ko-fi |
+| **Header** | A header you name, like `x-webhook-token` | Any secret you make up. In Uptime Kuma, add it under **Additional headers** |
+
+If a URL leaks anyway, open **Security** and press **New URL**: the old one stops working at once. A server can have 25 incoming webhooks.
+
+### History
+
+**History** keeps the last 50 requests for each webhook, for 30 days: when it came, whether it posted, why not if it didn't, and what was sent. Emails, tokens, card details and similar fields are hidden before anything is kept. The list shows how many requests were turned away since the last one that got through.
 
 ## Outgoing webhooks
 
@@ -172,8 +236,8 @@ An outgoing webhook sends your server's events to your own app, as JSON.
   <Step title="Copy the secret">
     Each webhook has a secret. Your app uses it to check a request really came from cure (see below).
   </Step>
-  <Step title="Press Test">
-    cure sends a `test` event and shows what your app answered.
+  <Step title="Press Send a test">
+    cure sends a `test` event and shows what your app answered. To test one event, pick it beside **What cure sends** and press **Send this as a test**. Your app gets that event's real fields with made-up values, and `x-cure-delivery` is `test`.
   </Step>
 </Steps>
 
@@ -202,7 +266,7 @@ A `POST` with this body:
   "guildId": "1200000000000000000",
   "sentAt": "2026-11-22T16:12:00.000Z",
   "data": {
-    "user": { "id": "1300000000000000000", "username": "zerocluexo", "displayName": "in the pool", "bot": false },
+    "user": { "id": "1300000000000000000", "username": "zerocluexo", "displayName": "𝒟itto⁵", "bot": false },
     "memberCount": 192,
     "accountCreatedAt": "2021-10-24T09:30:00.000Z"
   }
@@ -215,6 +279,7 @@ and these headers:
 | --- | --- |
 | `x-cure-event` | The event's name |
 | `x-cure-signature` | `sha256=` and an HMAC of the body, made with your secret |
+| `x-cure-delivery` | `live`, `test`, or `resend` when it's sent again from the history |
 
 ### Check the signature
 
@@ -309,7 +374,7 @@ Keep the secret server-side. These helpers verify authenticity, not replay prote
 
 ### When your app doesn't answer
 
-- Answer within **5 seconds** with any `2xx`. Anything else counts as a failure, and the dashboard shows the last answer or error.
-- Failed events aren't sent again.
-- After **20 failures in a row**, cure turns the webhook off. Fix your app, then turn it back on.
+- Answer within **5 seconds** with any `2xx`. Anything else counts as a failure, including redirects, which cure doesn't follow.
+- **History** keeps the last 50 deliveries for 30 days, with the body cure sent and the start of what your app answered. Open a failed one and press **Send it again** to resend the same body, signed with the current secret.
+- After a number of failures in a row (**Pause after**: 5, 10, 20 or 50, with 20 to start), cure pauses the webhook and says why. Tests don't count. Fix your app, then press **Turn back on**.
 - Addresses on private networks (like `localhost` or `192.168.…`) are refused. A server can have 10 outgoing webhooks.

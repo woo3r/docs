@@ -6,27 +6,45 @@ icon: "gauge"
 
 The dashboard at [curebot.site/dashboard](https://curebot.site/dashboard) is where you decide how cure behaves in each server. Sign in with Discord and you'll see the servers you can manage.
 
-{/* screenshot: dashboard-servers — the server picker at https://curebot.site/dashboard after signing in */}
+<Frame caption="The dashboard's home page. Each server shows if anything needs you.">
+  <img src="/images/screenshots/dashboard-servers.png" alt="The home page with three servers" />
+</Frame>
+
+## Before you choose a server
+
+- **Games** opens [the hub](https://curebot.site/hub), where the [games](/community/games) and [music](/music/playing) are. To change which games a server allows, select the server first and open **Activities → Games**.
+- **Me** opens [your personal settings](/you/me-page).
+- **Receipts** and **Payments** are in the same profile card. See [receipts and payments](/you/me-page#receipts-and-payments) for how to save a receipt or finish paying early.
+
+- **More than one Discord account?** Your profile card keeps several signed in on the same device and switches between them. **Log out** signs out only the one you're using.
 
 ## How it's laid out
 
-**Ask cure** sits at the top of the sidebar. Below it, pages are grouped by what they're for. Open or close a group, and pin the pages you use most.
+**Ask cure** sits at the top of the sidebar, with the pages you opened last under it. The rest are grouped by what they're for. Open or close a group, and pin the pages you use most.
+
+- **Change server**: press the server's name. You stay on the same page.
+- **Search**: press Ctrl K, or ⌘ K on a Mac, to find a page, a setting, a server or one of your chats.
+- **Make room**: the button beside the search shrinks the sidebar to icons.
 
 | Group | Pages |
 | --- | --- |
 | **Server** | Overview, Analytics, History, Presets and templates |
-| **Bot** | Bot settings, Bot profile, Command access, Dashboard access |
-| **Moderation** | Member lookup, Punishments, Jail & honeypots |
+| **Bot** | Bot settings, Bot profile, Command access, Permissions, Dashboard access |
+| **Moderation** | Member lookup, Punishments, Jail & honeypots, Logging |
 | **Security** | Verification, Automod, Anti-spam, Image filter, Antiraid, Antinuke, Lockdown & incidents |
-| **Support** | Tickets, Modmail, Appeals |
+| **Support** | Tickets, Modmail, Appeals, Staff |
 | **Members** | Greetings, Roles, Voice rooms |
-| **Engagement** | Levels, Giveaways, Starboard, Confessions, Quotes |
-| **Activities** | Music, Games, Calls, Calendar, Lookups |
-| **Automation** | Workflows, Custom commands, Autoresponders, Autoreactions, Timers |
-| **Content & tools** | Designs, Forms, Channels, [Webhooks](/studio/webhooks), Server tools ([vanity rewards](/community/vanity-rewards)) |
-| **Feeds** | Twitch (more sources are coming) |
+| **Engagement** | Levels, Giveaways, Starboard, Confessions, Quotes, Question of the day |
+| **Activities** | Music, Games, UwU, Calls, Calendar, Lookups |
+| **Automation** | Workflows, Custom commands, Autoresponders, Autoreactions, Auto-threads, Timers |
+| **Content & tools** | Designs, Forms, Channels, [Webhooks](/studio/webhooks), Server tools, Emoji Sorta |
+| **Feeds** | Twitch, Kick, Discography, Crypto, Auto PFPs & banners, YouTube, TikTok, Pinterest, Letterboxd, AniList, Podcasts, Steam, Bluesky |
 
 The **Overview** lists anything that needs attention first, like a channel cure can't post in any more. Tickets, Modmail and Lockdown update live, so new tickets and messages show up without reloading.
+
+<Frame caption="A server's Overview.">
+  <img src="/images/screenshots/server-overview.png" alt="The Overview with what needs attention, four numbers and a chart" />
+</Frame>
 
 Press <kbd>Ctrl</kbd> <kbd>K</kbd> to search every setting by name.
 
@@ -42,8 +60,18 @@ Staff without Manage Server see only the pages their roles allow. See [Dashboard
 
 Every change is recorded in **Server → History**: who changed what, and when, including changes made with Ask cure. You can see the before and after of each setting before you undo it.
 
-{/* screenshot: dashboard-history — Server → History in the dashboard, with a few changes listed */}
+<Frame caption="History: who changed what, newest first.">
+  <img src="/images/screenshots/dashboard-history.png" alt="The History page with changes by three people" />
+</Frame>
+
+**Undo** restores the settings before a change, and needs **Administrator**. The **Avatars** tab keeps old profile pictures cure has seen, unless a member turned that off.
+
+## Notifications
+
+The bell at the top shows changes other people make, security alerts and problems, like a log channel that was deleted. Under **Bot settings → Notifications** you can post them in a channel too.
 
 ## Your own settings
 
 The **Me** page (top-right menu → Me) is about you, not a server: your profile card, linked accounts, privacy, AFK and how your music looks. See [your settings](/you/me-page).
+
+**Settings** (your picture → Settings) changes how the dashboard looks for you: its colours, background, icons, charts, typeface and size. **Cursor** swaps your mouse pointer for cure's hands or cat paws, in colours you choose, and can use it on the website too.

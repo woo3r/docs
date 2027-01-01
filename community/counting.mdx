@@ -1,0 +1,54 @@
+---
+title: "Counting"
+description: "A channel where members count up together, one number each."
+icon: "calculator"
+---
+
+import { Discord, You, Cure, Box, Text, Mention } from "/snippets/discord.jsx";
+
+One person says 1, the next says 2. A wrong number starts the count again. cure keeps the record.
+
+<Discord>
+  <You who="lulu">1286</You>
+  <You who="tae">1287</You>
+  <You who="miss"><Mention>@cure</Mention> counting stats</You>
+  <Cure who="miss" reply="@cure counting stats">
+    <Box>
+      <Text>{`**Counting in <#counting>**`}</Text>
+      <Text>{`Current count  **1,287**
+        Highest count  **1,902**
+        Successful counts  **4,115**
+        Resets  **6**
+        Last counter  <@𝙩𝙖𝙚>
+        -# Active since <t:1 September 2026>`}</Text>
+    </Box>
+  </Cure>
+</Discord>
+
+## Set it up
+
+**Dashboard → Content & tools → Channels → Counting**, or `@cure counting #counting`. A server has one counting channel.
+
+<Frame caption="The Counting tab, with today's count and the record at the top.">
+  <img src="/images/screenshots/counting.png" alt="The Counting tab with its rules" />
+</Frame>
+
+| Rule | Choices |
+| --- | --- |
+| **Numbers only** | Deletes messages that aren't a number |
+| **Accept maths** | `2+2`, `15/3`, `3×4` and `√16` count when they work out to the next number |
+| **Same person twice** | Ignore it, delete the message, or restart the count |
+| **Wrong number** | Ignore it, delete the message, or restart the count |
+| **Reactions** | One for a right number, one for a wrong one |
+| **Restart message** | What cure says when the count starts again |
+
+## Commands
+
+| Run | Shows |
+| --- | --- |
+| `@cure counting stats` | The count, the record and who went last |
+| `@cure counting leaderboard` | Who's counted the most here |
+| `@cure counting global` | The same, across every server with cure |
+| `@cure counting settings` | The rules. Changing them needs **Manage Channels** |
+
+<Tip>Want a gentler game? Set **Wrong number** to delete the message, so nobody can ruin a long run.</Tip>

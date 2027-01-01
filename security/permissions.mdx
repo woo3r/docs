@@ -4,7 +4,7 @@ description: "Decide who can use which cure commands, without handing out risky 
 icon: "key"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text, Rule } from "/snippets/discord.jsx";
 
 ## When you add cure
 
@@ -19,7 +19,7 @@ You can also add cure to your own Discord account instead of a server. That asks
 
 ## Staff roles
 
-Tell cure who your staff are in **Moderation → Punishment messages → Staff and limits**:
+Tell cure who your staff are in **Moderation → Punishments → Staff and limits**:
 
 - **Moderators** and **Administrators**: roles that can use cure's moderation commands without the Discord permission.
 - **Other staff**: anti-spam leaves them alone, and antinuke can take these roles away from someone it catches.
@@ -35,7 +35,7 @@ Some settings decide who holds power in the server, so only the server owner can
 - Antinuke administrators
 - [Dashboard access](/start/dashboard-access)
 
-`,settings` refuses them too, and when someone else resets settings or loads a settings file, these stay as they are.
+`@cure settings` refuses them too, and when someone else resets settings or loads a settings file, these stay as they are.
 
 ## Fake permissions
 
@@ -43,7 +43,7 @@ Only the server owner can change these. Discord's permissions are all-or-nothing
 
 | Run | To |
 | --- | --- |
-| `/roles fake grant role:@Trial permissions:ban_members` | Let a role use cure's commands that need that permission |
+| `/roles fake grant role:@intern permissions:ban_members` | Let a role use cure's commands that need that permission |
 | `/roles fake list` | See what's granted |
 | `/roles fake remove` or `clear` | Take it back |
 
@@ -64,18 +64,18 @@ Only the server owner can change these. Discord's permissions are all-or-nothing
     A rule that turns a command on wins over the server-wide mode. So with **Only chosen commands** on, a rule for `#music` that turns on `music` lets music run in that channel only.
   </Tab>
   <Tab title="Limit a command">
-    Keep one command to some channels, roles or members, like `,giveaway` for the Events team.
+    Keep one command to some channels, roles or members, like `/giveaway` for the Events team.
   </Tab>
 </Tabs>
 
-`,help`, `,settings` and `,command` always work, so nobody gets locked out. When cure refuses a command, it says which setting did it:
+`/general help`, `@cure settings` and `@cure command` always work, so nobody gets locked out. When cure refuses a command, it says which setting did it:
 
 <Discord>
-  <You>,play lofi</You>
-  <Cure>
+  <Cure used="/music play">
     <Box>
-      <Line>Only chosen commands run in this server, and <b>play</b> isn't one of them. <code>,command enable all</code> turns every command back on</Line>
-      <Small>An administrator can change this in the dashboard or with the command access settings.</Small>
+      <Text>{`<:deny:> Only chosen commands run in this server, and **play** isn't one of them. \`@cure command enable all\` turns every command back on`}</Text>
+      <Rule />
+      <Text>{`-# An administrator can change this in the dashboard or with the command access settings.`}</Text>
     </Box>
   </Cure>
 </Discord>
@@ -84,16 +84,31 @@ Only the server owner can change these. Discord's permissions are all-or-nothing
 
 | Run | To |
 | --- | --- |
-| `,command` | See what's off and every rule |
-| `,command disable ban` | Turn one command off everywhere |
-| `,command enable all` | Turn every command back on, and leave "only chosen" mode |
-| `,command disable all in #bots` | Turn everything off in one channel |
-| `,command enable music in #music` | Turn one command on in one channel |
-| `,command restrict giveaway to @Events` | Keep a command to a role, member or channel |
+| `@cure command` | See what's off and every rule |
+| `@cure command disable ban` | Turn one command off everywhere |
+| `@cure command enable all` | Turn every command back on, and leave "only chosen" mode |
+| `@cure command disable all in #bots` | Turn everything off in one channel |
+| `@cure command enable music in #music` | Turn one command on in one channel |
+| `@cure command restrict giveaway to @ringleader` | Keep a command to a role, member or channel |
 
-{/* screenshot: command-access — Dashboard → Bot → Command access with a rule limiting a command to one channel */}
+<Frame caption="Limit a command: quote works in two channels, and purge is for one role.">
+  <img src="/images/screenshots/command-access.png" alt="Command access on the Limit a command tab, with two limits" />
+</Frame>
 
 ## "Why can't they…?"
+
+<Frame caption="Bot → Permissions: pick a member or role to see what they can do, and where it comes from.">
+  <img src="/images/screenshots/permissions-explorer.png" alt="The Permissions page with a member search" />
+</Frame>
+
+**Dashboard → Bot → Permissions** answers the same questions without changing anything:
+
+| Tab | Shows |
+| --- | --- |
+| **Member or role** | Everything they can do, across the server or in one channel |
+| **Compare** | What one member can do that another can't |
+| **Explain** | Why someone can or can't use one permission, step by step |
+| **Channel map** | Every override on a channel, and whether it matches its category |
 
 cure can explain any permission question:
 

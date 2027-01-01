@@ -1,0 +1,40 @@
+---
+title: "Command aliases"
+description: "Give commands shorter names that fill in the rest for you."
+icon: "tag"
+---
+
+Give built-in commands extra names. You type an alias after `@cure` or your prefix; it doesn't become a slash command. `/customize alias add name:b command:ban` makes `@cure b` work like `@cure ban`. `/customize alias list` shows them all.
+
+An alias can also fill in arguments and flags for you, so a long command becomes a short one:
+
+| Alias | Runs | So typing | Runs |
+| --- | --- | --- | --- |
+| `@cure b` | `ban -delete 7` | `@cure b @em spamming` | `@cure ban @em spamming -delete 7` |
+| `@cure raid` | `ban {0} raiding -delete 7` | `@cure raid @em` | `@cure ban @em raiding -delete 7` |
+| `@cure gifsay` | `catsay --gif {}` | `@cure gifsay hi` | `@cure catsay --gif hi` |
+
+- `{}` is everything typed after the alias, `{0}` the first word, `{1}` the second. Without a placeholder, what's typed goes after the alias's own words.
+- Flags are added every time. If someone types the same flag themselves, theirs wins, so `@cure b @em -delete 1` deletes one day instead of seven.
+
+## Longer names and subcommands
+
+A name can be up to three words, and it can point straight at a subcommand. When you make one by typing, put `=` between the name and what it runs when the name has a space in it.
+
+| Alias | Runs | So typing | Runs |
+| --- | --- | --- | --- |
+| `@cure rg` | `role add` | `@cure rg @sukii Member` | `@cure role add @sukii Member` |
+| `@cure mod b` | `ban {0} -delete 7` | `@cure mod b @em` | `@cure ban @em -delete 7` |
+| `@cure btc price` | `crypto price bitcoin` | `@cure btc price` | `@cure crypto price bitcoin` |
+
+- A name can sit under a real command, like `@cure crypto btc`, as long as the second word isn't one of that command's own subcommands.
+- An alias can run another alias, up to five deep. cure refuses a change that would make aliases run each other in a loop.
+- When two names could match, the longest one wins, so `@cure mod b` beats `@cure mod`.
+
+## Who can use them
+
+The command an alias runs keeps its own permissions, cooldowns and limits, so an alias for `ban` still needs Ban Members. On top of that, `/customize alias roles` (or the dashboard) can limit an alias to up to ten roles. Administrators can always use every alias.
+
+Each server can have 100 aliases. `/customize alias view` shows what one runs, the route through any other aliases, who can use it, how often it's been used and who made it. `/customize alias rename` changes the name and keeps everything else.
+
+The easiest way to build one is **Dashboard → Automation → Custom commands → Aliases**. Pick the command and its usage shows up, its flags are one click away, and **Try typing** shows exactly what cure will run before you save.

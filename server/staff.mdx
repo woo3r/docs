@@ -4,7 +4,7 @@ description: "Run your staff team: departments and ranks, quotas, scores, breaks
 icon: "users"
 ---
 
-import { Discord, Cure, Box, Line, Small, Rule, Buttons, Mention } from "/snippets/discord.jsx";
+import { Discord, Picture, Cure, Box, Text, Rule, Buttons } from "/snippets/discord.jsx";
 
 Open **Dashboard → Support → Staff**. Staff managers need **Manage Server**, or the **Staff team** group in [dashboard access](/start/dashboard-access).
 
@@ -12,21 +12,26 @@ cure counts the work your staff already do (messages, moderation actions, ticket
 
 ## The page
 
-The Staff page has five tabs:
+The Staff page has these tabs:
 
 | Tab | What's in it |
 | --- | --- |
 | **Team** | Everyone on staff, who's on duty, on a break or on leave, and **Needs you**: leave requests, promotions and reviews waiting on a manager. Open anyone for their own page |
 | **Leaderboard** | Staff ranked by score for this week, this month, last week or last month |
+| **Metrics** | Things you count yourself, like events hosted |
 | **Coverage** | When staff are around, hour by hour, so you can spot the gaps |
 | **Reports** | Weekly and monthly reports, and a spreadsheet of the team's numbers |
 | **Settings** | One page per part: general, log channels, departments and ranks, promotions, quotas, scores, recognition, reviews, breaks, tracking and notifications |
 
+<Frame caption="The Team tab.">
+  <img src="/images/screenshots/staff-team.png" alt="The Staff page's Team tab with five people" />
+</Frame>
+
 ## Log channels
 
-In **Settings → Log channels**, choose a separate destination for leave requests, inactivity, rank changes, reviews, low ratings, fair-play flags, staff awards, missed quotas, coverage alerts and reports. Several logs can share a channel. **None** turns off that log; the notification switches still apply.
+In **Settings → Log channels**, choose a channel for leave requests, inactivity, rank changes, reviews, low ratings, fair-play flags, staff awards, missed quotas, coverage alerts and reports. Several logs can share a channel. **None** turns off that log; the notification switches still apply.
 
-Existing setups keep their old staff log destination for each category. A separate report channel is preserved too. Public promotion and award announcements keep their own settings.
+If you set staff logs up before this page existed, they keep going where they did. Public promotion and award posts have their own settings.
 
 ## Departments and ranks
 
@@ -50,24 +55,20 @@ Staff check theirs with `/staff quota`.
 <Discord>
   <Cure used="/staff stats">
     <Box>
-      <Line bold>in the pool</Line>
-      <Small>Moderation, Trial mod</Small>
-      <Rule />
-      <Line bold>This week</Line>
-      <Line>Messages <b>212</b></Line>
-      <Line>Moderation actions <b>14</b></Line>
-      <Small>9 warnings, 4 timeouts, 1 ban</Small>
-      <Line>Tickets closed <b>9</b></Line>
-      <Line>Score <b>412</b>, 1st of 5</Line>
-      <Rule />
-      <Line bold>Weekly quota</Line>
-      <Line>Moderation actions <b>14</b> of 10</Line>
-      <Line>Tickets closed <b>9</b> of 8</Line>
-      <Small>2 of 2 done, ends in 2 days</Small>
-      <Buttons items={["Open in dashboard"]} />
+      <Picture src="/images/cards/staff-iris.webp" alt="𝒟itto⁵'s week on the team: 212 messages, a score of 412, 14 moderation actions, 9 tickets closed, and both goals met" />
+      <Text>{`-# Quotas end <t:in 2 days>`}</Text>
+      <Buttons items={["Open in dashboard ↗"]} />
     </Box>
   </Cure>
 </Discord>
+
+### Your own metrics
+
+Track things cure can't see, like events hosted or trainings done. On the **Metrics** tab, make one with its own period and goals, then count it by hand, by command or from a [workflow](/studio/workflows).
+
+<Frame caption="Three custom metrics, each with its own period.">
+  <img src="/images/screenshots/staff-metrics.png" alt="The Metrics tab with three custom metrics" />
+</Frame>
 
 ### What counts
 
@@ -99,13 +100,13 @@ In **Settings → Promotions**, say what each rank asks for: days at the rank be
 <Discord>
   <Cure>
     <Box>
-      <Line bold>Promotion suggested</Line>
-      <Line><Mention>@in the pool</Mention> from Trial mod to <b>Moderator</b> in Moderation</Line>
-      <Small>30 days as Trial mod: 64 days</Small>
-      <Small>Met their last 4 quotas: 4 of 4 met</Small>
-      <Small>A weekly score of 300 on average: 386 on average</Small>
-      <Small>No confirmed flags in 30 days: None</Small>
-      <Buttons items={["Approve", "Deny", "Open in dashboard"]} />
+      <Text>{`**Promotion suggested**`}</Text>
+      <Text>{`<@𝙩𝙖𝙚> from Trial mod to **Moderator** in Moderation`}</Text>
+      <Text>{`-# 30 days as Trial mod: 64 days
+        -# Met their last 4 quotas: 4 of 4 met
+        -# A weekly score of 300 on average: 386 on average
+        -# No confirmed flags in 30 days: None`}</Text>
+      <Buttons items={[["Approve", "green"], "Deny", "Open in dashboard ↗"]} />
     </Box>
   </Cure>
 </Discord>
@@ -127,7 +128,7 @@ Staff see what their next rank needs with `/staff rank`.
 
 Turn on **reports** to get a weekly and monthly summary in a channel. `/staff report` shows the report so far.
 
-`/staff export` gives managers the team's numbers as a spreadsheet, for any period or the full quota and score history. With the `,staff export` prefix command, it comes by DM so the numbers don't land in a channel.
+`/staff export` gives managers the team's numbers as a spreadsheet, for any period or the full quota and score history. Type `@cure staff export` instead and it comes by DM, so the numbers don't land in a channel.
 
 ## Commands
 
@@ -135,7 +136,7 @@ Turn on **reports** to get a weekly and monthly summary in a channel. `/staff re
 | --- | --- |
 | `/staff stats` | See your stats this week, or a team member's (managers and leads) |
 | `/staff quota` | See how far along your quotas are |
-| `/staff break` and `/staff back` | Take a break and come back. `,break` and `,back` work too |
+| `/staff break` and `/staff back` | Take a break and come back. |
 | `/staff leave` | Ask for time off, like 3 days for exams |
 | `/staff shift` | Go on or off duty |
 | `/staff list` | See who's on duty, on a break or on leave |

@@ -4,9 +4,13 @@ description: "Give a role to members who rep your server, with its link in their
 icon: "award"
 ---
 
-import { Discord, Cure, Line, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Text } from "/snippets/discord.jsx";
 
 Members who rep your server get a role, and lose it when they stop. It's set up in **Dashboard → Content & tools → Server tools → Vanity rewards**.
+
+<Frame caption="Server tools → Vanity rewards.">
+  <img src="/images/screenshots/vanity-rewards.png" alt="The Vanity rewards tab" />
+</Frame>
 
 ## What counts as repping
 
@@ -41,7 +45,7 @@ With **Status**, cure looks for `/` and your vanity code. If your server has no 
 
 <Discord>
   <Cure>
-    <Line>Thanks for repping us, <Mention>@in the pool</Mention>! Here's 💎 500 gems.</Line>
+    <Text>{`Thanks for repping us, <@𝒟itto⁵>! Here's 💎 **500** gems.`}</Text>
   </Cure>
 </Discord>
 

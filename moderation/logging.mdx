@@ -1,43 +1,101 @@
 ---
 title: "Logging"
-description: "Send a record of what happens in your server to channels your staff can read."
+description: "A record of what happens in your server, in channels your staff can read."
 icon: "clipboard-list"
-noindex: true
 ---
 
-<Warning>Logging is turned off for now. Your saved log channels are kept and come back when it returns. The automod log and the moderation channel still work.</Warning>
+import { Discord, Cure, Box, Text, Rule } from "/snippets/discord.jsx";
 
-Logs answer "what happened here?": who deleted that message, who changed that role, when someone joined. cure posts each event to the channels you choose.
+Logs answer "what happened here?": who deleted that message, who changed that role, when someone joined.
+
+<Discord>
+  <Cure>
+    <Box>
+      <Text>{`-# Message deleted
+        <@i miss you>'s message was deleted in <#the-ward>`}</Text>
+      <Text>{`**Sent:** <t:4 minutes ago>
+
+        **Message**
+        > ok who changed the wheel to only say ramen`}</Text>
+      <Rule />
+      <Text>{`-# Message ID \`1453022981175935148\`
+        -# User ID \`1506332513004683274\`
+        -# <t:Wednesday 23 December 2026 at 16:12>`}</Text>
+    </Box>
+  </Cure>
+</Discord>
 
 ## Set it up
 
-**Dashboard → Moderation → Logging → Add destination**: pick a channel, then the activity it should get. Choose whole groups (*Messages*, *Moderation*, *Members*…) or single events (*message deleted*, *role given*…).
+**Dashboard → Moderation → Logging → Add a log channel**.
 
-{/* screenshot: logging-setup — the Add destination dialog in Moderation → Logging with a channel and a few groups picked */}
+<Steps>
+  <Step title="Pick a channel">
+    Make it staff-only: logs can show deleted messages.
+  </Step>
+  <Step title="Pick what it gets">
+    Turn on **All activity**, whole groups like *Messages* or *Moderation*, or single events.
+  </Step>
+  <Step title="Send a test">
+    Save, then post a test card to see that it arrives.
+  </Step>
+</Steps>
 
-A typical layout:
+<Frame caption="Choosing what a new log channel gets.">
+  <img src="/images/screenshots/logging-setup.png" alt="The New log channel page with groups of events" />
+</Frame>
+
+Most servers do well with three:
 
 | Channel | Gets |
 | --- | --- |
-| `#mod-log` | Moderation: bans, kicks, timeouts, cases, AutoMod |
+| `#patient-files` | Moderation: bans, kicks, timeouts and warnings |
 | `#message-log` | Messages: edits, deletions, bulk deletions |
-| `#server-log` | Members, roles, channels, invites, server changes |
+| `#server-log` | Members, roles, channels and server changes |
 
-From Discord: `/server logs` adds and removes the same routes.
+<Frame caption="The Channels tab, with two log channels.">
+  <img src="/images/screenshots/logging.png" alt="The Logging page with its log channels" />
+</Frame>
 
-## What's recorded
+## Every event
 
-- Messages: edits, deletions (with attachments where Discord still has them), bulk deletions, reactions
-- Members: joins, leaves, nickname and avatar changes, roles, boosts
-- Moderation: bans, kicks, timeouts, cases, AutoMod
-- Channels, threads, roles, voice activity, emojis and stickers
-- Invites, webhooks, server settings, and commands that failed
-- Voice rooms, Twitch alerts and cure's own changes
+The **Events** tab lists everything cure can log, and where each one goes. Filter by **Not logged** to find gaps.
 
-The **Event catalogue** tab shows every event and which ones you're already covering.
+<Frame caption="The Events tab. Each event says where it's sent, and busy ones say so.">
+  <img src="/images/screenshots/logging-events.png" alt="The Events tab with message events" />
+</Frame>
 
-## Good to know
+<Note>A few events happen all the time: messages sent, reactions, and some voice changes. Turning on their group doesn't include them. Pick those one by one.</Note>
 
-- cure posts through a webhook it manages in each channel, so logs arrive fast and in order. It needs **Manage Webhooks** there.
-- Log channels should be staff-only: they can contain deleted messages.
-- For trends rather than single events (joins over time, busy channels), see **Server → Analytics**.
+## Change how cards look
+
+On the **Card design** tab, move or hide each part of a card, add your own note, and pick a colour. Set a design for every event, or give one event its own.
+
+<Frame caption="The Card design tab, with a made-up ban as the preview.">
+  <img src="/images/screenshots/logging-design.png" alt="The log card designer" />
+</Frame>
+
+| Part | What it shows |
+| --- | --- |
+| **Event name** | The small line on top |
+| **Sentence** | Who did what, and where |
+| **Details** | One fact per line, like the reason |
+| **Quotes** | Message text, and before and after a change |
+| **Your note** | Your own words |
+| **Buttons** | **Jump to message**, **User info** and **Ban**, when they fit |
+
+## If logs don't arrive
+
+<AccordionGroup>
+  <Accordion title="Nothing's posted at all">
+    cure posts through a webhook, so it needs **Manage Webhooks** in that channel. Log channels have to be text or announcement channels.
+  </Accordion>
+  <Accordion title="cure doesn't say who did it">
+    Discord keeps that in the audit log. Give cure **View Audit Log**.
+  </Accordion>
+  <Accordion title="Too many cards">
+    Split busy groups into their own channel, or turn off single events inside a group.
+  </Accordion>
+</AccordionGroup>
+
+For trends instead of single events, see [Analytics](/server/analytics).

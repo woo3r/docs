@@ -23,6 +23,13 @@ Toggle automatic social media reposting.
 - `type`: Platform. One of `instagram`, `tiktok`, `grailed`, `twitch`, `streamable`, `twitter`, `medal`, `soundcloud`, `tumblr`, `shorts`, `kick`, `youtube`, `reddit`.
 - `delete_origin` (optional): Delete the member's original link after a successful repost. True or false.
 
+### /utility robux
+
+Calculate Robux after tax and the price needed to receive a target amount.
+
+- `amount`: Whole Robux, e.g. 1000, 1,000 or 1.5k.
+- `tax` (optional): Fee percentage, defaults to 30. Use 40 for a 60% creator share. A whole number.
+
 ## /utility emoji
 
 Manage and download server emojis.
@@ -128,9 +135,9 @@ Add a white caption above an image or GIF.
 
 Edit an image, GIF, video or sound: speed, reverse, deep fry, nightcore and more.
 
-- `tool`: What to do. One of `speed`, `reverse`, `boomerang`, `togif`, `tomp4`, `mp3`, `compress`, `trim`, `resize`, `rotate`, `mirror`, `flip`, `invert`, `grayscale`, `deepfry`, `pixelate`, `bassboost`, `nightcore`, `slowed`, `loop`, `speechbubble`.
+- `tool`: What to do. One of `speed`, `reverse`, `boomerang`, `togif`, `tomp4`, `mp3`, `compress`, `trim`, `resize`, `rotate`, `mirror`, `flip`, `invert`, `grayscale`, `deepfry`, `pixelate`, `bassboost`, `nightcore`, `slowed`, `loop`, `removebg`, `speechbubble`.
 - `attachment` (optional): File to edit. Attach a file.
 - `link` (optional): Public link to the file.
 - `value` (optional): Setting, like 2 for speed, 50% for resize, or 0:05 0:12 for trim.
 
-`togif` accepts images, GIFs and videos. Use `,togif` or `,gif` with an attachment, link, or a reply to media. Still images become single-frame GIFs.
+`togif` accepts images, GIFs and videos. Use an attachment or a link, or reply to media with `@cure togif`. Still images become single-frame GIFs.

@@ -4,13 +4,80 @@ description: "Ask questions about cure and your server, and have it make changes
 icon: "message-bot"
 ---
 
-**Ask cure** sits at the top of the dashboard sidebar. Ask it how something works, why a setting isn't doing what you expect, or to set something up. It's an early version, so check what it tells you.
+**Ask cure** sits at the top of the dashboard sidebar and opens in its own full page. Ask it how something works, why a setting isn't doing what you expect, or to set something up. It's an early version, so check what it tells you.
 
 ## What it can do
 
 It can do anything you could do yourself in the dashboard, and the moderation and channel actions cure can do in Discord. It never goes further than your own access: if you can only view a page, it can only read it.
 
-When it wants to change something, it shows the plan first, as a card listing each step. Nothing happens until you press **Apply**.
+When it wants to change something, it shows the plan first, as a card listing each step. Nothing happens until you press **Apply**. A plan can have up to 25 steps, and later steps can use a role or channel an earlier one makes.
+
+| Ask it to | What it does |
+| --- | --- |
+| Check your server over | Finds settings that point at deleted roles or channels, risky permissions and things left switched off, then offers the fixes |
+| Explain your numbers | Answers with a [picture](#ask-about-activity): how the server is doing, one person, two people side by side, or who's been busiest or quietest |
+| Look someone up | Their roles, activity and cases, if you're allowed to see them |
+| Find out who changed something | Looks through **History** |
+| Set things up | Channels, roles, threads, polls, events, emojis, invites, giveaways and any dashboard page |
+
+## Ask about activity
+
+Ask things like "who's the quietest moderator this month?" or "compare me and sukii". The numbers come as a picture under the answer, for the last 7, 30 or 90 days.
+
+<Discord>
+  <Cure used="/cure">
+    <Box>
+      <Text>{`**ender** has been the quietest moderator, with 12 messages in 30 days. **vanilla** only joined 4 days ago, so that isn't a fair comparison.`}</Text>
+      <Picture src="/images/cards/ask-quietest.webp" alt="Five moderators from quietest to busiest, with their messages and a small chart of each one's days" />
+    </Box>
+  </Cure>
+</Discord>
+
+- Name a role, or say "the staff team", to rank only those people.
+- Someone who joined partway through is marked, because they haven't had the same time to talk.
+- The numbers only cover messages, voice, reactions and commands. Time off, tickets and moderation aren't in them, so look at those too before you decide anything about a person.
+- Anyone can ask about themselves. Everyone else's numbers need access to **Analytics**.
+
+## Send it a picture
+
+[Supporters](/start/perks) can add up to 3 pictures to a message, and 30 a day. Press the picture button, paste one, or drop it on the message box. Ask what's wrong in a screenshot, have it copy a layout, or use the picture in a card or as an emoji. Pictures are deleted with the chat.
+
+## Jobs
+
+Ask for something regular, like "every Monday, post last week's activity in bulletin-board", and it sets up a **job**. You approve it once, then it runs on its own.
+
+- A job looks things up and posts one message. It never changes settings, moderates or deletes.
+- It runs once a day at most, and uses the points of whoever set it up.
+- Setting one up needs **Manage Server**. A server can have 3, or 10 with [Premium](https://curebot.site/premium).
+- Pause or delete jobs under **Chats → Jobs**.
+
+## Reading messages
+
+Ask cure can't read your channels unless someone with **Manage Server** turns it on under **Chats → Reading messages**. Then it can sum up what you missed or find something that was said, only in channels you can read yourself.
+
+<Warning>What it reads goes to the outside AI service cure uses, which may keep it to improve its products. Tell your members before you turn this on.</Warning>
+
+## In Discord
+
+`/cure` talks to the same Ask cure. `/support ask` does the same. Reply to its answer to keep going, and pick a mode with the `mode` option. When it suggests a change, **Apply** and **Not now** sit under the answer, and only you can press them. Risky ones ask you to type a word first.
+
+## Images and cards
+
+Describe a picture and it draws one in the [image editor](/you/cards#make-one-your-own). It can also change what you already have: your images and cards, the server's images, and the server's welcome, rank and other cards.
+
+<Steps>
+  <Step title="Say what you want">
+    For example, a rank card that looks like a cinema ticket.
+  </Step>
+  <Step title="Ask for changes, or make them yourself">
+    Press **Edit** to open it in the editor. Your edits stay in the chat, so the next change starts from them.
+  </Step>
+  <Step title="Save it">
+    Keep it in your images, add it to the server, or use it as the card you asked about. Nothing is saved until you press a button.
+  </Step>
+</Steps>
+
+<Note>**Quick** can't draw. Use **Balanced** or **Deep**. Drawing usually takes one or two minutes.</Note>
 
 ## Risky steps
 
@@ -34,7 +101,7 @@ Deeper modes look further and can take longer.
 
 ## Points
 
-Each answer costs points based on how much work it took, so a quick question costs little and a big set-up costs more. You get 500 points a day, or 1,200 as a donator. The cost shows under each answer.
+Each answer costs points based on how much work it took, so a quick question costs little and a big set-up costs more. You get 100 points a day, 350 as a donator or 750 as a Supporter. Each picture adds a point. The cost shows under each answer.
 
 ## Memory
 

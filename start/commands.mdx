@@ -1,12 +1,12 @@
 ---
 title: "How commands work"
-description: "Slash commands, the prefix, getting help with a command, and who can use what."
+description: "Slash commands, @cure, getting help with a command, and who can use what."
 icon: "terminal"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Section, Text, Rule, Buttons } from "/snippets/discord.jsx";
 
-Every cure command works two ways: as a **slash command** you pick from Discord's menu, or typed with the **prefix** `,` like `,ban @someone spam`. Both do the same thing.
+There are two ways to run a command: pick a **slash command** from Discord's menu, or **mention cure** and type it, like `@cure rank`. These docs show the slash command, and `@cure` where there isn't one yet.
 
 ## Slash commands
 
@@ -27,10 +27,10 @@ So "ban someone" is `/mod ban`, and "play a song" is `/music play`.
 | [`/support`](/reference/support) | Ticket management |
 | [`/customize`](/reference/customize) | Saved embeds and containers, variables, aliases and cure's look |
 | [`/automation`](/reference/automation) | Workflows, forms, auto-replies, welcome and leave messages |
-| [`/music`](/reference/music) | Playing music, plus Spotify and Last.fm |
+| [`/music`](/reference/music) | Playing music, filters, lyrics and radio |
 | [`/giveaway`](/reference/giveaways) | Starting and running giveaways |
 | [`/community`](/reference/community) | AFK and activity leaderboards |
-| [`/play`](/reference/play) | Casino, duels, word and guessing games |
+| [`/games`](/reference/games) | Duels, word, speed and guessing games |
 | [`/discover`](/reference/discover) | Look things up: weather, games, music, social accounts, Twitch |
 | [`/utility`](/reference/utility) | Emojis, stickers and media editing |
 | [`/general`](/reference/general) | Help and information about cure |
@@ -44,35 +44,43 @@ Right-click a message, or hold it on mobile, then choose **Apps → Add Emojis**
 
 You don't need Nitro or Manage Expressions in the source server. Add cure to your Discord account to use these menus in other servers and DMs. The destination must have cure installed, you need **Manage Expressions** there, and cure needs **Create Expressions** or **Manage Expressions**. Discord's server slots and upload limits still apply.
 
+## Mention cure
+
+Type `@cure`, pick the bot from Discord's list, then type the command: `@cure snipe`, `@cure rank`. It works in every server, whatever its prefix is.
+
 ## The prefix
 
-Messages starting with `,` are commands too: `,ban @someone spam`, `,rank`, `,membercount`. It's quicker if you moderate a lot, and a few features only exist this way so far. Where something has no slash command yet, these docs say so.
+A prefix is a shorter way to type `@cure`: put it in front of a command instead of mentioning cure. It's quick if you moderate a lot.
 
 Change the prefix under **Dashboard → Bot settings**. [Donators](/start/perks) can also set one just for themselves.
 
-<Tip>British and American spellings both work in prefix commands: `,rank colour` and `,rank color`, `,profile customise` and `,profile customize`. Slash commands show British names if your Discord is set to English (UK).</Tip>
+<Note>British and American spellings both work in typed commands: `@cure rank colour` and `@cure rank color`, `@cure profile customise` and `@cure profile customize`. Slash commands show British names if your Discord is set to English (UK).</Note>
 
 ## Getting help with a command
 
-`,help` on its own tells you how many commands cure has, with links to the full list. `,help` with a command's name shows how to use it:
+`/general help` on its own tells you how many commands cure has, with links to the full list. `/general help` with a command's name shows how to use it:
 
 <Discord>
-  <You>,help ban</You>
-  <Cure>
+  <Cure used="/general help">
     <Box>
-      <Line big>,ban</Line>
-      <Line>Ban a user from the server</Line>
+      <Section button="Prefix">
+        <Text>{`**/mod ban**
+          -# Ban a user from the server`}</Text>
+      </Section>
+      <Section button="Website ↗">
+        <Text>{`**Usage**`}</Text>
+      </Section>
+      <Text>{`\`\`\`
+        /mod ban user [reason] [delete_days]
+        \`\`\``}</Text>
       <Rule />
-      <Facts per={1} items={[["Prefix", <code>,ban user [-delete days] [reason]</code>], ["Slash", <code>/mod ban user [reason] [delete_days]</code>], ["Example", <code>,ban @Crystal -delete 3 repeated scams</code>]]} />
-      <Rule />
-      <Facts items={[["Permission", "Ban Members"]]} />
-      <Small>Also works as <code>b</code></Small>
+      <Text>{`-# Requires: Ban Members`}</Text>
     </Box>
-    <Buttons items={["Docs ↗", "Website ↗"]} />
+    <Buttons items={["Support ↗"]} />
   </Cure>
 </Discord>
 
-**Docs** opens the command's page here; **Website** opens it on [curebot.site/commands](https://curebot.site/commands), with every argument explained. Commands with subcommands get arrows to page through them, and `,help rank customise` jumps straight to one.
+**Prefix** shows how to type it instead. **Website** opens it on [curebot.site/commands](https://curebot.site/commands), with every argument explained. Commands with subcommands get arrows to page through them, and `/general help command:rank customise` jumps straight to one.
 
 ## Who can use what
 
@@ -90,7 +98,7 @@ cure follows Discord's permissions: `/mod ban` needs **Ban Members**, `/mod time
   </Card>
 </CardGroup>
 
-`,help`, `,settings` and `,command` always work, so nobody can lock themselves out.
+`/general help`, `@cure settings` and `@cure command` always work, so nobody can lock themselves out.
 
 ## Keeping channels tidy
 

@@ -1,6 +1,6 @@
 ---
 title: "/music"
-description: "Play music in voice, plus Spotify and Last.fm."
+description: "Play music in voice: the queue, filters, lyrics and radio."
 icon: "music"
 ---
 
@@ -8,68 +8,197 @@ icon: "music"
 
 <Tip>Type the command in Discord and pick from the list. Discord asks for each option in turn, so you don't need to remember the order. Options marked optional can be left out.</Tip>
 
-## /music lyrics
+## Main commands
 
-Show live synced lyrics.
+### /music lyrics
 
-No options.
+Sing along with what's playing, or look up any song's lyrics.
 
-## /music player
+- `song` (optional): A song to look up. Leave it out for the one that's playing.
+- `artist` (optional): Who it's by, if the title isn't enough.
+
+### /music player
 
 Open the music player.
 
 No options.
 
-## /music play
+### /music play
 
 Play a song, url, or playlist.
 
 - `query`: Song name or a Spotify, YouTube, Apple Music, or other supported link.
 
-## /music pause
+### /music radio
+
+Play a live radio station, or this server's own station. Shows a list with a menu of kinds and the stations you kept.
+
+- `search` (optional): A station or genre, like jazz. Leave empty for this server's station and popular ones.
+
+### /music discography
+
+An artist's albums, EPs and singles, newest first.
+
+- `artist`: The artist's name.
+
+### /music pause
 
 Pause the current track.
 
 No options.
 
-## /music resume
+### /music resume
 
 Resume the current track.
 
 No options.
 
-## /music skip
+### /music skip
 
 Skip the current track, jump in the queue, or seek within the song.
 
 - `to` (optional): Queue number or timestamp, such as 3, 1:23, 1m 23s, or 30s.
 
-## /music stop
+### /music stop
 
 Stop playback and clear the queue.
 
 No options.
 
-## /music queue
+### /music queue
 
 Show or search the music queue.
 
 - `query` (optional): Filter by track title or artist.
 
-## /music loop
+### /music loop
 
 Set the loop mode.
 
 - `mode`: What to loop. One of `off`, `track`, `queue`.
 
-## /music autoplay
+### /music autoplay
 
 Automatically queue similar songs.
 
 - `enabled` (optional): Leave empty to toggle. True or false.
 
-## /music filters
+### /music filters
 
 Apply an audio filter.
 
 - `preset`: Audio filter preset. One of `off`, `bassboost`, `nightcore`, `vaporwave`, `karaoke`, `lowpass`, `rock`, `pop`, `electronic`.
+
+### /music volume
+
+Show or change the volume.
+
+- `level` (optional): 0 to 150, or a change like +10 or -10.
+
+### /music seek
+
+Jump to a time in the song.
+
+- `time`: Like 1:23, 90, or +30s and -10s from where it is.
+
+### /music previous
+
+Play the last song again.
+
+No options.
+
+### /music replay
+
+Start the song again from the beginning.
+
+No options.
+
+### /music shuffle
+
+Shuffle the queue.
+
+No options.
+
+### /music unshuffle
+
+Put the queue back in the order it was before shuffling.
+
+No options.
+
+### /music move
+
+Move a song to another place in the queue.
+
+- `song`: Its number in the queue. A whole number.
+- `to`: Where it should go, 1 is next. A whole number.
+
+### /music remove
+
+Take songs out of the queue.
+
+- `songs`: A number like 3, a range like 3-7, or part of a title.
+
+### /music clear
+
+Empty the queue and keep the current song playing.
+
+No options.
+
+### /music history
+
+Show the songs that played before this one.
+
+No options.
+
+## /music playlist
+
+Make, play and share your own playlists.
+
+### /music playlist list
+
+See your playlists and pick one to play.
+
+No options.
+
+### /music playlist play
+
+Play one of your playlists, or one somebody shared.
+
+- `name`: Its name, or a link to a shared one.
+- `shuffle` (optional): Play it in a random order. True or false.
+
+### /music playlist new
+
+Start an empty playlist.
+
+- `name`: What to call it, up to 60 characters.
+
+### /music playlist add
+
+Add the song that's playing to a playlist.
+
+- `name`: Which playlist.
+
+### /music playlist save
+
+Save the song playing and everything in the queue as a playlist.
+
+- `name`: What to call it. One of yours with this name gets the songs added.
+
+### /music playlist share
+
+Post a playlist here, so others can play and save it.
+
+- `name`: Which playlist.
+
+### /music playlist unshare
+
+Make a shared playlist private again.
+
+- `name`: Which playlist.
+
+### /music playlist delete
+
+Delete one of your playlists for good.
+
+- `name`: Which playlist.

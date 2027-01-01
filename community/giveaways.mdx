@@ -4,7 +4,7 @@ description: "Run giveaways with entry rules, bonus entries, claim deadlines and
 icon: "gift"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Section, Text, Buttons } from "/snippets/discord.jsx";
 
 ## The quick way
 
@@ -14,11 +14,14 @@ cure posts the giveaway with an **Enter** button, counts entries, and picks winn
 
 <Discord>
   <Cure>
-    <Box>
-      <Line big>Discord Nitro</Line>
-      <Line>Ends in 23 hours</Line>
-      <Line>Hosted by <Mention>@in the pool</Mention></Line>
-      <Small>48 entries, 1 winner</Small>
+    <Box embed>
+      <Section thumb="/images/hakase.png">
+        <Text>{`## Discord Nitro
+          Hosted by <@nishu>
+          Ends <t:in 23 hours>
+          **1** winner
+          -# 48 entries`}</Text>
+      </Section>
     </Box>
     <Buttons items={["🎉 Enter"]} />
   </Cure>
@@ -32,13 +35,17 @@ cure posts the giveaway with an **Enter** button, counts entries, and picks winn
 | --- | --- |
 | **Schedule** | Post it later, at a time you choose |
 | **Required roles** | Only members with a role can enter |
-| **Entry rules** | A minimum level, account age or time in the server; roles that can't enter |
+| **Entry rules** | A minimum level, account age or time in the server; a server boost; a number of messages in the last days; roles that can't enter |
+| **Repeat** | Start a new one by itself every 1 to 90 days, for as many times as you like |
+| **Setups** | Save the form under a name and start the next one from it |
 | **Bonus entries** | Extra chances for roles, like +2 for boosters |
 | **Winner role** | A role every winner gets |
 | **Claim deadline** | Winners press *Claim prize* within a time, or it passes to someone else |
 | **Pictures** | A thumbnail and a large image |
 
-The preview on the right updates as you go.
+<Frame caption="Two giveaways running. Add an hour, end them or cancel from here.">
+  <img src="/images/screenshots/giveaways.png" alt="The Running tab with two giveaways" />
+</Frame>
 
 ## Make it look like your server
 
@@ -51,10 +58,42 @@ The **Design** tab sets the look of new giveaways:
 
 You can also pick an accent colour, show or hide the host and entry count, and write the winner announcement with `{winners}`, `{giveaway.prize}` and `{giveaway.host}`. Running giveaways keep the look they started with.
 
-{/* screenshot: giveaway-design — Engagement → Giveaways → Design tab with the Card look selected */}
+<Frame caption="The Design tab, with the Card look and both previews.">
+  <img src="/images/screenshots/giveaway-design.png" alt="The giveaway Design tab" />
+</Frame>
 
 ## While it runs and after
 
-`/giveaway edit` changes the prize, time, winners, description, pictures or required roles. `/giveaway end` finishes it now, `/giveaway reroll` picks new winners, `/giveaway cancel` calls it off, and `/giveaway list` shows them all.
+| Run | To |
+| --- | --- |
+| `/giveaway edit` | Change the prize, time, winners, host, description, pictures or required roles |
+| `/giveaway end` | Finish it now and pick winners |
+| `/giveaway reroll` | Pick new winners after it ends, or replace just one with `winner` |
+| `/giveaway cancel` | Call it off |
+| `/giveaway list` | See them all |
+
+A server can have 25 giveaways running or scheduled at once, or 50 with [Premium](https://curebot.site/premium).
+
+On the dashboard, press **Entries** to see who's in and why someone can't win, and to remove an entry. Open a finished giveaway to draw someone else for one winner, or press **Run again** to start from the same settings.
+
+## Keep someone out
+
+`/giveaway ban target:@them` stops a member or a role entering any giveaway here. Add a giveaway's message link to ban them from just that one, and use `/giveaway unban` to undo it. Needs **Manage Server**.
+
+## Winners
+
+Winners are pinged in the channel. **DM winners** also messages them, and anyone can turn those DMs on for themselves with `@cure mysettings giveaways dm on`.
+
+<AccordionGroup>
+  <Accordion title="Someone didn't claim their prize">
+    With a **claim deadline**, cure passes it to someone else by itself. Without one, use `/giveaway reroll`.
+  </Accordion>
+  <Accordion title="Someone can't enter">
+    They might be missing a required role, be below the level or account age you set, or be banned from giveaways.
+  </Accordion>
+  <Accordion title="Can people react instead of pressing a button?">
+    Yes. `@cure settings entry` switches between a button and a reaction.
+  </Accordion>
+</AccordionGroup>
 
 <Tip>A [workflow](/studio/workflows) with the **A member wins a giveaway** trigger can do more for winners, like posting a congratulations or giving points.</Tip>

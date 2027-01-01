@@ -4,18 +4,18 @@ description: "Let punished members ask your staff to look again, on a web page, 
 icon: "scale-balanced"
 ---
 
+import { Discord, Cure, Box, Text, Rule, Buttons } from "/snippets/discord.jsx";
+
 Mistakes happen, and people change. Appeals give a punished member a fair, calm way to ask for another look, without DMing your moderators or making alt accounts.
 
 ## How it works for the member
 
 1. Their punishment DM has an **Appeal** button.
 2. It opens a page on the cure website. They sign in with Discord (so you know it's really them) and see their punishments in your server.
-3. They pick one, answer your questions, and send it.
-4. They get a DM when staff decide, and can check the page any time. (The DM will only be sent if they share a mutual server with cure and have their DMs open.)
+3. They pick one, answer your questions, read it back, and send it. A half-written appeal is still there if they close the page.
+4. They get a DM when staff decide, and can check how far along it is on the page any time. (The DM will only be sent if they share a mutual server with cure and have their DMs open.)
 
 It works after a ban too, they don't need to be in your server.
-
-{/* screenshot: appeal-page — open the appeal page with ?preview=1 (Dashboard → Support → Appeals → Preview as a member) */}
 
 ## Set it up
 
@@ -31,19 +31,64 @@ It works after a ban too, they don't need to be in your server.
   <Step title="Write your questions">
     Up to five. Short or paragraph answers, required or optional. Ask what you'd ask in person: what happened, and why it should be lifted.
   </Step>
+  <Step title="Leave them a note">
+    **Note on the appeal page** shows beside your questions. Say what you want to hear. Once you've decided five appeals in 90 days, the page also says how long yours usually take.
+  </Step>
   <Step title="Decide what accepting does">
     With **Undo the punishment** on, accepting unbans, lifts the timeout or releases from jail automatically, and marks the case *pardoned*. For a kick, cure DMs a one-time invite back.
+  </Step>
+  <Step title="Decide who has a say">
+    **Votes before deciding** makes reviewers vote first, from 2 to 10. The owner and administrators can always decide without waiting.
+  </Step>
+  <Step title="Save the answers you repeat">
+    Up to 20 **saved answers** to drop into a message or a decision. You can change the words before sending.
   </Step>
   <Step title="Set a cooldown">
     After a denial, how many days before they can appeal the same thing again.
   </Step>
 </Steps>
 
+<Frame caption="The Settings tab: where appeals go, who can answer, and what can be appealed.">
+  <img src="/images/screenshots/appeals.png" alt="The Appeals page on the Settings tab" />
+</Frame>
+
 ## Reviewing
 
-Press **Accept** or **Deny** on the appeal in your review channel, add a note if you like (the member sees it), and you're done. The **Appeals** module in the dashboard has the same inbox with every appeal's answers and history.
+Press **Accept** or **Deny** on the appeal in your review channel, add a note if you like (the member sees it), and you're done. The **Appeals** module in the dashboard has every appeal on its own page, with the answers, how often they've been punished or appealed before, and the whole conversation.
 
-{/* screenshot: appeal-review — an appeal message in the review channel with Accept and Deny buttons */}
+<Discord>
+  <Cure>
+    <Box>
+      <Text>{`<:review:> **Appeal from i miss you** <@i miss you>
+        -# timeout, case #209, Spamming in #the-ward`}</Text>
+      <Rule blank />
+      <Text>{`**What happened, in your words?**
+        I pasted the same clip five times because I thought it hadn't sent.`}</Text>
+      <Rule blank />
+      <Text>{`**Why should this be lifted?**
+        It won't happen again. I'll check it posted first.`}</Text>
+      <Rule />
+      <Text>{`-# Sent <t:51 minutes ago>, accepting undoes the punishment`}</Text>
+    </Box>
+    <Buttons items={[["Accept", "green"], ["Deny", "red"], "Ask them something"]} />
+  </Cure>
+</Discord>
+
+<Frame caption="The same appeal in the dashboard, open for an answer.">
+  <img src="/images/screenshots/appeal-open.png" alt="An open appeal with its answers and the conversation underneath" />
+</Frame>
+
+### Asking them something
+
+Need to know more first? Press **Ask them something** on the appeal, or write to them from the dashboard. They get a DM with a link, and answer on their appeal page. Their answer shows up under the appeal. They see the message as coming from staff, not from you by name.
+
+Members can only write once you've asked something, and up to five messages before you write back.
+
+**Staff notes** sit in the same conversation, but only staff ever see them.
+
+### Voting
+
+With voting on, the appeal gets **Vote accept** and **Vote deny** buttons. Each reviewer has one vote and can change it. Once enough people have voted, anyone reviewing can make the decision. Votes are advice, so the decision can still go either way.
 
 ## Testing it yourself
 

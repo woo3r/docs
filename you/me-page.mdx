@@ -4,33 +4,60 @@ description: "Your profile, linked accounts, privacy, AFK and music. They follow
 icon: "user"
 ---
 
-Everything on this page is about **you**, not a server. Open it at [curebot.site/dashboard/me](https://curebot.site/dashboard/me) (top-right menu → Me).
+Everything on this page is about **you**, not a server. Open it at [curebot.site/dashboard/me](https://curebot.site/dashboard/me) (**Me** in the sidebar of the dashboard's home page).
+
+The list on the left has seven sections. Each one shows what it's set to now, so you can check without opening it.
+
+| Section | What's in it |
+| --- | --- |
+| **About you** | Time zone, clock and birthday |
+| **Linked accounts** | Twitch, Kick, Steam, AniList, GitHub, Minecraft and more |
+| **Cards** | Your profile, level-up, stats and quote cards |
+| **AFK** | Your away message and the pings you miss |
+| **Now playing** | How your songs are posted |
+| **Privacy** | What others see, who can reach you, and your history |
+
+<Frame caption="Me → About you.">
+  <img src="/images/screenshots/me-profile.png" alt="The Me page with its list of sections and the time zone and birthday settings" />
+</Frame>
 
 ## Profile card
 
-Your card shows your bio, linked accounts and what you're listening to. Others see it with `/discover profile view user:@you`. Choose an accent colour, a font (twelve to pick from), a picture shape and a layout, and see it redraw live. [Donators](/start/perks) get every colour, more layouts and animated effects. Turn on **Private** to hide it.
+Your card shows your bio, badges and linked accounts. Others see it with `/discover profile view user:@you`.
 
-{/* screenshot: me-profile — the Me page Profile card tab with the live preview */}
+Pick a template, or press **Edit card** to move, restyle or add anything on it. [Donators](/start/perks) get more templates, custom artwork and animated effects.
 
-## Connections
+To hide it, switch off **Public profile** in **Privacy**. Your Rank, Level-up, Stats and Quote cards are here too: see [your cards](/you/cards).
 
-Link Spotify and Last.fm (signed in, for playing your music) and add Steam, AniList, GitHub or Minecraft usernames (shown on your card).
+<Frame caption="Me → Cards. Click the card to open it in the editor.">
+  <img src="/images/screenshots/me-cards.png" alt="The Cards section with a profile card" />
+</Frame>
 
-## Music
+## Linked accounts
 
-How your now playing looks for Last.fm and Spotify: a **card**, a **compact** line, or **your own text**, with a live preview of the real message beside it. Add up to three reactions (server emojis work when cure is in that server) and up to three words of your own that run it, like `,vibe`. See [Spotify and Last.fm](/music/spotify-lastfm#make-it-look-like-you).
+Twitch and Kick ask you to sign in, so your subscriber role is really yours. For Steam, AniList, GitHub and Minecraft you type a username, and it shows on your profile card. The buttons on a linked account check it again or unlink it.
 
-{/* screenshot: me-music — the Me page Music tab with a custom text style and reactions */}
+<Frame caption="Me → Linked accounts.">
+  <img src="/images/screenshots/me-accounts.png" alt="Tiles for Twitch, Kick, Steam, AniList, GitHub and Minecraft" />
+</Frame>
+
+## Now playing
+
+How your now playing looks for Spotify: a **card**, a **compact** line, or **your own text**, with a live preview of the real message beside it. Add up to three reactions (server emojis work when cure is in that server) and up to three words of your own that run it, like `@cure vibe`. See [Spotify and Last.fm](/music/spotify-lastfm#make-it-look-like-you).
 
 ## Privacy
 
 | Setting | What it does |
 | --- | --- |
-| **Snipe protection** (donators) | Your deleted and edited messages never show in snipe |
+| **Snipe protection** ([Supporters](/start/perks)) | Your deleted and edited messages never show in snipe |
 | **Name and avatar history** | Stop cure remembering your old names and avatars, and delete what it has |
 | **Hide me from leaderboards** | Levels, messages, voice, points and who knows. You keep earning as normal. |
+| **Confession replies** | DMs when someone answers your confession |
+| **Public profile** | A page at curebot.site/u that anyone with the link can see |
 
-{/* screenshot: me-privacy — the Me page Privacy tab */}
+<Frame caption="Me → Privacy.">
+  <img src="/images/screenshots/me-privacy.png" alt="The Privacy section" />
+</Frame>
 
 ## AFK
 
@@ -38,10 +65,16 @@ How your now playing looks for Last.fm and Spotify: a **card**, a **compact** li
 | --- | --- |
 | **Default status** | Used when you go AFK without a reason |
 | **Pings you miss** | A list when you're back (default), a DM for each ping, one DM with all of them when you're back, or don't keep them |
-| **Your AFK reply** (donators) | What cure says when someone pings you, with `{user}`, `{reason}` and `{since}` |
+| **Your AFK reply** | What cure says when someone pings you, with `{user}`, `{reason}` and `{since}`. It can include [one of your images](/studio/images#use-your-own-images-anywhere) |
 
 Go AFK with `/community afk` in any server.
 
-## Time zone and wallet
+## Time zone, birthday and wallet
 
-Set your time zone so cure shows your local time. Your wallet shows your cure coins, the same in every server. Some servers use their own currency for games instead.
+**About you** has your time zone and birthday. Set your time zone so cure shows your local time, and pick 9:00 PM or 21:00. Your birthday can be seen by only you, the servers you're in, or public pages too. See [time and birthdays](/you/time).
+
+## Receipts and payments
+
+Open your profile card in the dashboard sidebar. Choose [Receipts](https://curebot.site/premium/receipts) to open a receipt, then select **Print or save as PDF** to keep a copy.
+
+Choose [Payments](https://curebot.site/premium/receipts?view=payments) to see your payment history and plan. If your plan offers **Pay remaining balance**, select it, check the amount and use the payment button to continue to Stripe. If you missed a payment, use **Pay now** to catch up first.

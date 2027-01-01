@@ -19,6 +19,20 @@ Start a giveaway.
 - `channel` (optional): Defaults to the current channel. Pick a channel.
 - `winners` (optional): Winner count. A whole number.
 
+### /giveaway ban
+
+Exclude a member or role from giveaways.
+
+- `target`: Member or role to exclude. Pick a member or role.
+- `message` (optional): Giveaway message link or ID. Omit for all giveaways in this server.
+
+### /giveaway unban
+
+Remove a giveaway exclusion.
+
+- `target`: Member or role to allow again. Pick a member or role.
+- `message` (optional): Giveaway message link or ID. Omit for all giveaways in this server.
+
 ### /giveaway end
 
 End a giveaway now.
@@ -30,6 +44,7 @@ End a giveaway now.
 Reroll winners.
 
 - `message`: Giveaway message link.
+- `winner` (optional): Replace only this winner. Omit to draw every winner again. Pick a member.
 
 ### /giveaway cancel
 

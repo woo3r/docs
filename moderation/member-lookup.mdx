@@ -4,20 +4,38 @@ description: "Everything about one member in one place: cases, roles, visits and
 icon: "user-magnifying-glass"
 ---
 
-**Dashboard → Moderation → Member lookup**. Search by name, or paste a user ID to find someone who has already left.
+import { Discord, Cure, Picture } from "/snippets/discord.jsx";
+
+Open **Dashboard → Moderation → Member lookup** before you decide on a punishment: everything about one person is on one page.
+
+<Frame caption="One member's page.">
+  <img src="/images/screenshots/member-lookup.png" alt="Member lookup with a member open" />
+</Frame>
 
 ## What it shows
 
-- **Moderation**: their warnings, whether they're jailed, and any timeout.
-- **Activity**: their level.
-- **Roles** they have now.
-- **Cases**: every case, with who did it, why and whether it's still active.
-- **Tickets** and **Modmail** threads they opened.
-- **Visits**: the joins and leaves cure saw, and the invite they used.
-- **Avatars** they've had.
+| Tab | What's there |
+| --- | --- |
+| **Overview** | Warnings, jail, any timeout, their level, and the roles they have now |
+| **Timeline** | Everything with a date in one list: joins, cases, appeals, tickets and modmail. Filter it to one kind |
+| **Cases** | Every case: who did it, why, and whether it's still active |
+| **Tickets and modmail** | Conversations they opened. Needs **Support** access |
+| **Visits and avatars** | When they joined and left, the invite they used, and old profile pictures |
 
-Moderation records always show. Avatar history only shows if the member allows it: members can turn it off in their own privacy settings, and cure respects that here.
+You can search by name, or paste a user ID to find someone who has already left. **Compare permissions** puts them side by side with another member.
+
+## From chat
+
+`/mod punishments user:@them` lists their cases, and `/members whois` finds a member by part of a name, like `query:em`:
+
+<Discord>
+  <Cure used="/members whois">
+    <Picture src="/images/cards/whois.webp" alt="em's card, with the dates they joined and their roles" />
+  </Cure>
+</Discord>
 
 ## Who can use it
 
 Anyone with **Moderation** access in [Dashboard access](/start/dashboard-access), as well as managers.
+
+<Note>Moderation records always show. Old avatars show only if the member allows it: they can turn that off under **Me → Privacy**.</Note>

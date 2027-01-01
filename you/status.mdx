@@ -1,0 +1,158 @@
+---
+title: "Custom status"
+description: "Show your own activity on your Discord profile: Playing, Listening to, Watching or Competing in, with a picture cure draws for you."
+icon: "gamepad"
+---
+
+The **Activity status** page puts an activity on **your** Discord profile, the same kind of card a game shows ("Playing Ranked"). It's about you, not a server, so it shows everywhere you are. Open it at [curebot.site/dashboard/status](https://curebot.site/dashboard/status).
+
+The page has four tabs:
+
+| Tab | What it's for |
+| --- | --- |
+| **Activities** | Build up to ten activities, of any type, and see them the way Discord draws them |
+| **Gallery** | Ready-made activities, your favourites and your presets |
+| **Designs** | Design the picture on your activity, and share designs with everyone |
+| **Connection** | Link Discord so cure can show your activity |
+
+## Set it up
+
+<Steps>
+  <Step title="Connect Discord">
+    On **Connection**, press **Connect** and allow it. This is separate from signing in to the dashboard, and you can take it back any time.
+  </Step>
+  <Step title="Build an activity">
+    On **Activities**, press any part of the card and change it. The card is your profile, the way Discord draws it.
+  </Step>
+  <Step title="Save and share">
+    Press **Save**, then turn on **Share** at the top of the page.
+  </Step>
+</Steps>
+
+<Note>
+Nothing showing? In Discord, open **User Settings → Activity Privacy** and turn on **Share my activity**. Look at your profile from another account: Discord doesn't show your own buttons to you.
+</Note>
+
+## Activities
+
+<Frame caption="Your profile, the settings beside it, and your turns underneath.">
+  <img src="/images/screenshots/status-editor.png" alt="The Activity status page editing a Terraria activity" />
+</Frame>
+
+The card is the editor. Press any part of it to change it: type straight on the lines, drop a picture on the artwork, or paste one anywhere on the page. The settings for that part open beside it. **As others see it** hides the controls, and undo takes back any change until you leave.
+
+- **Type**: Playing, Listening to, Watching or Competing in. Discord doesn't let apps show the purple Streaming badge.
+- **Name**, **Details** and **State**: the three lines of text. Leave any of them blank if you like. Details and state can open a link.
+- **Large and small picture**: upload one, paste a link, use your avatar, or draw one on **Designs**. Each can have words shown on hover.
+- **Timer**: time elapsed, a countdown, or on Listening to and Watching, a bar that fills and can start again. Discord puts a time on every activity, so **None** keeps it at 0:00.
+- **Buttons**: up to two links anyone can open from your profile.
+- **Party**: a size like "2 of 4", which Discord only shows on Playing activities, and where people could join from.
+- **Hours**: the days and times it can show, like weekday evenings. Outside them the next activity takes over. With nothing left to show, your profile goes back to normal.
+- **Member list**: which line shows beside your name in the member list.
+
+**Save as I go** saves a few seconds after each change, so you can leave Save alone.
+
+### Live words
+
+Live words change by themselves on your profile. Press one beside the text to add it.
+
+| Live word | Shows |
+| --- | --- |
+| **Clock** | The time where you are, as 21:00 or 9:00 PM. Pick which on your [Me page](https://curebot.site/dashboard/me) |
+| **Weekday** | The day, like Friday |
+| **Date** | The date, like 1 January |
+| **Days until** | How many days are left until a date you pick |
+| **Random phrase** | One of the phrases you list |
+
+### Taking turns
+
+Discord shows one activity at a time, so when you have more than one, they take turns, every 30 seconds up to every 10 minutes. **In order** goes left to right. **Shuffled** mixes them up, and shows each one once before any comes back. **Play through** shows you the round on the page.
+
+Drag an activity to move it, or use the arrows. The pin shows that activity alone until you unpin it. When you save, the activity you're editing goes on Discord first.
+
+## Music you're listening to
+
+**Show what I'm listening to**, under your activities, puts the song cure is playing in your voice channel on your profile. It takes your activity's place while it plays, then your activity comes back. It works with **Share** off too. Connecting Discord turns it on, and you can switch it off any time.
+
+## Gallery
+
+<Frame caption="Pick a group along the top, then press Add.">
+  <img src="/images/screenshots/status-gallery.png" alt="Ready-made activities in the Gallery" />
+</Frame>
+
+Ready-made activities, each with its own picture. **Cute** and **Kaomoji** come first. The rest go by what you're doing: gaming, music, watching, study and work, away, social and seasonal. **Add** puts one at the end of your turns, and **Replace** puts it in place of the one you're editing. Change anything, then press **Save**. Press the heart to keep a template in **Favourites**.
+
+**Presets** are your own activities saved to use again: up to ten. Save the activity you're editing under a name, and use it again from here or from Discord.
+
+In Discord, `/status` opens the same gallery: pick a group and an activity, see it drawn, then **Apply** it or **Change text and apply**.
+
+## Designs
+
+Discord lays an activity out itself, but the large picture is yours to style. A design is that picture, drawn by cure, plus the activity's text and buttons.
+
+### Make one
+
+Open **Designs**, then **Yours** → **New template**. The preview on the right redraws as you change things, inside a copy of the activity card.
+
+| Part | Choices |
+| --- | --- |
+| **Template** | A name, a description, a category and up to five tags |
+| **Activity** | The type, name, details, state, hover text, a timer and up to two buttons |
+| **Layout** | Centred, Badge, Stacked, Split or Framed, and one of twelve fonts |
+| **Text on the picture** | A title, a subtitle and a small label |
+| **Background** | A colour, a gradient with its angle, a pattern, or a picture you upload |
+| **Colours** | Text, soft text and an accent |
+| **Icon** | None, one of cure's stickers (cats, frogs, snacks and more), a symbol, your avatar or a picture you upload |
+| **Decorations** | Up to three: sparkles, stars, hearts, snow, confetti, glow, border or corners |
+
+Press **Save**, then **Use** to put it in the editor on **Activities**, and **Save** there to show it.
+
+<Tip>
+Discord shows the picture small, so short, big text works best. A two-word title reads better than a sentence.
+</Tip>
+
+### Variables
+
+Text can include variables. They fill in for whoever uses the template, at the moment they use it. Click a text box, then a variable, to add it where you were typing.
+
+| Variable | Becomes |
+| --- | --- |
+| `{user}` | Your display name |
+| `{username}` | Your username |
+| `{name}`, `{details}`, `{state}` | The activity's own lines |
+| `{date}` | The date, like 23 Dec |
+| `{weekday}`, `{month}`, `{year}` | The day, month or year |
+| `{time}` | The time, like 14:05 |
+
+A variable that isn't on the list stays as you typed it, so a typo is easy to spot.
+
+### Uploaded pictures
+
+Backgrounds and icons can be your own PNG, JPEG or WebP picture, up to 2 MB. cure checks every picture before it's used, and checks each drawing again before Discord sees it.
+
+### Import and export
+
+**Export** saves a template as a small JSON file. **Import a template file**, under **Yours**, adds one back as your own private template. It's an easy way to keep a backup or pass a design to a friend.
+
+## Community designs
+
+**Designs → Community** is everyone's published templates, plus a few of cure's own. Search them, filter by category or tag, sort by **Popular** (favourites and uses) or **Newest**, or show your **Favourites**.
+
+Open one to see it full size, then:
+
+- **Use** puts it in your editor, with your own name and today's date filled in.
+- **Make a copy** gives you your own version to change. It credits the original, and the original never changes.
+- The heart adds it to your favourites.
+- **Export** saves it as a file.
+
+### Publishing
+
+Open one of your templates and press **Publish**. It goes into the gallery straight away once it passes cure's safety check, and **Unpublish** takes it out. Your name shows on it, and copies credit you.
+
+### Reports
+
+If a template breaks the rules, open it and press **Report**, with a short reason. Three reports hide it until cure's team has looked. The team can hide, restore or remove templates. Someone who keeps breaking the rules can lose the right to publish: their templates go private, but still work for them.
+
+## Privacy
+
+Delete a preset or template and it's gone. Disconnecting on **Connection** stops your activity showing and removes cure's access to it. How long everything else is kept is in the [privacy policy](https://curebot.site/privacy).

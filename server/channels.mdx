@@ -4,7 +4,7 @@ description: "Make, move and tidy channels, slow chat down, and show live number
 icon: "hashtag"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Section, Text, Rule } from "/snippets/discord.jsx";
 
 ## Channel tools
 
@@ -27,27 +27,30 @@ A counter is a channel whose name shows a live number: *Members: 1,240*, *Bots: 
 
 `/server counter add option:members type:voice name:Members: {count}`
 
-{/* screenshot: counters — the channel list of a test server with two or three counter channels */}
+<Frame caption="Channels → Stat channels: two counters, and the form for a new one.">
+  <img src="/images/screenshots/stat-channels.png" alt="The Stat channels tab" />
+</Frame>
 
 Counters update every few minutes (Discord limits how often names can change). Rename one with `/server counter rename`, and remove it with `/server counter remove`.
 
 ## Member count
 
-`/server membercount` (or `,mc`) shows who's in the server and how it's changed lately:
+`/server membercount` shows who's in the server and how it's changed lately:
 
 <Discord>
-  <You>,membercount</You>
-  <Cure>
-    <Box thumb="/images/cure-avatar.jpg">
-      <Line big>191 members</Line>
-      <Small>my Ailment</Small>
+  <Cure used="/server membercount">
+    <Box>
+      <Section thumb="/images/hakase.png">
+        <Text>{`### 1,284 members
+          -# my Ailment`}</Text>
+      </Section>
       <Rule />
-      <Facts per={3} items={[["Humans", "184"], ["Bots", "7"], ["Online", "26"]]} />
+      <Text>{`<:user:> **Humans** 1,270  <:server_overview:> **Bots** 14  <:greenstatus:> **Online** 342`}</Text>
       <Rule />
-      <Line><b>Last 24 hours</b> <b>+9</b>  10 joined, 1 left</Line>
-      <Small>Up from +5 the day before</Small>
-      <Line><b>Last 7 days</b> <b>+94</b>  121 joined, 27 left</Line>
-      <Small>Up from +30 the week before</Small>
+      <Text>{`<:user_plus:> **Last 24 hours** **+9**  10 joined, 1 left
+        -# Up from +5 the day before
+        <:graph:> **Last 7 days** **+94**  121 joined, 27 left
+        -# Up from +30 the week before`}</Text>
     </Box>
   </Cure>
 </Discord>

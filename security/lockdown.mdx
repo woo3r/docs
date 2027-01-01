@@ -6,25 +6,63 @@ icon: "lock"
 
 When things are out of hand, you don't want to lock thirty channels one by one. Lockdown does it all at once and remembers how everything was, so ending it is just as quick.
 
-## What lockdown does
+## What a lockdown does
 
-You choose which of these happen (**Dashboard → Security → Lockdown**):
+Choose in **Dashboard → Security → Lockdown & incidents**, before you need it:
 
-- **Lock channels**: nobody without staff permissions can talk.
-- **Pause invites**: nobody new can join through an invite.
-- **Raise verification**: Discord's verification level goes to the highest setting.
-- **Handle new joins**: warn, jail, kick or ban anyone who joins anyway.
+| Setting | What it does | Default |
+| --- | --- | --- |
+| **Lock every channel** | Nobody can send messages or start threads, unless a role of theirs is allowed to in that channel | On |
+| **Pause invites** | Nobody can join through an invite | On |
+| **Raise verification** | Discord's verification level goes up to High, if it's lower | Off |
+| **New members** | Kick, jail or ban anyone who still gets in, only alert staff, or let them in | Kick them |
 
-When it ends, every channel's permissions and the server settings go back exactly as they were.
+Channels made during a lockdown are locked too.
 
-{/* screenshot: lockdown-active — Dashboard → Security → Lockdown while a lockdown is running */}
+<Frame caption="A lockdown in progress. End lockdown puts everything back.">
+  <img src="/images/screenshots/lockdown-active.png" alt="The Lockdown page while a lockdown is on" />
+</Frame>
 
-## Starting and ending
+## Start one
 
-- **Dashboard**: the big button at the top of the Lockdown module.
-- **Chat**: `,lockdown on reason` and `,lockdown off` (no slash version yet).
-- **Automatically**: when antinuke catches a nuke, antiraid sees a raid, or anti-spam sees a spam wave. You pick which.
+- **Dashboard**: press **Start lockdown**, add a reason if you like, then **Lock everything**.
+- **Chat**: `@cure lockdown on` followed by the reason. There's no slash version yet, and it needs **Manage Server**.
+- **By itself**: see below.
 
-Set **End automatically after** if you'd like it to lift itself.
+The server owner gets a DM, and your antinuke alert channel gets a message, with who started it, why, and what was done. If you haven't set an alert channel, it goes to the moderation log.
 
-<Tip>Write a reason when you start one. It shows in the channels it locks, so members know what's happening.</Tip>
+<Tip>Members only see that they can't talk, so post a short message in one channel to say what's going on.</Tip>
+
+<Frame caption="Before a lockdown: what it does, when it ends, and what can start it.">
+  <img src="/images/screenshots/lockdown.png" alt="The Lockdown page before a lockdown" />
+</Frame>
+
+## Let it start by itself
+
+All three are off until you turn them on under **Start by itself**:
+
+| Turn on | Starts when | Also set |
+| --- | --- | --- |
+| **When antinuke stops someone** | [Antinuke](/security/antinuke) punishes someone for doing too much, too fast | Antinuke on |
+| **When a raid is detected** | Too many people join at once | Mass-join protection in [Antiraid](/security/antiraid) |
+| **When a spam wave hits** | Several people boil over within a minute | **Spam waves** in [Anti-spam](/security/anti-spam): 3, 5 or 10 people |
+
+## End it
+
+Press **End lockdown**, or run `@cure lockdown off`. Channel permissions, invites and the verification level go back to how they were before.
+
+To have it lift itself, change **Ends** to a time from 15 minutes to 3 hours. `@cure lockdown status` shows whether one is running, since when, and why.
+
+## If something goes wrong
+
+<AccordionGroup>
+  <Accordion title="Some people can still talk">
+    A lockdown stops @everyone. If a role is specifically allowed to send messages in a channel, people with it still can, which is how staff keep talking. Remove that permission from the role in the channel if you don't want it.
+  </Accordion>
+  <Accordion title="A channel didn't lock">
+    cure needs **Manage Channels** and **Manage Roles**, and has to be able to see the channel. `/server audit` finds missing permissions.
+  </Accordion>
+  <Accordion title="Invites or verification didn't change">
+    cure needs **Manage Server** for both.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,84 @@
+---
+title: "Calendar, events and birthdays"
+description: "See what's coming up, remind people about events, and celebrate birthdays."
+icon: "calendar"
+---
+
+import { Discord, Cure, Box, Text, Picture } from "/snippets/discord.jsx";
+
+One calendar for your server's events, giveaways and birthdays. Members see it with `/calendar`, and a [public page](/server/bot-settings#public-page) can show it too.
+
+<Frame caption="Activities → Calendar. Pick a day to see it, or add an event to it.">
+  <img src="/images/screenshots/calendar.png" alt="The server calendar for January" />
+</Frame>
+
+## Events
+
+Make a Discord event from the calendar: pick a day, give it a name, a time and a place. cure needs **Manage Events**. From chat, `@cure event create Bad film club | Friday 8pm | Cinema VC` does the same.
+
+<Note>A place that names one of your voice or stage channels makes the event there. Anything else is a place outside Discord, which runs for two hours unless you add a length or an end, like `| 3h` or `| 11pm`.</Note>
+
+### Remind people
+
+**Dashboard → Content & tools → Server tools → Events** posts a reminder before each event:
+
+- Up to **four reminders** per event, like a day before and 15 minutes before.
+- Ping a role, if you want to.
+- Write the message with `{event.name}` and `{event.relative}`.
+
+<Discord>
+  <Cure>
+    <Text>{`<@&housecalls> Bad film club starts <t:in 15 minutes>.`}</Text>
+  </Cure>
+</Discord>
+
+## Birthdays
+
+Members set theirs once, and it works in every server with cure:
+
+<Discord>
+  <Cure who="em" used="/birthday set">
+    <Box>
+      <Text>{`<@em> saved your birthday as **27 March**.`}</Text>
+    </Box>
+  </Cure>
+</Discord>
+
+In **Activities → Calendar → Birthdays**, choose what happens on the day:
+
+| Setting | What it does |
+| --- | --- |
+| **Announce in** | Posts a message, like *Happy birthday, @em!* |
+| **Birthday role** | Given for the day, then taken back |
+| **Birthday message** | Your own words. Try `{user.mention}` and `{birthday.age}` |
+
+Below those, **Birthday card** adds a picture to the message. Pick one and [edit it](/server/greetings#welcome-cards) however you like:
+
+<Discord>
+  <Cure>
+    <Text>{`Happy birthday, <@em>!`}</Text>
+    <Picture src="/images/cards/birthday-cake.webp" alt="A birthday card with em's picture on top of a cake" />
+  </Cure>
+</Discord>
+
+They're announced at midnight UTC. Who sees a birthday is each member's choice:
+
+| Run | Who sees it |
+| --- | --- |
+| `/birthday privacy show:Only me` | Only you. Never announced |
+| `/birthday privacy show:Servers I'm in` | The servers you're in |
+| `/birthday privacy show:Public` | Also public server pages |
+
+`/birthday upcoming` lists the ones coming up in the next 60 days.
+
+## Your own calendar
+
+[curebot.site/dashboard/calendar](https://curebot.site/dashboard/calendar) puts every server you share with cure on one page. The bar at the top is whatever comes next.
+
+- Switch between **Month** and **List**, or show one server only.
+- Press **Events**, **Giveaways** or **Birthdays** to hide that kind.
+- Pick a day to see it in full. An event can be saved as a file for your own calendar app.
+
+<Frame caption="Everything coming up, from all your servers.">
+  <img src="/images/screenshots/my-calendar.png" alt="A personal calendar across servers" />
+</Frame>

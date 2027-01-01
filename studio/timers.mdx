@@ -1,0 +1,76 @@
+---
+title: "Timers and sticky messages"
+description: "Post a message on repeat, or keep one at the bottom of a channel."
+icon: "clock"
+---
+
+import { Discord, You, Cure, Text } from "/snippets/discord.jsx";
+
+Two ways to keep something in sight:
+
+| | Timer | Sticky message |
+| --- | --- | --- |
+| Posts | Every so often, or on the days you pick | After people talk |
+| Good for | Reminders, daily links, event plugs | Rules of a channel, how to ask for help |
+| Leaves behind | A new message each time | One message, always the last |
+
+## Timers
+
+**Dashboard → Automation → Timers → New timer**: pick a channel, when, and what to say.
+
+<Frame caption="Two timers, with when each one posts next.">
+  <img src="/images/screenshots/timers.png" alt="The Timers page with two timers" />
+</Frame>
+
+| When | Example |
+| --- | --- |
+| **Every so often** | Every 6 hours. Anything from 1 minute to 30 days |
+| **On days** | Mondays and Fridays at 18:00 |
+| **Monthly** | The 1st at 09:00. If a month is too short, it uses the last day |
+| **Once** | One date and time |
+
+Days and times follow the time zone you pick, and stay right when the clocks change. The page lists the next five posts before you save. **Last day** stops a timer on a date.
+
+- One timer per channel.
+- **Add another message** and cure takes turns with up to 10, or picks one at random.
+- **Skip when it's quiet** waits until somebody has talked since the last post.
+- **Post now** sends one straight away. **Pause** stops it until you start it again.
+- Text, or an embed or container from [Designs](/studio/messages).
+
+| Run | To |
+| --- | --- |
+| `@cure timer add #the-ward 6h The plant looks thirsty` | Make or replace one |
+| `@cure timer list` | See them all, and when they next post |
+| `@cure timer view #the-ward` | See one's message |
+| `@cure timer remove #the-ward` | Stop it |
+
+The **Calendar** tab shows a month of what's coming. Pick a day to see its posts.
+
+<Tip>Add `--quiet` when you make one from chat, and it skips a post if nobody's talked since the last.</Tip>
+
+## Sticky messages
+
+**Dashboard → Content & tools → Channels → Sticky messages**.
+
+<Frame caption="A sticky in #second-opinion.">
+  <img src="/images/screenshots/sticky-messages.png" alt="The Sticky messages tab" />
+</Frame>
+
+<Discord>
+  <You who="nishu">where do i get my roles?</You>
+  <Cure>
+    <Text>{`Search before you ask. Your question may already have a thread.`}</Text>
+  </Cure>
+</Discord>
+
+- It moves to the bottom after someone posts, and the old copy is deleted.
+- **Ignore bot messages** stops other bots from moving it.
+
+| Run | To |
+| --- | --- |
+| `@cure sticky add #second-opinion Search before you ask` | Make one |
+| `@cure sticky edit #second-opinion New text` | Change it |
+| `@cure sticky ignorebots #second-opinion on` | Only people move it |
+| `@cure sticky remove #second-opinion` | Take it away |
+
+These need **Manage Messages**. For something that reacts to what people do, use a [workflow](/studio/workflows).

@@ -1,10 +1,10 @@
 ---
 title: "Analytics"
-description: "How your server is doing: messages, voice, members and cure's features, with heatmaps, filters, a weekly digest and ,stats."
+description: "How your server is doing: messages, voice, members and cure's features, with heatmaps, filters, a weekly digest and /stats."
 icon: "chart-line"
 ---
 
-import { Discord, You, Cure, Box, Line, Small, Rule, Buttons, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text, Picture, Rule, Buttons, Menu } from "/snippets/discord.jsx";
 
 Open **Dashboard → Server → Analytics**. Staff need **Manage Server**, or the **Analytics** group in [dashboard access](/start/dashboard-access).
 
@@ -12,25 +12,51 @@ cure starts counting when it joins. Days before that show as empty, and the page
 
 ## The page
 
-<Frame caption="1 Live now, 2 the date range and filters, 3 the tabs.">
+<Frame>
   <img src="/images/screenshots/analytics-overview.png" alt="The Analytics page with the live strip, filter bar and tabs highlighted" />
 </Frame>
 
-1. **Live now** shows messages in the last hour, who's in voice and how many people are online. It updates every 30 seconds.
-2. **The date range** can be today, the last 7, 30 or 90 days, the last 12 months, or your own dates. **Compare** puts the period before next to it: a dashed line on charts, and up or down on each number.
-3. **The tabs** split the page up:
+1. **Live now**\
+   Messages in the last hour, who's in voice and how many people are online. Updates every 30 seconds.
+2. **Dates and filters**\
+   Today, the last 7, 30 or 90 days, or your own dates. **Last 12 months** is for servers with Premium. **Compare** adds the period before: a dashed line on charts, and up or down on each number.
+3. **The tabs**\
+   Split the page up by what you're looking at.
+
+The tabs:
 
 | Tab | What's in it |
 | --- | --- |
-| **Overview** | Messages, active members, voice time and member growth, a chart over time, when people are around, and the last 12 months day by day |
+| **Overview** | What changed, in a few sentences, and how your goals are going. Then messages, active members, voice time and member growth, a chart over time, when people are around, and a calendar of the last 90 days, or 12 months with Premium |
 | **Messages** | Busiest channels and categories, each channel by hour, attachments, links and reactions, and text channels nobody wrote in |
 | **Voice** | Time in voice and streaming, the most people in voice at once, busiest rooms, and voice by day and hour |
 | **Members** | Joins and leaves, who's active and who's quiet, how many newcomers stay after 1, 7 and 30 days, where they came from, and the most active members |
 | **Features** | What cure did: commands, custom commands, workflows, tickets and first reply times, modmail, music, levels and moderation |
+| **Goals and alerts** | Numbers to reach, a warning when a day is far from usual, and the weekly digest |
 
 Every chart and table has a download button for a CSV file.
 
 The link in your address bar keeps the tab, dates and filters, so you can share a view with other staff.
+
+### Voice, members and features
+
+<Tabs>
+  <Tab title="Voice">
+    <Frame caption="Time in voice, streaming and the busiest moment.">
+      <img src="/images/screenshots/analytics-voice.png" alt="The Voice tab" />
+    </Frame>
+  </Tab>
+  <Tab title="Members">
+    <Frame caption="Joins, leaves, who's active and who's quiet.">
+      <img src="/images/screenshots/analytics-members.png" alt="The Members tab" />
+    </Frame>
+  </Tab>
+  <Tab title="Features">
+    <Frame caption="What cure did: commands, workflows, tickets and songs.">
+      <img src="/images/screenshots/analytics-features.png" alt="The Features tab" />
+    </Frame>
+  </Tab>
+</Tabs>
 
 ## Heatmaps
 
@@ -39,7 +65,7 @@ The link in your address bar keeps the tab, dates and filters, so you can share 
 </Frame>
 
 - **When people are around** shows messages by day and hour. The Voice tab has the same for voice.
-- **The last 12 months** shows each day, like a calendar.
+- **The calendar** shows each of the last 90 days, or 12 months with Premium.
 - **Each channel by hour** on the Messages tab shows when each channel is busy.
 
 Hover over a square to see its number. Times use the time zone in the filters.
@@ -70,14 +96,20 @@ Pick a member and the whole page shows only them: their messages, voice time, ch
   <img src="/images/screenshots/analytics-member.png" alt="The Analytics page filtered to one member" />
 </Frame>
 
-<Note>Detailed numbers, which you need for filters, members and hours, go back 90 days. For longer ranges, the server's daily totals are kept for a year, so charts still show them without filters.</Note>
+<Note>Detailed numbers, which you need for filters, members and hours, go back 90 days. With [Premium](https://curebot.site/premium), charts go back a year using the server's daily totals, which can't be filtered. cure keeps those totals for every server, so they're there if you upgrade later.</Note>
+
+## Goals and alerts
+
+A **goal** is a number to reach every week or month: messages, active members, hours in voice or new members. The Overview shows how far along you are and where you're heading. You can have six.
+
+An **alert** tells staff when a day was far from usual. Each morning cure compares yesterday with the same weekday in the weeks before. Pick what to watch, how far up or down, a channel and a role to ping. You can have eight.
 
 ## Weekly digest
 
-At the bottom of the Overview tab, turn on the **weekly digest** and pick a channel and day. Each week cure posts:
+On the Goals and alerts tab, turn on the **weekly digest** and pick a channel and day. Each week cure posts:
 
-- a heatmap of when people were around;
-- messages, active members, voice time and member growth, each compared with the week before;
+- the biggest changes, in a sentence each;
+- a picture of the week: messages against the week before, people active, voice time, member growth, each day, and the hours people were around;
 - the busiest channels and the busiest time;
 - what cure's features did, like tickets opened and how fast staff first replied;
 - a button to open analytics.
@@ -85,66 +117,55 @@ At the bottom of the Overview tab, turn on the **weekly digest** and pick a chan
 <Discord>
   <Cure>
     <Box>
-      <Line big>This week in my Ailment</Line>
-      <Small>26 November to 2 December</Small>
+      <Text>{`### This week in my Ailment
+        -# 26 November to 2 December`}</Text>
+      <Picture src="/images/cards/digest-iris.webp" alt="The week in a picture: 4,812 messages, the hours they came in as rays round the server's icon, each day, and the busiest channels" />
       <Rule />
-      <Line><b>4,812</b> messages</Line>
-      <Small>Up 12% on the week before</Small>
-      <Line><b>86</b> active members</Line>
-      <Small>Down 3% on the week before</Small>
-      <Line><b>41 h</b> in voice</Line>
-      <Small>Up 20% on the week before. 9 at once at the most</Small>
-      <Line><b>+7</b> members</Line>
-      <Small>11 joined and 4 left</Small>
+      <Text>{`**Busiest channels**
+        1. <#the-ward> with 2,140 messages
+        2. <#x-rays> with 980 messages
+
+        **Busiest time** Saturdays around 21:00 (UTC)`}</Text>
       <Rule />
-      <Line><b>Busiest channels</b></Line>
-      <Line>1. <Mention>#general</Mention> with 2,140 messages</Line>
-      <Line>2. <Mention>#gaming</Mention> with 980 messages</Line>
-      <Line><b>Busiest time</b> Saturdays around 21:00 (UTC)</Line>
-      <Rule />
-      <Line><b>cure this week</b></Line>
-      <Line>312 commands used</Line>
-      <Line>6 tickets opened, first reply in 14 min on average</Line>
-      <Buttons items={["Open analytics"]} />
+      <Text>{`**cure this week**
+        312 commands used
+        6 tickets opened, first reply in 14 min on average`}</Text>
+      <Buttons items={["Open analytics ↗"]} />
     </Box>
   </Cure>
 </Discord>
 
 The digest uses UTC. cure needs View Channel, Send Messages and Attach Files in its channel. **Send one now** posts one straight away.
 
-## ,stats
+## Your own stats
 
-Anyone can see their own numbers with `,stats`:
+Anyone can see their own numbers with `/stats`:
 
 | Command | Shows |
 | --- | --- |
-| `,stats` | Your last 30 days: messages and your rank, voice time, reactions, top channels, your busiest time and a heatmap |
-| `,stats 7` | The same for any number of days from 1 to 90 |
-| `,stats @member` | Someone else's. Staff only |
-| `,stats server` | The server's numbers, busiest channels and most active members. Staff only |
+| `/stats` | Your last 30 days: messages and your rank, voice time, reactions, top channels, your busiest time and a heatmap |
+| `/stats view:Day by day` | A picture of your days: how much you wrote each day, the hours you're around, and your top channels |
+| `/stats days:7` | The same for any number of days from 1 to 90 |
+| `/stats member:@member` | Someone else's. Staff only |
+| `/stats server:True` | The server's numbers, busiest channels and most active members. Staff only |
 
-The reply is one page at a time, so it stays small in the channel. Use the arrows to flip between your numbers, your top channels, and when you're around with the heatmap. Only whoever ran it can turn the pages, and the arrows go after five quiet minutes.
+The reply shows one view at a time, so it stays small in the channel. The menu under it switches between your overview, day by day, your top channels, when you're around, voice duos, chat streaks and ratios.
 
-Staff means **Manage Server** or the **Analytics** group in dashboard access. Their replies have an **Open in dashboard** button that opens the same view. Times use your time zone from `,timezone set`, or UTC.
+The **7, 30 and 90 days** buttons change the period. To compare two people or rank a role, [ask cure](/start/ask-cure#ask-about-activity).
+
+Staff means **Manage Server** or the **Analytics** group in dashboard access. Their replies have an **Open in dashboard** button that opens the same view. Times use your time zone from `@cure timezone set`, or UTC.
 
 <Discord>
-  <You>,stats</You>
-  <Cure>
-    <Box>
-      <Line big>Your stats in my Ailment</Line>
-      <Small>Over the last 30 days, times in Europe/London</Small>
-      <Rule />
-      <Line><b>612</b> messages</Line>
-      <Small>#4 of 132 members who talked. Up 18% on the 30 days before</Small>
-      <Line><b>9 h 40 min</b> in voice</Line>
-      <Line><b>85</b> reactions</Line>
-      <Small>Overview, 1 of 3</Small>
-    </Box>
-    <Buttons items={["◀", "▶"]} />
+  <Cure used="/stats">
+    <Text>{`### Your stats in my Ailment
+      -# Over the last 30 days, times in Asia/Tokyo`}</Text>
+    <Picture src="/images/cards/stats-days.webp" alt="The last 30 days in a picture: 4,812 messages, the hours they came in as rays round the avatar, each day, and the top channels" />
+    <Menu>Day by day</Menu>
+    <Buttons items={["7 days", ["30 days", "blue"], "90 days", "Open in dashboard ↗"]} />
   </Cure>
 </Discord>
 
-`,mystats` and `,activity` do the same.
+The card's look is yours to change: see [your cards](/you/cards).
 
 ## What's kept
 

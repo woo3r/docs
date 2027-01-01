@@ -4,11 +4,13 @@ description: "Filters that catch bad messages on their own, and one channel that
 icon: "shield-check"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention, Quote } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Text, Rule, Buttons } from "/snippets/discord.jsx";
 
 Automod reads every message and removes the ones that break your rules: blocked words, links, invites, scam links, mass pings, walls of emoji or capitals, and more. It works next to Discord's own AutoMod rules, and both report to the same place.
 
-{/* screenshot: automod-filters, Dashboard → Security → Automod, the cure filters tab */}
+<Frame caption="The cure filters tab. Each protection has its own switch and settings.">
+  <img src="/images/screenshots/automod-filters.png" alt="Automod's cure filters tab with Scam links, Disguised links and Server invites on" />
+</Frame>
 
 ## Set it up
 
@@ -22,6 +24,10 @@ Automod reads every message and removes the ones that break your rules: blocked 
 | **Log only** | Nothing is removed; it's only logged. Good for trying a rule first. |
 
 **Strikes** make repeat offences escalate: for example a timeout at 3 strikes and a kick at 8.
+
+<Frame caption="The Discord AutoMod tab: Discord's own filters, edited from here.">
+  <img src="/images/screenshots/automod-discord.png" alt="The Automod page's Discord tab" />
+</Frame>
 
 ## The automod log
 
@@ -38,20 +44,19 @@ Manual actions by your staff still go to the moderation channel, so the two neve
 <Discord>
   <Cure>
     <Box>
-      <Line bold>Blocked word</Line>
-      <Small>cure filters in #general</Small>
-      <Quote>free nitro at <b><u>discord-gift.ru</u></b> hurry</Quote>
-      <Facts per={1} items={[["Who", <Mention>@spammer123</Mention>]]} />
-      <Small>Account made 2 days ago, joined 10 minutes ago, 3rd catch this week</Small>
-      <Facts per={1} items={[["Done", "Deleted, timed out for 1 hour"]]} />
+      <Text>{`-# Word and link filters in <#the-ward>
+        ### Blocked word`}</Text>
+      <Text>{`> free nitro at **__discord-gift.ru__** hurry`}</Text>
+      <Rule blank />
+      <Text>{`**Who** <@freenitro_9921>
+        -# Account made <t:2 days ago>, joined <t:10 minutes ago>, 3 hits this week
+        **Done** Message removed, timed out for 1 hour`}</Text>
       <Rule />
-      <Small>2 minutes ago, user ID 1095…</Small>
+      <Text>{`-# <t:2 minutes ago>, user ID \`1095771183662051328\``}</Text>
     </Box>
-    <Buttons items={["Remove timeout", "Ban", "False alarm"]} />
+    <Buttons items={["Remove timeout", ["Ban", "red"], "False alarm"]} />
   </Cure>
 </Discord>
-
-{/* screenshot: automod-log-card, an automod log card for a blocked word, after typing a blocked word with a test account */}
 
 Each card shows:
 
@@ -72,10 +77,10 @@ And three buttons:
 
 With **Daily digest** on, the automod log gets one summary a day: how much was caught, which systems caught it, the rules tripped most and the members caught most. False alarms are counted separately.
 
-{/* screenshot: automod-digest, the daily digest card in the automod log channel (needs a day of catches) */}
-
 ## Good to know
 
 - cure keeps only who was caught, by which rule and when, for a week, to count repeat hits and write the digest. The message text is shown on the card but never stored.
+- Edited messages are checked again, and forwarded messages are checked like any other.
+- Blocked words work in any alphabet. With **Catch disguised words** on, stretched letters, symbols between letters and swapped characters are caught too.
 - Staff with **Manage Messages** are never filtered.
 - Use **Ignore these roles** and **Ignore these channels** for bots' channels or trusted roles.

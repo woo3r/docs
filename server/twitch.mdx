@@ -4,13 +4,13 @@ description: "Announce when your streamers go live, with a card that updates whi
 icon: "twitch"
 ---
 
-import { Discord, You, Cure, Box, Line, Facts, Small, Rule, Buttons, Reactions, Mention } from "/snippets/discord.jsx";
+import { Discord, Cure, Box, Section, Text, Buttons } from "/snippets/discord.jsx";
 
 Add the Twitch channels your community follows, and cure posts in your server the moment they go live. The alert updates while the stream runs (title, game, viewers) and changes when it ends.
 
 ## Set it up
 
-**Dashboard → Content → Twitch → Add streamer**. Search for the channel, then choose:
+**Dashboard → Feeds → Twitch → Add streamer**. Search for the channel, then choose:
 
 | Setting | What it does |
 | --- | --- |
@@ -23,17 +23,21 @@ Add the Twitch channels your community follows, and cure posts in your server th
 
 <Discord>
   <Cure>
-    <Box>
-      <Line bold>sweetily is live</Line>
-      <Line>ranked grind until diamond, !discord</Line>
-      <Facts items={[["Playing", "VALORANT"], ["Watching", "312"]]} />
-      <Small>Started 14 minutes ago</Small>
+    <Text>{`<@&tvroom>`}</Text>
+    <Box accent="#9146ff">
+      <Section thumb="/images/members/suki.webp">
+        <Text>{`**slowestsuki** is live on Twitch
+          ranked grind until diamond, !discord
+          -# VALORANT, 312 watching, started <t:14 minutes ago>`}</Text>
+      </Section>
     </Box>
     <Buttons items={["Watch stream ↗"]} />
   </Cure>
 </Discord>
 
-{/* screenshot: twitch-alert — a live alert posted in a test server (Dashboard → Content → Twitch → open a streamer → Send test) */}
+<Frame caption="One streamer's alert: style, line above, picture and button.">
+  <img src="/images/screenshots/twitch-alert-editor.png" alt="The Twitch alert editor for slowestsuki" />
+</Frame>
 
 ## Filters and extras
 

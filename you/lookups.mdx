@@ -1,0 +1,75 @@
+---
+title: "Look things up"
+description: "Weather, words, games, films, accounts and money, without leaving Discord."
+icon: "magnifying-glass"
+---
+
+import { Discord, Cure, Picture } from "/snippets/discord.jsx";
+
+cure can look up a lot. Most of these are slash commands under `/discover`.
+
+<Discord>
+  <Cure who="leet" used="/discover weather">
+    <Picture src="/images/cards/weather.webp" alt="A weather card with the current temperature and a five-day forecast" />
+  </Cure>
+</Discord>
+
+## Everyday
+
+| Run | Get |
+| --- | --- |
+| `/discover weather query:London` | The weather now and the next few days. Type `@cure weather London --f` for Fahrenheit |
+| `/define word:petrichor` | What a word means, how it's said and where it comes from |
+| `/synonyms word:happy` | Other words for it, and opposites |
+| `/google` and your question | A quick answer and web results |
+| `/discover map` and an address | The place, with links to maps and directions |
+| `/discover translate language:French text:good morning` | Text in one of over 100 languages |
+| `@cure urban` and a slang word | Urban Dictionary's idea of it |
+
+## Games
+
+| Run | Get |
+| --- | --- |
+| `/discover steam` and a username | Status, library and most-played games |
+| `/discover minecraft` and a username | The skin and outfit. `@cure minecraft head` gives just the head |
+| `/roblox profile` and a username | Profile, avatar and communities |
+| `/discover valorant query:name#tag` | Rank, rating and recent matches |
+| `/discover pokemon query:Eevee` | Art, types and stats. Try `query:random` |
+
+## Films, anime and music
+
+| Run | Get |
+| --- | --- |
+| `/discover tmdb` and a title | A film or TV series |
+| `/discover anilist` and a title | An anime, with its art and details |
+| `/discover spotify`, `/discover applemusic` or `/discover soundcloud` | A song, album or artist |
+
+## Accounts
+
+`/discover github`, `/discover account tiktok`, `/discover account twitter`, `/discover account facebook` and `/discover account snapchat` show public profiles. `/discover github query:owner/repository` shows a repository. For Twitch, see [Twitch alerts](/server/twitch#look-things-up).
+
+## Money
+
+| Run | Get |
+| --- | --- |
+| `/revolut convert amount:20 from:GBP to:EUR` | An estimate at a dated reference rate |
+| `/revolut split amount:87.50 people:4 currency:GBP` | What each person owes, to the penny |
+| `/revolut qr` and a Revtag | A QR code for your payment link |
+| `/discover account cashapp`, `/discover account paypal` | A public payment profile |
+| `/utility robux amount:1000` | What's left after tax, and what to charge |
+
+## Members
+
+| Run | Get |
+| --- | --- |
+| `/members whois` and part of a name | The best match, with their joined date, roles and account age |
+| `/avatar user:@member`, `/banner user:@member` | The picture at full size |
+| `/members usernames user:@member` | Names cure has seen them use |
+
+## For staff
+
+Turn single lookups off in **Dashboard → Activities → Lookups**.
+
+<Frame caption="Every lookup has a switch.">
+  <img src="/images/screenshots/lookups.png" alt="The Lookups page" />
+</Frame>

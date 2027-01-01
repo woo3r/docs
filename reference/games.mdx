@@ -1,6 +1,6 @@
 ---
-title: "/play"
-description: "Casino, duels, word, speed and guessing games."
+title: "/games"
+description: "Duels, word, speed and guessing games."
 icon: "dice"
 ---
 
@@ -8,84 +8,241 @@ icon: "dice"
 
 <Tip>Type the command in Discord and pick from the list. Discord asks for each option in turn, so you don't need to remember the order. Options marked optional can be left out.</Tip>
 
-## /play
+## /games
 
 Casino, duels, word, speed and guessing games.
 
 ### Main commands
 
-#### /play punchline
+#### /games punchline
 
 Write anonymous punchlines and vote for the funniest.
 
 No options.
 
-#### /play catsay
+#### /games catsay
 
 Put your words on a cat photo or GIF.
 
 - `text`: What the cat says.
 - `gif` (optional): Use an animated cat. True or false.
 
-#### /play factorcap
+#### /games factorcap
 
 Tell strange facts apart from made-up statements.
 
 - `rounds` (optional): Number of rounds. A whole number.
 
-#### /play ask
-
-Ask a question and receive a yes or no GIF.
-
-- `question`: Your question.
-
-#### /play puzzlerace
+#### /games puzzlerace
 
 Race to solve a shared puzzle.
 
 - `kind` (optional): Puzzle to play. One of `anagram`, `wordsearch`, `sudoku`, `minesweeper`.
 
-#### /play dadduel
+#### /games dadduel
 
 Challenge someone to a dad joke duel.
 
 - `member`: Who to challenge. Pick a member.
 
-### /play duckhunt
+### /games smoke
+
+Have a smoke, or see who's had the most here.
+
+#### /games smoke hit
+
+Have a smoke and add it to your count.
+
+No options.
+
+#### /games smoke leaderboard
+
+See this server's top ten.
+
+No options.
+
+### /games juul
+
+Hit the juul, or see who's had the most here.
+
+#### /games juul hit
+
+Hit the juul and add it to your count.
+
+No options.
+
+#### /games juul leaderboard
+
+See this server's top ten.
+
+No options.
+
+### /games vape
+
+Hit the vape, or see who's had the most here.
+
+#### /games vape hit
+
+Hit the vape and add it to your count.
+
+No options.
+
+#### /games vape leaderboard
+
+See this server's top ten.
+
+No options.
+
+### /games drink
+
+Have a drink, or see who's had the most here.
+
+#### /games drink hit
+
+Have a drink and add it to your count.
+
+No options.
+
+#### /games drink leaderboard
+
+See this server's top ten.
+
+No options.
+
+### /games blunt
+
+Light, hit, pass or steal the server's blunt.
+
+#### /games blunt light
+
+Light one, or see who has it.
+
+No options.
+
+#### /games blunt hit
+
+Hit it, if you have it.
+
+No options.
+
+#### /games blunt pass
+
+Pass it to someone.
+
+- `member`: Who gets it. Pick a member.
+
+#### /games blunt steal
+
+Try to take it from whoever has it.
+
+No options.
+
+#### /games blunt leaderboard
+
+See this server's top ten.
+
+No options.
+
+### /games duckhunt
 
 Catch and collect ducks.
 
-#### /play duckhunt spawn
+#### /games duckhunt spawn
 
 Let a duck loose for everyone to catch.
 
 No options.
 
-#### /play duckhunt collection
+#### /games duckhunt collection
 
 See your ducks.
 
 - `member` (optional): Whose collection. Pick a member.
 - `page` (optional): Page number. A whole number.
 
-#### /play duckhunt name
+#### /games duckhunt name
 
 Name a duck you caught.
 
 - `id`: Duck ID from your collection.
 - `name`: Your duck's name.
 
-#### /play duckhunt leaderboard
+#### /games duckhunt leaderboard
 
 The server's best duck hunters.
 
 No options.
 
-### /play triviaroyale
+### /games pet
+
+Look after a pet of your own.
+
+#### /games pet view
+
+See your pet, or someone else's.
+
+- `member` (optional): Whose pet. Pick a member.
+
+#### /games pet adopt
+
+Bring a pet home.
+
+- `kind`: Which pet. One of `cat`, `bunny`, `frog`, `duck`, `axolotl`, `hedgehog`.
+- `name`: What you'll call it.
+
+#### /games pet feed
+
+Give your pet something to eat.
+
+- `food` (optional): Kibble is free. The rest costs cure coins. One of `kibble`, `carrot`, `cherries`, `fish`, `dumplings`, `pancakes`, `cupcake`.
+
+#### /games pet wash
+
+Give your pet a wash.
+
+No options.
+
+#### /games pet play
+
+Throw a ball for your pet.
+
+No options.
+
+#### /games pet trick
+
+Ask your pet to do a trick.
+
+- `trick`: Which trick. One of `wave`, `hop`, `spin`, `roll`, `backflip`.
+
+#### /games pet sleep
+
+Put your pet to bed.
+
+No options.
+
+#### /games pet wake
+
+Wake your pet up.
+
+No options.
+
+#### /games pet find
+
+See what your pet found today.
+
+No options.
+
+#### /games pet name
+
+Give your pet a new name.
+
+- `name`: The new name.
+
+### /games triviaroyale
 
 Elimination trivia for the channel.
 
-#### /play triviaroyale play
+#### /games triviaroyale play
 
 Start a trivia game.
 
@@ -93,277 +250,200 @@ Start a trivia game.
 - `category` (optional): Category ID from the categories list. A whole number.
 - `teams` (optional): Play in two teams. True or false.
 
-#### /play triviaroyale categories
+#### /games triviaroyale categories
 
 List available trivia category IDs.
 
 No options.
 
-### /play sidequest
+### /games sidequest
 
 Today's activity and community-reviewed completions.
 
-#### /play sidequest view
+#### /games sidequest view
 
 See today's sidequest.
 
 No options.
 
-#### /play sidequest submit
+#### /games sidequest submit
 
 Tell the community what you did.
 
 - `text`: Your completion or a link to proof.
 
-#### /play sidequest status
+#### /games sidequest status
 
 See your submission and its approvals.
 
 No options.
 
-#### /play sidequest leaderboard
+#### /games sidequest leaderboard
 
 Most completed sidequests.
 
 No options.
 
-### /play casino
-
-Bet the server currency on casino games.
-
-#### /play casino slots
-
-Spin three reels; three of a kind pays up to 50 times your bet.
-
-- `bet`: Coins to bet: a number, half or all.
-
-#### /play casino coinflip
-
-Call heads or tails for double your bet.
-
-- `bet`: Coins to bet: a number, half or all.
-- `side` (optional): Your call. One of `heads`, `tails`.
-
-#### /play casino dice
-
-Roll a die: call high, low, or the exact number.
-
-- `bet`: Coins to bet: a number, half or all.
-- `call`: High, low, or a number from 1 to 6.
-
-#### /play casino mines
-
-Open safe tiles to grow your payout, and cash out before you hit a mine.
-
-- `bet`: Coins to bet: a number, half or all.
-- `mines` (optional): Mines on the board, 1 to 10. A whole number.
-
-#### /play casino crash
-
-The multiplier climbs until it crashes; cash out in time.
-
-- `bet`: Coins to bet: a number, half or all.
-- `auto` (optional): Cash out by itself at this multiplier, like 2. A number.
-
-#### /play casino higherlower
-
-Guess if the next card is higher or lower, as many times as you dare.
-
-- `bet`: Coins to bet: a number, half or all.
-
-#### /play casino plinko
-
-Drop a ball through the pegs into a multiplier.
-
-- `bet`: Coins to bet: a number, half or all.
-- `risk` (optional): How wide the payouts swing. One of `low`, `medium`, `high`.
-
-#### /play casino scratch
-
-Scratch nine squares; three matching symbols win.
-
-- `bet`: Coins to bet: a number, half or all.
-
-#### /play casino horserace
-
-Back one of five horses and watch the race.
-
-- `bet`: Coins to bet: a number, half or all.
-- `horse`: Your horse, 1 to 5. A whole number.
-
-#### /play casino lottery
-
-Buy tickets for the server's daily draw; one ticket takes the pot.
-
-- `buy` (optional): Tickets to buy. A whole number.
-
-#### /play casino poker
-
-Five-card draw against cure: hold, draw once, best hand wins.
-
-- `bet`: Coins to bet: a number, half or all.
-
-#### /play casino diceduel
-
-Both of you stake the same bet and roll two dice; the higher total takes it all.
-
-- `member`: Who you're challenging. Pick a member.
-- `bet`: Coins to bet: a number, half or all.
-
-### /play duel
+### /games duel
 
 Two-player games.
 
-#### /play duel tictactoe
+#### /games duel tictactoe
 
 Three in a row against a member, or against cure.
 
 - `member` (optional): Leave empty to play cure. Pick a member.
 
-#### /play duel rps
+#### /games duel rps
 
 Best of three, five or seven against a member or cure; picks stay hidden.
 
 - `member` (optional): Leave empty to play cure. Pick a member.
 - `best_of` (optional): Rounds. One of `3`, `5`, `7`.
 
-### /play words
+### /games words
 
 Word games for the whole channel.
 
-#### /play words blacktea
+#### /games words blacktea
 
 Take turns typing a word that contains the letters shown; miss and you lose a life.
 
 No options.
 
-#### /play words greentea
+#### /games words greentea
 
 Everyone races to type a word with the letters shown; first to the target wins.
 
 No options.
 
-#### /play words redtea
+#### /games words redtea
 
 Everyone answers each round; the slowest or a miss loses a life.
 
 No options.
 
-#### /play words whitetea
+#### /games words whitetea
 
 Take turns typing a word that leaves out the letters shown.
 
 No options.
 
-#### /play words unscramble
+#### /games words unscramble
 
 Unscramble the word before anyone else.
 
 No options.
 
-#### /play words wordchain
+#### /games words wordchain
 
 Each word starts with the last letter of the one before.
 
 No options.
 
-#### /play words forbiddenword
+#### /games words forbiddenword
 
 Keep chatting without saying the hidden word; say it and you're out.
 
 No options.
 
-### /play race
+### /games race
 
 Speed games: first right answer wins.
 
-#### /play race fasttype
+#### /games race fasttype
 
 Type the sentence in the picture first.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play race mathrace
+#### /games race mathrace
 
 Solve the sum first.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-### /play guess
+### /games guess
 
 Chat games anyone can answer.
 
-#### /play guess pokemon
+#### /games guess pokemon
 
 Name a Pokémon from a silhouette, artwork and hints.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess breed
+#### /games guess breed
 
 Name the dog's breed from its photo and hints.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess logo
+#### /games guess logo
 
 Name the brand from thousands of logos.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess flag
+#### /games guess flag
 
 Name the country from its flag.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess country
+#### /games guess country
 
 Name the country from clues that get easier.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess anime
+#### /games guess anime
 
 Name the anime from a character and clues.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess movie
+#### /games guess movie
 
 Name the movie from a still and clues.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess character
+#### /games guess character
 
 Name the anime character from their picture and clues.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess car
+#### /games guess car
 
 Name the car from a photo and clues.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-#### /play guess food
+#### /games guess food
 
 Name the dish from a photo and clues.
 
 - `rounds` (optional): How many rounds. A whole number.
 
-### /play games
+### /games info
 
 Every game, and your record.
 
-#### /play games list
+#### /games info list
 
 The games you can play here.
 
 No options.
 
-#### /play games stats
+#### /games info arcade
+
+Play on the website or as an Activity.
+
+- `game` (optional): Open one game straight away, like blackjack or tictactoe.
+
+#### /games info stats
 
 Games played and won.
 
